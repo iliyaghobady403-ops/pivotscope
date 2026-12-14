@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PivotScope — passive OSINT that pivots · by @qyyur</title>
-<meta name="description" content="Open-source, keyless OSINT recon: usernames on 198 sites, domains, emails, IPs, phones and EXIF, auto-pivoted into a correlation graph. Created by @qyyur.">
+<meta name="description" content="Open-source, keyless OSINT recon: usernames on 1,800+ sites, domains, emails, IPs, phones and EXIF, auto-pivoted into a correlation graph. Created by @qyyur.">
 <meta property="og:title" content="PivotScope — passive OSINT that pivots"><meta property="og:image" content="assets/report.png">
 <link rel="icon" href="assets/logo.svg">
 <style>
@@ -26,7 +26,7 @@ footer{margin-top:80px;padding:30px 0;border-top:1px solid var(--l);color:var(--
 <section class="hero"><div class="w">
 <h1>OSINT recon that <span>pivots</span>.</h1>
 <p class="lead">One command takes a username, email, domain, IP, phone or photo, runs the right passive checks, follows the trail and draws every connection in an offline interactive report. No API keys needed.</p>
-<div class="cta"><a class="btn pri" href="demo/report.html">Open the live demo report →</a><a class="btn" href="https://github.com/iliyaghobady403-ops/pivotscope">★ Star on GitHub</a><a class="btn" href="https://github.com/iliyaghobady403-ops/pivotscope/releases/latest">Download v1.0.0</a></div>
+<div class="cta"><a class="btn pri" href="demo/report.html">Open the live demo report →</a><a class="btn" href="https://github.com/iliyaghobady403-ops/pivotscope">★ Star on GitHub</a><a class="btn" href="https://github.com/iliyaghobady403-ops/pivotscope/releases/latest">Download v1.1.0</a></div>
 <pre style="max-width:760px;margin:34px auto 0">$ pip install "git+https://github.com/iliyaghobady403-ops/pivotscope"
 $ pivotscope scan example.com someone@example.com johndoe --depth 1 -o report.html</pre>
 <a href="demo/report.html"><img class="shot" src="assets/report.png" alt="PivotScope report" width="1000"></a>
@@ -34,7 +34,7 @@ $ pivotscope scan example.com someone@example.com johndoe --depth 1 -o report.ht
 <div class="w">
 <h2>Everything in one graph</h2><p class="sub">Six passive modules. Every result becomes an entity, and every relationship becomes an edge.</p>
 <div class="grid">
-<div class="card"><h3>👤 Usernames</h3><p>198 self-tested sites in 9 categories. Each hit is checked against a random control username, so soft-404s show as <i>unreliable</i>, not as false matches.</p></div>
+<div class="card"><h3>👤 Usernames</h3><p>1,870 self-tested sites in 10 categories, including Telegram, Instagram, X, YouTube and Iranian platforms such as Aparat, Eitaa, Bale and Virgool. Each hit is checked against a random control username, so soft-404s show as <i>unreliable</i>, not as false matches.</p></div>
 <div class="card"><h3>🌐 Domains</h3><p>DNS over HTTPS, RDAP and WHOIS, CT-log subdomains, HTTP security headers, 66 tech fingerprints.</p></div>
 <div class="card"><h3>✉️ Email security</h3><p>SPF, DMARC, DKIM (30 selectors), MTA-STS, TLS-RPT and BIMI, rolled into an A–F spoofing grade.</p></div>
 <div class="card"><h3>📧 Emails</h3><p>Syntax and canonical form, MX, 11k disposable domains, role accounts, and public Gravatar profiles with linked accounts.</p></div>
@@ -48,5 +48,5 @@ $ pivotscope scan example.com someone@example.com johndoe --depth 1 -o report.ht
 <div class="two"><img src="assets/demo-username.png" alt="username demo"><img src="assets/demo-domain.png" alt="domain demo"></div>
 <h2>Responsible by design</h2>
 <div class="ethic">PivotScope reads only data that is public without logging in. It never uses credentials, breach or leak databases, or exploits. It does no CAPTCHA or WAF bypassing, and it has no Telegram-ID-to-phone or other private-data lookups. Protected pages are reported as <b>blocked</b>. Use it lawfully, with authorization, and respect people's privacy.</div>
-<footer>PivotScope v1.0.0 · MIT · Created by <b><a href="https://t.me/qyyur">@qyyur</a></b> (t.me/qyyur) · <a href="https://github.com/iliyaghobady403-ops/pivotscope">github.com/iliyaghobady403-ops/pivotscope</a></footer>
+<footer>PivotScope v1.1.0 · MIT · Created by <b><a href="https://t.me/qyyur">@qyyur</a></b> (t.me/qyyur) · <a href="https://github.com/iliyaghobady403-ops/pivotscope">github.com/iliyaghobady403-ops/pivotscope</a></footer>
 </div></body></html>

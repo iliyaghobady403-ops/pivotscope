@@ -11,7 +11,7 @@ Give it a username, email, domain, IP, phone number or photo. It runs the right 
 [![Release](https://img.shields.io/github/v/release/iliyaghobady403-ops/pivotscope?color=5ee7ff)](https://github.com/iliyaghobady403-ops/pivotscope/releases)
 [![Python](https://img.shields.io/badge/python-3.10%E2%80%933.13-3776ab)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-a78bfa)](LICENSE)
-[![Sites](https://img.shields.io/badge/username%20sites-198%20self--tested-3ddc97)](src/pivotscope/data/sites.json)
+[![Sites](https://img.shields.io/badge/username%20sites-1%2C870%20self--tested-3ddc97)](src/pivotscope/data/sites.json)
 [![API keys](https://img.shields.io/badge/API%20keys-none%20needed-ffcb6b)](#data-sources)
 [![Telegram](https://img.shields.io/badge/creator-%40qyyur-26A5E4?logo=telegram)](https://t.me/qyyur)
 
@@ -29,7 +29,7 @@ Great single-purpose tools already exist. PivotScope's job is to connect them:
 
 | | Sherlock / Maigret | theHarvester | SpiderFoot | **PivotScope** |
 |---|:-:|:-:|:-:|:-:|
-| Username search | ✅ | – | ✅ | ✅ 198 self-tested sites |
+| Username search | ✅ | – | ✅ | ✅ 1,870 self-tested sites |
 | False-positive calibration per run | – | – | – | ✅ random-username control |
 | Domain, DNS, RDAP, CT subdomains | – | ✅ | ✅ | ✅ |
 | SPF / DMARC / DKIM / MTA-STS grade | – | – | partial | ✅ A–F grade |
@@ -54,7 +54,7 @@ pip install "git+https://github.com/iliyaghobady403-ops/pivotscope"            #
 pip install "pivotscope[telegram] @ git+https://github.com/iliyaghobady403-ops/pivotscope"   # + Telegram bot
 ```
 
-Or download the wheel from the [latest release](https://github.com/iliyaghobady403-ops/pivotscope/releases/latest) and `pip install pivotscope-1.0.0-py3-none-any.whl`.
+Or download the wheel from the [latest release](https://github.com/iliyaghobady403-ops/pivotscope/releases/latest) and `pip install pivotscope-1.1.0-py3-none-any.whl`.
 
 **Docker**
 
@@ -73,7 +73,7 @@ pivotscope scan example.com someone@example.com johndoe --depth 1 -o report.html
 
 # Individual modules
 pivotscope username johndoe jane_doe --all            # every site, including not-found
-pivotscope username johndoe --site dev --site social  # by category or site name
+pivotscope username johndoe --site dev --site iran    # by category or site name
 pivotscope domain example.com -o example.html         # DNS, RDAP, CT logs, tech, mail security
 pivotscope email someone@example.com
 pivotscope ip 1.1.1.1 2606:4700:4700::1111
@@ -93,7 +93,7 @@ pivotscope sites list            # supported sites
 pivotscope sites check           # live self-test of every site rule
 pivotscope init-config           # write pivotscope.toml
 pivotscope cache clear
-pivotscope --version             # PivotScope v1.0.0, created by @qyyur (https://t.me/qyyur)
+pivotscope --version             # PivotScope v1.1.0, created by @qyyur (https://t.me/qyyur)
 ```
 
 ### How pivoting works
@@ -104,7 +104,7 @@ pivotscope --version             # PivotScope v1.0.0, created by @qyyur (https:/
 
 | Module | What it collects | Sources (all keyless) |
 |---|---|---|
-| `username` | Public profiles on **198 sites** in 9 categories. Each hit is checked against a random control username, so soft-404s and WAF pages show as *unreliable* or *blocked*, not as false matches. | the sites themselves |
+| `username` | Public profiles on **1,870 sites** in 10 categories, including Telegram, Instagram, X, YouTube, Reddit, TikTok, GitHub and an <code>iran</code> category (Aparat, Eitaa, Bale, Soroush+, Virgool, Quera, Ponisha). Every rule passed two live self-tests. A few high-value sites that block datacenter IPs or answer inconsistently (Instagram, Reddit, Medium, Behance, Last.fm, X, and the geo-restricted Virgool) are kept but flagged <code>limited</code>. Each hit is checked against a random control username, so soft-404s and WAF pages show as *unreliable* or *blocked*, not as false matches. | the sites themselves |
 | `domain` | A/AAAA/MX/NS/TXT/CNAME/SOA/CAA; registrar, dates, DNSSEC; CT-log subdomains (resolved into the graph); HTTP status, title, 6 security headers, **66 tech fingerprints**; SPF/DMARC/DKIM (30 common selectors), MTA-STS, TLS-RPT, BIMI, with an A–F spoofing grade | DoH, rdap.org (+ WHOIS :43), crt.sh → Cert Spotter |
 | `email` | syntax, canonical form (plus tags, Gmail dots), MX/deliverability, **11k disposable domains**, role and free-provider flags, public Gravatar profile and its linked accounts | DoH, Gravatar |
 | `ip` | public or private check, RDAP network, owner, CIDR, abuse contact, ASN, ISP, PTR, approximate city | rdap.org, ipwho.is → ip-api.com |
@@ -196,7 +196,7 @@ You are responsible for complying with the laws of your jurisdiction (for exampl
 
 ## Data sources
 
-Cloudflare DNS-over-HTTPS · rdap.org (IANA RDAP bootstrap) and WHOIS port 43 fallback · crt.sh and Cert Spotter (certificate transparency) · Gravatar public profiles · ipwho.is and ip-api.com · libphonenumber · Pillow. Username rules are partly derived from the [Sherlock Project](https://github.com/sherlock-project/sherlock) (MIT) and re-validated by PivotScope. See [NOTICE](NOTICE).
+Cloudflare DNS-over-HTTPS · rdap.org (IANA RDAP bootstrap) and WHOIS port 43 fallback · crt.sh and Cert Spotter (certificate transparency) · Gravatar public profiles · ipwho.is and ip-api.com · libphonenumber · Pillow. Username rules combine PivotScope's own curated rules with data from [WhatsMyName](https://github.com/WebBreacher/WhatsMyName) (CC BY-SA 4.0), [Maigret](https://github.com/soxoj/maigret) (MIT) and the [Sherlock Project](https://github.com/sherlock-project/sherlock) (MIT), and every rule is re-validated by PivotScope. See [NOTICE](NOTICE).
 
 ## Development
 
@@ -216,7 +216,7 @@ python scripts/build_sites.py     # rebuild and re-validate the site database
 یک نام کاربری، ایمیل، دامنه، IP، شماره تلفن یا عکس به آن می‌دهید. ماژول مناسب را خودش تشخیص می‌دهد و اجرا می‌کند، سرنخ‌های تازه را دنبال می‌کند (pivot) و همه‌ی ارتباط‌ها را در یک **گراف تعاملی** داخل یک فایل HTML تیره و شیک نشان می‌دهد.
 
 **ویژگی‌ها**
-- جست‌وجوی نام کاربری در **۱۹۸ سایت تست‌شده**، با «کالیبراسیون» برای حذف نتیجه‌های اشتباه
+- جست‌وجوی نام کاربری در **بیش از ۱۸۰۰ سایت تست‌شده**، از جمله تلگرام، اینستاگرام، ایکس، یوتیوب و سایت‌های ایرانی مثل آپارات، ایتا، بله، سروش‌پلاس، ویرگول، کوئرا و پونیشا، با «کالیبراسیون» برای حذف نتیجه‌های اشتباه
 - بررسی دامنه: DNS، WHOIS/RDAP، زیردامنه‌ها از لاگ‌های گواهی (crt.sh)، تکنولوژی‌های سایت، هدرهای امنیتی، و نمره‌ی امنیت ایمیل (SPF، DMARC، DKIM)
 - ایمیل: MX، تشخیص ایمیل موقت، پروفایل عمومی Gravatar
 - IP: مالک، ASN، reverse DNS، موقعیت تقریبی

@@ -3,6 +3,7 @@ import json
 from PIL import Image
 from typer.testing import CliRunner
 
+from pivotscope import __version__
 from pivotscope.cli import app
 
 runner = CliRunner()
@@ -10,7 +11,7 @@ runner = CliRunner()
 
 def test_version_has_credit():
     r = runner.invoke(app, ["--version"])
-    assert r.exit_code == 0 and "@qyyur" in r.output and "t.me/qyyur" in r.output and "1.0.0" in r.output
+    assert r.exit_code == 0 and "@qyyur" in r.output and "t.me/qyyur" in r.output and __version__ in r.output
 
 
 def test_about_and_help():

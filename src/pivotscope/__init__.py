@@ -3,7 +3,7 @@
 Created by @qyyur — https://t.me/qyyur
 """
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 __creator__ = "@qyyur"
 __creator_url__ = "https://t.me/qyyur"
 __repo_url__ = "https://github.com/iliyaghobady403-ops/pivotscope"

@@ -25,17 +25,16 @@ from pivotscope.net import Net, Response
 MODULE = "username"
 
 WAF_MARKERS = (
-    "cf-browser-verification",
-    "cf_chl_opt",
-    "challenge-platform",
     "Just a moment...",
     "Attention Required! | Cloudflare",
+    "cf-browser-verification",
+    "cf_chl_opt",
     "px-captcha",
     "_Incapsula_Resource",
     "DDoS protection by",
     "captcha-delivery.com",
     "Please verify you are a human",
-    "/cdn-cgi/challenge-platform",
+    "<title>Client Challenge</title>",
 )
 
 FOUND, NOT_FOUND, UNRELIABLE, BLOCKED, INVALID, ERROR = "found", "not_found", "unreliable", "blocked", "invalid", "error"
@@ -49,6 +48,10 @@ class Site:
     check: str  # status | message | redirect
     category: str = "other"
     absent: list[str] = field(default_factory=list)
+    present: list[str] = field(default_factory=list)
+    found_code: int | None = None
+    reliability: str = "verified"  # verified | limited (often blocked / geo-restricted for automated checks)
+    note: str | None = None
     probe: str | None = None
     regex: str | None = None
     claimed: str | None = None
@@ -80,6 +83,10 @@ def load_sites(extra: str | Path | None = None, include_nsfw: bool = False) -> l
             check=d["check"],
             category=d.get("category", "other"),
             absent=d.get("absent", []),
+            present=d.get("present", []),
+            found_code=d.get("found_code"),
+            reliability=d.get("reliability", "verified"),
+            note=d.get("note"),
             probe=d.get("probe"),
             regex=d.get("regex"),
             claimed=d.get("claimed"),
@@ -96,23 +103,26 @@ def classify(site: Site, resp: Response, user: str) -> str:
     """Pure detection logic — unit tested."""
     body = resp.text or ""
     if resp.status in (403, 429, 503) or any(m in body for m in WAF_MARKERS):
-        # a protection page: we do not bypass it, we just say so
-        if resp.status in (403, 429, 503) or "captcha" in body.lower() or "challenge" in body.lower():
-            return BLOCKED
+        return BLOCKED  # a protection page: we never try to bypass it, we just say so
     if site.check == "status":
         if 200 <= resp.status < 300:
             return FOUND
-        if resp.status in (404, 410) or 300 <= resp.status < 400 or resp.status == 400:
+        if resp.status in (400, 404, 410) or 300 <= resp.status < 400:
             return NOT_FOUND
         return ERROR
     if site.check == "message":
         if resp.status >= 500:
             return ERROR
-        if any(a and a in body for a in site.absent):
+        hay = body + "\n" + (resp.url or "")
+        if any(a and a in hay for a in site.absent):
             return NOT_FOUND
+        if site.present and not any(p and p in body for p in site.present):
+            return NOT_FOUND
+        if site.found_code is not None:
+            return FOUND if resp.status == site.found_code else NOT_FOUND
         return FOUND if resp.status < 400 else NOT_FOUND
     if site.check == "redirect":
-        # the site redirects unknown users elsewhere; redirects are not followed for these sites
+        # redirects are not followed for these sites: a 2xx means the profile exists
         return FOUND if 200 <= resp.status < 300 and not resp.history else NOT_FOUND
     return ERROR
 
@@ -124,6 +134,8 @@ def random_username(n: int = 14) -> str:
 
 async def check_site(net: Net, site: Site, user: str, calibrate: bool = True, control: str | None = None) -> dict[str, Any]:
     out: dict[str, Any] = {"site": site.name, "category": site.category, "url": site.profile_url(user)}
+    if site.reliability != "verified":
+        out["reliability"] = site.reliability
     if not site.valid(user):
         return {**out, "status": INVALID, "reason": "username format not allowed on this site"}
     try:
@@ -137,6 +149,10 @@ async def check_site(net: Net, site: Site, user: str, calibrate: bool = True, co
             if classify(site, cresp, ctrl) == FOUND:
                 status = UNRELIABLE
                 out["reason"] = "site also 'found' a random control username — detection unreliable right now"
+        if status == FOUND and site.reliability != "verified":
+            out["reason"] = site.note or "site often limits automated checks; confirm manually"
+        if status == BLOCKED and site.note:
+            out["reason"] = site.note
         out["status"] = status
     except Exception as e:  # network errors are data, not crashes
         out.update(status=ERROR, reason=str(e)[:200])

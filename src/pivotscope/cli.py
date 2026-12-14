@@ -91,7 +91,7 @@ def finish(inv: Investigation, output: list[Path], as_json: bool) -> None:
     if as_json:
         from pivotscope.export import to_json
 
-        out.print_json(to_json(inv))
+        sys.stdout.write(to_json(inv) + "\n")
         return
     print_findings(inv)
     st = inv.stats()
@@ -141,7 +141,7 @@ def username(
     output: list[Path] = OutOpt,
     as_json: bool = JsonOpt,
 ) -> None:
-    """Find public profiles for a username across [bold]190+[/] sites, with false-positive calibration."""
+    """Find public profiles for a username across [bold]1,800+[/] sites, with false-positive calibration."""
     banner()
     s = settings().merged(calibrate=not no_calibrate, include_nsfw=nsfw)
     STATE["settings"] = s

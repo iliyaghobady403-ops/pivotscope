@@ -6,10 +6,20 @@ Please keep this credit when you redistribute or fork PivotScope.
 
 Third-party data
 ----------------
-* src/pivotscope/data/sites.json — username site rules are partially derived from the
-  Sherlock Project (https://github.com/sherlock-project/sherlock), MIT License,
-  Copyright (c) 2019 Sherlock Project. Every rule was re-validated by PivotScope's own
-  claimed/random self-test before inclusion; breach/infostealer lookups were removed.
+* src/pivotscope/data/sites.json: username site rules. Each entry records its "source".
+  - "curated": written by PivotScope (MIT).
+  - "whatsmyname": adapted from WhatsMyName (https://github.com/WebBreacher/WhatsMyName),
+    Copyright (C) 2015-2026 Micah Hoffman and contributors, licensed under
+    Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0,
+    https://creativecommons.org/licenses/by-sa/4.0/). These adapted entries are shared
+    under the same CC BY-SA 4.0 license. Changes: converted to PivotScope's rule format
+    and re-validated.
+  - "maigret": adapted from Maigret (https://github.com/soxoj/maigret), MIT License,
+    Copyright (c) 2020-2026 Soxoj.
+  - "sherlock" and "existing": adapted from the Sherlock Project
+    (https://github.com/sherlock-project/sherlock), MIT License, Copyright (c) 2019 Sherlock Project.
+  Every rule passed PivotScope's live claimed/random self-test twice before inclusion.
+  Breach, leak, infostealer and people-search lookups are excluded.
 * src/pivotscope/data/disposable.json — disposable-email-domains list
   (https://github.com/disposable-email-domains/disposable-email-domains), CC0 1.0.
 

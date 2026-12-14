@@ -32,6 +32,20 @@ def test_classify_rules():
     assert U.classify(r, resp(302), "a") == U.NOT_FOUND
 
 
+def test_classify_present_and_found_code():
+    tg = site(check="message", present=["tgme_page_title"])
+    assert U.classify(tg, resp(200, '<div class="tgme_page_title">Pavel</div>'), "durov") == U.FOUND
+    assert U.classify(tg, resp(200, "<title>Telegram: Contact @x</title>"), "x") == U.NOT_FOUND
+    w = site(check="message", present=["profile-header"], found_code=200)
+    assert U.classify(w, resp(200, "profile-header"), "a") == U.FOUND
+    assert U.classify(w, resp(404, "profile-header"), "a") == U.NOT_FOUND
+    rb = site(check="message", absent=["request-error"])
+    r404 = Response(status=200, url="https://t.test/request-error?code=404", headers={}, text="x")
+    assert U.classify(rb, r404, "a") == U.NOT_FOUND
+    # a normal page that merely loads Cloudflare's bot-management script is not "blocked"
+    assert U.classify(site(), resp(200, '<script src="/cdn-cgi/challenge-platform/x.js"></script>'), "a") == U.FOUND
+
+
 def test_regex_invalid():
     s = site(regex="^[a-z]+$")
     assert s.valid("abc") and not s.valid("ab-1")
@@ -40,14 +54,17 @@ def test_regex_invalid():
 def test_sites_database_quality():
     raw = json.loads(resources.files("pivotscope.data").joinpath("sites.json").read_text("utf-8"))
     sites = {k: v for k, v in raw.items() if not k.startswith("$")}
-    assert len(sites) >= 150
+    assert len(sites) >= 450
     for name, d in sites.items():
         assert "{}" in d["url"], name
         assert d["check"] in ("status", "message", "redirect"), name
         if d["check"] == "message":
-            assert d["absent"] and all(d["absent"]), name
+            assert d.get("absent") or d.get("present"), name
         assert d.get("claimed"), name
-    assert "HudsonRock" not in sites  # no breach / infostealer databases
+        assert d.get("reliability", "verified") in ("verified", "limited"), name
+        assert not any(b in (name + d["url"]).lower() for b in ("hudson", "leak", "breach", "dehash", "stealer")), name
+    for must in ("Telegram", "Instagram", "X (Twitter)", "YouTube", "Reddit", "GitHub", "Aparat", "Eitaa", "Virgool"):
+        assert must in sites, must
     assert len(U.load_sites()) == len([1 for d in sites.values() if not d.get("nsfw")])
 
 

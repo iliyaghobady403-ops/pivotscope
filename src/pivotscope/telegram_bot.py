@@ -30,7 +30,7 @@ START_TEXT = (
     "<b>🛰 PivotScope bot</b> v{v}\n"
     "Passive, public-data OSINT — the same engine as the <code>pivotscope</code> CLI.\n\n"
     "<b>Commands</b>\n"
-    "/username <code>name</code> — public profiles on 190+ sites\n"
+    "/username <code>name</code> — public profiles on 1,800+ sites\n"
     "/domain <code>example.com</code> — DNS, RDAP, CT subdomains, tech, SPF/DMARC/DKIM\n"
     "/email <code>user@example.com</code> — MX, disposable/role check, public Gravatar\n"
     "/ip <code>1.1.1.1</code> — RDAP owner, ASN, reverse DNS, rough location\n"

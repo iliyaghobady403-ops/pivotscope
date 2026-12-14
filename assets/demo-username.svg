@@ -1,267 +1,123 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="787" height="1214" viewBox="0 0 787 1214" role="img" aria-label="pivotscope username github">
+<svg xmlns="http://www.w3.org/2000/svg" width="787" height="777" viewBox="0 0 787 777" role="img" aria-label="pivotscope username durov">
 <defs><linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2230"/><stop offset="1" stop-color="#161b26"/></linearGradient></defs>
-<rect x="0.5" y="0.5" width="786" height="1213" rx="12" fill="#0d1117" stroke="#30363d"/>
+<rect x="0.5" y="0.5" width="786" height="776" rx="12" fill="#0d1117" stroke="#30363d"/>
 <path d="M12.5 0.5h762a12 12 0 0 1 12 12v22.5h-786v-22.5a12 12 0 0 1 12-12z" fill="url(#bar)"/>
 <circle cx="22" cy="18" r="6" fill="#ff5f57"/><circle cx="42" cy="18" r="6" fill="#febc2e"/><circle cx="62" cy="18" r="6" fill="#28c840"/>
-<text x="394" y="22" fill="#8b949e" font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle">pivotscope username github</text>
+<text x="394" y="22" fill="#8b949e" font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle">pivotscope username durov</text>
 <g font-family="JetBrains Mono,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace" font-size="13.6">
 <text x="22.0" y="65" fill="#5ff0a8" font-weight="700" xml:space="preserve">$</text>
-<text x="38.8" y="65" fill="#c9d1d9" font-weight="700" xml:space="preserve">pivotscope username github --site dev --site social</text>
+<text x="38.8" y="65" fill="#c9d1d9" font-weight="700" xml:space="preserve">pivotscope username durov --site Telegram --site iran --site YouTube ... --all</text>
 <text x="47.2" y="103" fill="#c9d1d9" font-weight="700" xml:space="preserve">___  _          _   ___</text>
 <text x="38.8" y="122" fill="#c9d1d9" font-weight="700" xml:space="preserve">| _ \(_)_ _____ | |_/ __| __ ___ _ __  ___</text>
 <text x="38.8" y="141" fill="#c9d1d9" font-weight="700" xml:space="preserve">|  _/| \ V / _ \|  _\__ \/ _/ _ \ &#x27;_ \/ -_)</text>
 <text x="38.8" y="160" fill="#c9d1d9" font-weight="700" xml:space="preserve">|_|  |_|\_/\___/ \__|___/\__\___/ .__/\___|</text>
 <text x="307.6" y="179" fill="#c9d1d9" font-weight="700" xml:space="preserve">|_|</text>
-<text x="38.8" y="198" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">v1.0.0 · passive public-data OSINT · created by</text>
+<text x="38.8" y="198" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">v1.1.0 · passive public-data OSINT · created by</text>
 <text x="442.0" y="198" fill="#c9d1d9" font-weight="700" xml:space="preserve">@qyyur</text>
 <text x="500.8" y="198" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">https://t.me/qyyur</text>
-<text x="38.8" y="217" fill="#c9d1d9" xml:space="preserve">@github ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 91/91 55 found</text>
-<text x="22.0" y="236" fill="#c9d1d9" font-weight="700" xml:space="preserve">@github                                                                                 </text>
-<text x="22.0" y="255" fill="#c9d1d9" xml:space="preserve">╭─────────────────┬──────────┬────────┬────────────────────────────────────────────────╮</text>
+<text x="38.8" y="217" fill="#c9d1d9" xml:space="preserve">@durov ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17/17 8 found</text>
+<text x="22.0" y="236" fill="#c9d1d9" font-weight="700" xml:space="preserve">@durov                                                                                  </text>
+<text x="22.0" y="255" fill="#c9d1d9" xml:space="preserve">╭──────────────────┬──────────┬───────────┬────────────────────────────────────────────╮</text>
 <text x="22.0" y="274" fill="#c9d1d9" xml:space="preserve">│</text>
-<text x="38.8" y="274" fill="#c9d1d9" font-weight="700" xml:space="preserve">Site           </text>
-<text x="173.2" y="274" fill="#c9d1d9" xml:space="preserve">│</text>
-<text x="190.0" y="274" fill="#c9d1d9" font-weight="700" xml:space="preserve">Category</text>
-<text x="265.6" y="274" fill="#c9d1d9" xml:space="preserve">│</text>
-<text x="282.4" y="274" fill="#c9d1d9" font-weight="700" xml:space="preserve">Status</text>
-<text x="341.2" y="274" fill="#c9d1d9" xml:space="preserve">│</text>
-<text x="358.0" y="274" fill="#c9d1d9" font-weight="700" xml:space="preserve">URL                                           </text>
+<text x="38.8" y="274" fill="#c9d1d9" font-weight="700" xml:space="preserve">Site            </text>
+<text x="181.6" y="274" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="198.4" y="274" fill="#c9d1d9" font-weight="700" xml:space="preserve">Category</text>
+<text x="274.0" y="274" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="290.8" y="274" fill="#c9d1d9" font-weight="700" xml:space="preserve">Status   </text>
+<text x="374.8" y="274" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="391.6" y="274" fill="#c9d1d9" font-weight="700" xml:space="preserve">URL                                       </text>
 <text x="752.8" y="274" fill="#c9d1d9" xml:space="preserve">│</text>
-<text x="22.0" y="293" fill="#c9d1d9" xml:space="preserve">├─────────────────┼──────────┼────────┼────────────────────────────────────────────────┤</text>
-<text x="22.0" y="312" fill="#c9d1d9" xml:space="preserve">│ About.me        │</text>
-<text x="190.0" y="312" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">social  </text>
-<text x="265.6" y="312" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="312" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="312" fill="#c9d1d9" xml:space="preserve">│ https://about.me/github                        │</text>
-<text x="22.0" y="331" fill="#c9d1d9" xml:space="preserve">│ BugCrowd        │</text>
-<text x="190.0" y="331" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="331" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="331" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="331" fill="#c9d1d9" xml:space="preserve">│ https://bugcrowd.com/github                    │</text>
-<text x="22.0" y="350" fill="#c9d1d9" xml:space="preserve">│ Clubhouse       │</text>
-<text x="190.0" y="350" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">social  </text>
-<text x="265.6" y="350" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="350" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="350" fill="#c9d1d9" xml:space="preserve">│ https://www.clubhouse.com/@github              │</text>
-<text x="22.0" y="369" fill="#c9d1d9" xml:space="preserve">│ Codechef        │</text>
-<text x="190.0" y="369" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="369" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="369" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="369" fill="#c9d1d9" xml:space="preserve">│ https://www.codechef.com/users/github          │</text>
-<text x="22.0" y="388" fill="#c9d1d9" xml:space="preserve">│ Codeforces      │</text>
-<text x="190.0" y="388" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="388" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="388" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="388" fill="#c9d1d9" xml:space="preserve">│ https://codeforces.com/profile/github          │</text>
-<text x="22.0" y="407" fill="#c9d1d9" xml:space="preserve">│ Coders Rank     │</text>
-<text x="190.0" y="407" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="407" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="407" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="407" fill="#c9d1d9" xml:space="preserve">│ https://profile.codersrank.io/user/github/     │</text>
-<text x="22.0" y="426" fill="#c9d1d9" xml:space="preserve">│ Codewars        │</text>
-<text x="190.0" y="426" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="426" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="426" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="426" fill="#c9d1d9" xml:space="preserve">│ https://www.codewars.com/users/github          │</text>
-<text x="22.0" y="445" fill="#c9d1d9" xml:space="preserve">│ Cplusplus       │</text>
-<text x="190.0" y="445" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="445" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="445" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="445" fill="#c9d1d9" xml:space="preserve">│ https://cplusplus.com/user/github              │</text>
-<text x="22.0" y="464" fill="#c9d1d9" xml:space="preserve">│ Crowdin         │</text>
-<text x="190.0" y="464" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="464" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="464" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="464" fill="#c9d1d9" xml:space="preserve">│ https://crowdin.com/profile/github             │</text>
-<text x="22.0" y="483" fill="#c9d1d9" xml:space="preserve">│ DEV Community   │</text>
-<text x="190.0" y="483" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="483" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="483" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="483" fill="#c9d1d9" xml:space="preserve">│ https://dev.to/github                          │</text>
-<text x="22.0" y="502" fill="#c9d1d9" xml:space="preserve">│ devRant         │</text>
-<text x="190.0" y="502" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="502" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="502" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="502" fill="#c9d1d9" xml:space="preserve">│ https://devrant.com/users/github               │</text>
-<text x="22.0" y="521" fill="#c9d1d9" xml:space="preserve">│ Discord.bio     │</text>
-<text x="190.0" y="521" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">social  </text>
-<text x="265.6" y="521" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="521" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="521" fill="#c9d1d9" xml:space="preserve">│ https://discords.com/api-v2/bio/details/github │</text>
-<text x="22.0" y="540" fill="#c9d1d9" xml:space="preserve">│ Docker Hub      │</text>
-<text x="190.0" y="540" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="540" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="540" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="540" fill="#c9d1d9" xml:space="preserve">│ https://hub.docker.com/u/github/               │</text>
-<text x="22.0" y="559" fill="#c9d1d9" xml:space="preserve">│ drive2          │</text>
-<text x="190.0" y="559" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">social  </text>
-<text x="265.6" y="559" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="559" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="559" fill="#c9d1d9" xml:space="preserve">│ https://www.drive2.ru/users/github             │</text>
-<text x="22.0" y="578" fill="#c9d1d9" xml:space="preserve">│ Flipboard       │</text>
-<text x="190.0" y="578" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">social  </text>
-<text x="265.6" y="578" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="578" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="578" fill="#c9d1d9" xml:space="preserve">│ https://flipboard.com/@github                  │</text>
-<text x="22.0" y="597" fill="#c9d1d9" xml:space="preserve">│ GitBook         │</text>
-<text x="190.0" y="597" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="597" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="597" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="597" fill="#c9d1d9" xml:space="preserve">│ https://github.gitbook.io/                     │</text>
-<text x="22.0" y="616" fill="#c9d1d9" xml:space="preserve">│ Gitea           │</text>
-<text x="190.0" y="616" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="616" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="616" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="616" fill="#c9d1d9" xml:space="preserve">│ https://gitea.com/github                       │</text>
-<text x="22.0" y="635" fill="#c9d1d9" xml:space="preserve">│ Gitee           │</text>
-<text x="190.0" y="635" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="635" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="635" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="635" fill="#c9d1d9" xml:space="preserve">│ https://gitee.com/github                       │</text>
-<text x="22.0" y="654" fill="#c9d1d9" xml:space="preserve">│ GitHub          │</text>
-<text x="190.0" y="654" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="654" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="654" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="654" fill="#c9d1d9" xml:space="preserve">│ https://www.github.com/github                  │</text>
-<text x="22.0" y="673" fill="#c9d1d9" xml:space="preserve">│ habr            │</text>
-<text x="190.0" y="673" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="673" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="673" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="673" fill="#c9d1d9" xml:space="preserve">│ https://habr.com/ru/users/github               │</text>
-<text x="22.0" y="692" fill="#c9d1d9" xml:space="preserve">│ Hackaday        │</text>
-<text x="190.0" y="692" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="692" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="692" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="692" fill="#c9d1d9" xml:space="preserve">│ https://hackaday.io/github                     │</text>
-<text x="22.0" y="711" fill="#c9d1d9" xml:space="preserve">│ HackerEarth     │</text>
-<text x="190.0" y="711" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="711" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="711" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="711" fill="#c9d1d9" xml:space="preserve">│ https://hackerearth.com/@github                │</text>
-<text x="22.0" y="730" fill="#c9d1d9" xml:space="preserve">│ HackerOne       │</text>
-<text x="190.0" y="730" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="730" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="730" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="730" fill="#c9d1d9" xml:space="preserve">│ https://hackerone.com/github                   │</text>
-<text x="22.0" y="749" fill="#c9d1d9" xml:space="preserve">│ HackerRank      │</text>
-<text x="190.0" y="749" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="749" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="749" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="749" fill="#c9d1d9" xml:space="preserve">│ https://hackerrank.com/github                  │</text>
-<text x="22.0" y="768" fill="#c9d1d9" xml:space="preserve">│ HackMD          │</text>
-<text x="190.0" y="768" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="768" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="768" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="768" fill="#c9d1d9" xml:space="preserve">│ https://hackmd.io/@github                      │</text>
-<text x="22.0" y="787" fill="#c9d1d9" xml:space="preserve">│ Hugging Face    │</text>
-<text x="190.0" y="787" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="787" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="787" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="787" fill="#c9d1d9" xml:space="preserve">│ https://huggingface.co/github                  │</text>
-<text x="22.0" y="806" fill="#c9d1d9" xml:space="preserve">│ IFTTT           │</text>
-<text x="190.0" y="806" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="806" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="806" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="806" fill="#c9d1d9" xml:space="preserve">│ https://www.ifttt.com/p/github                 │</text>
-<text x="22.0" y="825" fill="#c9d1d9" xml:space="preserve">│ Instructables   │</text>
-<text x="190.0" y="825" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="825" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="825" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="825" fill="#c9d1d9" xml:space="preserve">│ https://www.instructables.com/member/github    │</text>
-<text x="22.0" y="844" fill="#c9d1d9" xml:space="preserve">│ Itch.io         │</text>
-<text x="190.0" y="844" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="844" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="844" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="844" fill="#c9d1d9" xml:space="preserve">│ https://github.itch.io/                        │</text>
-<text x="22.0" y="863" fill="#c9d1d9" xml:space="preserve">│ kaskus          │</text>
-<text x="190.0" y="863" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">social  </text>
-<text x="265.6" y="863" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="863" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="863" fill="#c9d1d9" xml:space="preserve">│ https://www.kaskus.co.id/@github               │</text>
-<text x="22.0" y="882" fill="#c9d1d9" xml:space="preserve">│ Linktree        │</text>
-<text x="190.0" y="882" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">social  </text>
-<text x="265.6" y="882" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="882" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="882" fill="#c9d1d9" xml:space="preserve">│ https://linktr.ee/github                       │</text>
-<text x="22.0" y="901" fill="#c9d1d9" xml:space="preserve">│ LottieFiles     │</text>
-<text x="190.0" y="901" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="901" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="901" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="901" fill="#c9d1d9" xml:space="preserve">│ https://lottiefiles.com/github                 │</text>
-<text x="22.0" y="920" fill="#c9d1d9" xml:space="preserve">│ minds           │</text>
-<text x="190.0" y="920" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">social  </text>
-<text x="265.6" y="920" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="920" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="920" fill="#c9d1d9" xml:space="preserve">│ https://www.minds.com/github/                  │</text>
-<text x="22.0" y="939" fill="#c9d1d9" xml:space="preserve">│ mstdn.social    │</text>
-<text x="190.0" y="939" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">social  </text>
-<text x="265.6" y="939" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="939" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="939" fill="#c9d1d9" xml:space="preserve">│ https://mstdn.social/@github                   │</text>
-<text x="22.0" y="958" fill="#c9d1d9" xml:space="preserve">│ Myspace         │</text>
-<text x="190.0" y="958" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">social  </text>
-<text x="265.6" y="958" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="958" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="958" fill="#c9d1d9" xml:space="preserve">│ https://myspace.com/github                     │</text>
-<text x="22.0" y="977" fill="#c9d1d9" xml:space="preserve">│ Naver           │</text>
-<text x="190.0" y="977" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">social  </text>
-<text x="265.6" y="977" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="977" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="977" fill="#c9d1d9" xml:space="preserve">│ https://blog.naver.com/github                  │</text>
-<text x="22.0" y="996" fill="#c9d1d9" xml:space="preserve">│ omg.lol         │</text>
-<text x="190.0" y="996" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">social  </text>
-<text x="265.6" y="996" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="996" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="996" fill="#c9d1d9" xml:space="preserve">│ https://github.omg.lol                         │</text>
-<text x="22.0" y="1015" fill="#c9d1d9" xml:space="preserve">│ Open Collective │</text>
-<text x="190.0" y="1015" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="1015" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="1015" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="1015" fill="#c9d1d9" xml:space="preserve">│ https://opencollective.com/github              │</text>
-<text x="22.0" y="1034" fill="#c9d1d9" xml:space="preserve">│ Packagist       │</text>
-<text x="190.0" y="1034" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="1034" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="1034" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="1034" fill="#c9d1d9" xml:space="preserve">│ https://packagist.org/packages/github/         │</text>
-<text x="22.0" y="1053" fill="#c9d1d9" xml:space="preserve">│ Pastebin        │</text>
-<text x="190.0" y="1053" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="1053" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="1053" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="1053" fill="#c9d1d9" xml:space="preserve">│ https://pastebin.com/u/github                  │</text>
-<text x="22.0" y="1072" fill="#c9d1d9" xml:space="preserve">│ pikabu          │</text>
-<text x="190.0" y="1072" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">social  </text>
-<text x="265.6" y="1072" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="1072" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="1072" fill="#c9d1d9" xml:space="preserve">│ https://pikabu.ru/@github                      │</text>
-<text x="22.0" y="1091" fill="#c9d1d9" xml:space="preserve">│ Pinterest       │</text>
-<text x="190.0" y="1091" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">social  </text>
-<text x="265.6" y="1091" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="1091" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="1091" fill="#c9d1d9" xml:space="preserve">│ https://www.pinterest.com/github/              │</text>
-<text x="22.0" y="1110" fill="#c9d1d9" xml:space="preserve">│ Plurk           │</text>
-<text x="190.0" y="1110" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">social  </text>
-<text x="265.6" y="1110" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="1110" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="1110" fill="#c9d1d9" xml:space="preserve">│ https://www.plurk.com/github                   │</text>
-<text x="22.0" y="1129" fill="#c9d1d9" xml:space="preserve">│ RubyGems        │</text>
-<text x="190.0" y="1129" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="1129" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="1129" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="1129" fill="#c9d1d9" xml:space="preserve">│ https://rubygems.org/profiles/github           │</text>
-<text x="22.0" y="1148" fill="#c9d1d9" xml:space="preserve">│ Slides          │</text>
-<text x="190.0" y="1148" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
-<text x="265.6" y="1148" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="1148" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="1148" fill="#c9d1d9" xml:space="preserve">│ https://slides.com/github                      │</text>
-<text x="22.0" y="1167" fill="#c9d1d9" xml:space="preserve">│ Snapchat        │</text>
-<text x="190.0" y="1167" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">social  </text>
-<text x="265.6" y="1167" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="1167" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="1167" fill="#c9d1d9" xml:space="preserve">│ https://www.snapchat.com/add/github            │</text>
-<text x="22.0" y="1186" fill="#c9d1d9" xml:space="preserve">│ SpaceHey        │</text>
-<text x="190.0" y="1186" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">social  </text>
-<text x="265.6" y="1186" fill="#c9d1d9" xml:space="preserve">│ </text>
-<text x="282.4" y="1186" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
-<text x="341.2" y="1186" fill="#c9d1d9" xml:space="preserve">│ https://spacehey.com/github                    │</text>
+<text x="22.0" y="293" fill="#c9d1d9" xml:space="preserve">├──────────────────┼──────────┼───────────┼────────────────────────────────────────────┤</text>
+<text x="22.0" y="312" fill="#c9d1d9" xml:space="preserve">│ Aparat           │</text>
+<text x="198.4" y="312" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">iran    </text>
+<text x="274.0" y="312" fill="#c9d1d9" xml:space="preserve">│ </text>
+<text x="290.8" y="312" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
+<text x="374.8" y="312" fill="#c9d1d9" xml:space="preserve">│ https://www.aparat.com/durov/              │</text>
+<text x="22.0" y="331" fill="#c9d1d9" xml:space="preserve">│ Bale             │</text>
+<text x="198.4" y="331" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">iran    </text>
+<text x="274.0" y="331" fill="#c9d1d9" xml:space="preserve">│ </text>
+<text x="290.8" y="331" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
+<text x="374.8" y="331" fill="#c9d1d9" xml:space="preserve">│ https://ble.ir/durov                       │</text>
+<text x="22.0" y="350" fill="#c9d1d9" xml:space="preserve">│ Bluesky          │</text>
+<text x="198.4" y="350" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">social  </text>
+<text x="274.0" y="350" fill="#c9d1d9" xml:space="preserve">│ </text>
+<text x="290.8" y="350" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
+<text x="374.8" y="350" fill="#c9d1d9" xml:space="preserve">│ https://bsky.app/profile/durov.bsky.social │</text>
+<text x="22.0" y="369" fill="#c9d1d9" xml:space="preserve">│ GitHub           │</text>
+<text x="198.4" y="369" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dev     </text>
+<text x="274.0" y="369" fill="#c9d1d9" xml:space="preserve">│ </text>
+<text x="290.8" y="369" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
+<text x="374.8" y="369" fill="#c9d1d9" xml:space="preserve">│ https://www.github.com/durov               │</text>
+<text x="22.0" y="388" fill="#c9d1d9" xml:space="preserve">│ Soroush Plus     │</text>
+<text x="198.4" y="388" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">iran    </text>
+<text x="274.0" y="388" fill="#c9d1d9" xml:space="preserve">│ </text>
+<text x="290.8" y="388" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
+<text x="374.8" y="388" fill="#c9d1d9" xml:space="preserve">│ https://splus.ir/durov                     │</text>
+<text x="22.0" y="407" fill="#c9d1d9" xml:space="preserve">│ Telegram         │</text>
+<text x="198.4" y="407" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">social  </text>
+<text x="274.0" y="407" fill="#c9d1d9" xml:space="preserve">│ </text>
+<text x="290.8" y="407" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
+<text x="374.8" y="407" fill="#c9d1d9" xml:space="preserve">│ https://t.me/durov                         │</text>
+<text x="22.0" y="426" fill="#c9d1d9" xml:space="preserve">│ VK               │</text>
+<text x="198.4" y="426" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">social  </text>
+<text x="274.0" y="426" fill="#c9d1d9" xml:space="preserve">│ </text>
+<text x="290.8" y="426" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
+<text x="374.8" y="426" fill="#c9d1d9" xml:space="preserve">│ https://vk.com/durov                       │</text>
+<text x="22.0" y="445" fill="#c9d1d9" xml:space="preserve">│ YouTube          │</text>
+<text x="198.4" y="445" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">media   </text>
+<text x="274.0" y="445" fill="#c9d1d9" xml:space="preserve">│ </text>
+<text x="290.8" y="445" fill="#c9d1d9" font-weight="700" xml:space="preserve">found</text>
+<text x="374.8" y="445" fill="#c9d1d9" xml:space="preserve">│ https://www.youtube.com/@durov             │</text>
+<text x="22.0" y="464" fill="#c9d1d9" xml:space="preserve">│ Eitaa            │</text>
+<text x="198.4" y="464" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">iran    </text>
+<text x="274.0" y="464" fill="#c9d1d9" xml:space="preserve">│ </text>
+<text x="290.8" y="464" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">not found</text>
+<text x="374.8" y="464" fill="#c9d1d9" xml:space="preserve">│ https://eitaa.com/durov                    │</text>
+<text x="22.0" y="483" fill="#c9d1d9" xml:space="preserve">│ Instagram        │</text>
+<text x="198.4" y="483" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">social  </text>
+<text x="274.0" y="483" fill="#c9d1d9" xml:space="preserve">│ blocked   │ https://www.instagram.com/durov/           │</text>
+<text x="22.0" y="502" fill="#c9d1d9" xml:space="preserve">│ Ponisha          │</text>
+<text x="198.4" y="502" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">iran    </text>
+<text x="274.0" y="502" fill="#c9d1d9" xml:space="preserve">│ </text>
+<text x="290.8" y="502" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">not found</text>
+<text x="374.8" y="502" fill="#c9d1d9" xml:space="preserve">│ https://ponisha.ir/profile/durov           │</text>
+<text x="22.0" y="521" fill="#c9d1d9" xml:space="preserve">│ Quera            │</text>
+<text x="198.4" y="521" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">iran    </text>
+<text x="274.0" y="521" fill="#c9d1d9" xml:space="preserve">│ </text>
+<text x="290.8" y="521" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">not found</text>
+<text x="374.8" y="521" fill="#c9d1d9" xml:space="preserve">│ https://quera.org/profile/durov            │</text>
+<text x="22.0" y="540" fill="#c9d1d9" xml:space="preserve">│ Reddit           │</text>
+<text x="198.4" y="540" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">social  </text>
+<text x="274.0" y="540" fill="#c9d1d9" xml:space="preserve">│ blocked   │ https://www.reddit.com/user/durov          │</text>
+<text x="22.0" y="559" fill="#c9d1d9" xml:space="preserve">│ Twitch           │</text>
+<text x="198.4" y="559" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">media   </text>
+<text x="274.0" y="559" fill="#c9d1d9" xml:space="preserve">│ </text>
+<text x="290.8" y="559" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">not found</text>
+<text x="374.8" y="559" fill="#c9d1d9" xml:space="preserve">│ https://www.twitch.tv/durov                │</text>
+<text x="22.0" y="578" fill="#c9d1d9" xml:space="preserve">│ Virgool          │</text>
+<text x="198.4" y="578" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">iran    </text>
+<text x="274.0" y="578" fill="#c9d1d9" xml:space="preserve">│ error     │ https://virgool.io/@durov                  │</text>
+<text x="22.0" y="597" fill="#c9d1d9" xml:space="preserve">│ X (Twitter)      │</text>
+<text x="198.4" y="597" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">social  </text>
+<text x="274.0" y="597" fill="#c9d1d9" xml:space="preserve">│ </text>
+<text x="290.8" y="597" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">not found</text>
+<text x="374.8" y="597" fill="#c9d1d9" xml:space="preserve">│ https://x.com/durov                        │</text>
+<text x="22.0" y="616" fill="#c9d1d9" xml:space="preserve">│ zoodbashcity.com │</text>
+<text x="198.4" y="616" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">iran    </text>
+<text x="274.0" y="616" fill="#c9d1d9" xml:space="preserve">│ </text>
+<text x="290.8" y="616" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">not found</text>
+<text x="374.8" y="616" fill="#c9d1d9" xml:space="preserve">│ https://zoodbashcity.com/profile/durov     │</text>
+<text x="22.0" y="635" fill="#c9d1d9" xml:space="preserve">╰──────────────────┴──────────┴───────────┴────────────────────────────────────────────╯</text>
+<text x="38.8" y="654" fill="#c9d1d9" font-weight="700" xml:space="preserve">8 found</text>
+<text x="106.0" y="654" fill="#c9d1d9" xml:space="preserve">· 0 unreliable · 2 blocked · </text>
+<text x="349.6" y="654" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">6 not found · 1 errors · 17 checked</text>
+<text x="232.0" y="673" fill="#c9d1d9" font-weight="700" xml:space="preserve">Findings                          </text>
+<text x="38.8" y="692" fill="#c9d1d9" font-weight="700" xml:space="preserve">Severity</text>
+<text x="131.2" y="692" fill="#c9d1d9" font-weight="700" xml:space="preserve">Finding                            </text>
+<text x="450.4" y="692" fill="#c9d1d9" font-weight="700" xml:space="preserve">Entity</text>
+<text x="30.4" y="711" fill="#c9d1d9" xml:space="preserve">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ </text>
+<text x="38.8" y="730" fill="#c9d1d9" xml:space="preserve">LOW        8 public profiles found for &#x27;durov&#x27;  </text>
+<text x="450.4" y="730" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">durov </text>
+<text x="22.0" y="749" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">9 entities · 8 links · 1 findings · 4.09s · created by @qyyur https://t.me/qyyur</text>
 </g>
 </svg>
