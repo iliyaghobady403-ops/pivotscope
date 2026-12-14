@@ -1,0 +1,18 @@
+PivotScope
+Copyright (c) 2026 qyyur — creator. Telegram: @qyyur (https://t.me/qyyur)
+https://github.com/iliyaghobady403-ops/pivotscope
+
+Please keep this credit when you redistribute or fork PivotScope.
+
+Third-party data
+----------------
+* src/pivotscope/data/sites.json — username site rules are partially derived from the
+  Sherlock Project (https://github.com/sherlock-project/sherlock), MIT License,
+  Copyright (c) 2019 Sherlock Project. Every rule was re-validated by PivotScope's own
+  claimed/random self-test before inclusion; breach/infostealer lookups were removed.
+* src/pivotscope/data/disposable.json — disposable-email-domains list
+  (https://github.com/disposable-email-domains/disposable-email-domains), CC0 1.0.
+
+Public data services queried at runtime (no API keys): Cloudflare DNS-over-HTTPS,
+rdap.org (IANA RDAP bootstrap), crt.sh, Cert Spotter, Gravatar, ipwho.is, ip-api.com.
+Respect each service's terms of use and rate limits.

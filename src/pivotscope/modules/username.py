@@ -1,0 +1,188 @@
+"""Username presence across 100+ sites with self-calibrating false-positive detection.
+
+For every site we also probe a random, almost-certainly-unregistered username. If the site
+"finds" that one too, its detection rule is unreliable right now (soft-404s, WAF pages, A/B
+tests...) and the hit is downgraded to `unreliable` instead of being reported as a match.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import re
+import secrets
+import string
+from dataclasses import dataclass, field
+from importlib import resources
+from pathlib import Path
+from typing import Any
+from urllib.parse import quote
+
+from pivotscope.config import Settings
+from pivotscope.models import Investigation, entity_id
+from pivotscope.net import Net, Response
+
+MODULE = "username"
+
+WAF_MARKERS = (
+    "cf-browser-verification",
+    "cf_chl_opt",
+    "challenge-platform",
+    "Just a moment...",
+    "Attention Required! | Cloudflare",
+    "px-captcha",
+    "_Incapsula_Resource",
+    "DDoS protection by",
+    "captcha-delivery.com",
+    "Please verify you are a human",
+    "/cdn-cgi/challenge-platform",
+)
+
+FOUND, NOT_FOUND, UNRELIABLE, BLOCKED, INVALID, ERROR = "found", "not_found", "unreliable", "blocked", "invalid", "error"
+
+
+@dataclass
+class Site:
+    name: str
+    url: str
+    main: str
+    check: str  # status | message | redirect
+    category: str = "other"
+    absent: list[str] = field(default_factory=list)
+    probe: str | None = None
+    regex: str | None = None
+    claimed: str | None = None
+    nsfw: bool = False
+    headers: dict[str, str] = field(default_factory=dict)
+
+    def profile_url(self, user: str) -> str:
+        return self.url.replace("{}", quote(user, safe="@._-"))
+
+    def probe_url(self, user: str) -> str:
+        return (self.probe or self.url).replace("{}", quote(user, safe="@._-"))
+
+    def valid(self, user: str) -> bool:
+        return not self.regex or re.search(self.regex, user) is not None
+
+
+def load_sites(extra: str | Path | None = None, include_nsfw: bool = False) -> list[Site]:
+    raw = json.loads(resources.files("pivotscope.data").joinpath("sites.json").read_text("utf-8"))
+    if extra:
+        raw.update(json.loads(Path(extra).read_text("utf-8")))
+    sites = []
+    for name, d in raw.items():
+        if name.startswith("$"):
+            continue
+        s = Site(
+            name=name,
+            url=d["url"],
+            main=d.get("main", d["url"]),
+            check=d["check"],
+            category=d.get("category", "other"),
+            absent=d.get("absent", []),
+            probe=d.get("probe"),
+            regex=d.get("regex"),
+            claimed=d.get("claimed"),
+            nsfw=d.get("nsfw", False),
+            headers=d.get("headers", {}),
+        )
+        if s.nsfw and not include_nsfw:
+            continue
+        sites.append(s)
+    return sorted(sites, key=lambda s: s.name.lower())
+
+
+def classify(site: Site, resp: Response, user: str) -> str:
+    """Pure detection logic — unit tested."""
+    body = resp.text or ""
+    if resp.status in (403, 429, 503) or any(m in body for m in WAF_MARKERS):
+        # a protection page: we do not bypass it, we just say so
+        if resp.status in (403, 429, 503) or "captcha" in body.lower() or "challenge" in body.lower():
+            return BLOCKED
+    if site.check == "status":
+        if 200 <= resp.status < 300:
+            return FOUND
+        if resp.status in (404, 410) or 300 <= resp.status < 400 or resp.status == 400:
+            return NOT_FOUND
+        return ERROR
+    if site.check == "message":
+        if resp.status >= 500:
+            return ERROR
+        if any(a and a in body for a in site.absent):
+            return NOT_FOUND
+        return FOUND if resp.status < 400 else NOT_FOUND
+    if site.check == "redirect":
+        # the site redirects unknown users elsewhere; redirects are not followed for these sites
+        return FOUND if 200 <= resp.status < 300 and not resp.history else NOT_FOUND
+    return ERROR
+
+
+def random_username(n: int = 14) -> str:
+    alphabet = string.ascii_lowercase + string.digits
+    return "zq" + "".join(secrets.choice(alphabet) for _ in range(n - 2))
+
+
+async def check_site(net: Net, site: Site, user: str, calibrate: bool = True, control: str | None = None) -> dict[str, Any]:
+    out: dict[str, Any] = {"site": site.name, "category": site.category, "url": site.profile_url(user)}
+    if not site.valid(user):
+        return {**out, "status": INVALID, "reason": "username format not allowed on this site"}
+    try:
+        follow = site.check != "redirect"
+        resp = await net.get(site.probe_url(user), headers=site.headers, browser=True, follow_redirects=follow)
+        status = classify(site, resp, user)
+        out.update(http=resp.status, ms=int(resp.elapsed * 1000))
+        if status == FOUND and calibrate:
+            ctrl = control or random_username()
+            cresp = await net.get(site.probe_url(ctrl), headers=site.headers, browser=True, follow_redirects=follow)
+            if classify(site, cresp, ctrl) == FOUND:
+                status = UNRELIABLE
+                out["reason"] = "site also 'found' a random control username — detection unreliable right now"
+        out["status"] = status
+    except Exception as e:  # network errors are data, not crashes
+        out.update(status=ERROR, reason=str(e)[:200])
+    return out
+
+
+async def run(
+    target: str,
+    inv: Investigation,
+    net: Net,
+    settings: Settings,
+    depth: int = 0,
+    sites: list[Site] | None = None,
+    only: list[str] | None = None,
+    progress: Any = None,
+    **_: Any,
+) -> dict[str, Any]:
+    user = target.strip().lstrip("@")
+    sites = sites or load_sites(settings.sites_file, settings.include_nsfw)
+    if only:
+        wanted = {o.lower() for o in only}
+        sites = [s for s in sites if s.name.lower() in wanted or s.category.lower() in wanted]
+    uid = inv.add_entity("username", user, source=MODULE, depth=depth)
+    control = random_username()
+
+    async def one(s: Site) -> dict[str, Any]:
+        r = await check_site(net, s, user, settings.calibrate, control)
+        if progress:
+            progress(r)
+        return r
+
+    results = await asyncio.gather(*(one(s) for s in sites))
+    found = [r for r in results if r["status"] == FOUND]
+    for r in found:
+        aid = inv.add_entity("account", r["url"], source=MODULE, depth=depth, site=r["site"], category=r["category"])
+        inv.link(uid, aid, f"has account on {r['site']}", MODULE)
+    summary = {s: sum(1 for r in results if r["status"] == s) for s in (FOUND, NOT_FOUND, UNRELIABLE, BLOCKED, INVALID, ERROR)}
+    summary["checked"] = len(results)
+    if found:
+        inv.add_finding(
+            MODULE, uid, f"{len(found)} public profiles found for '{user}'", "low" if len(found) < 10 else "medium", ", ".join(r["site"] for r in found[:25])
+        )
+    payload = {"username": user, "summary": summary, "results": sorted(results, key=lambda r: (r["status"] != FOUND, r["site"].lower()))}
+    inv.add_result(MODULE, user, payload)
+    return payload
+
+
+def account_entity(url: str) -> str:
+    return entity_id("account", url)

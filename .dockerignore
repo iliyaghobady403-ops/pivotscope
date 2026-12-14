@@ -1,0 +1,10 @@
+.venv
+.git
+tmp
+dist
+build
+**/__pycache__
+.pytest_cache
+.ruff_cache
+docs
+assets

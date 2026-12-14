@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="854" height="1442" viewBox="0 0 854 1442" role="img" aria-label="pivotscope domain python.org">
+<defs><linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2230"/><stop offset="1" stop-color="#161b26"/></linearGradient></defs>
+<rect x="0.5" y="0.5" width="853" height="1441" rx="12" fill="#0d1117" stroke="#30363d"/>
+<path d="M12.5 0.5h829a12 12 0 0 1 12 12v22.5h-853v-22.5a12 12 0 0 1 12-12z" fill="url(#bar)"/>
+<circle cx="22" cy="18" r="6" fill="#ff5f57"/><circle cx="42" cy="18" r="6" fill="#febc2e"/><circle cx="62" cy="18" r="6" fill="#28c840"/>
+<text x="427" y="22" fill="#8b949e" font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" text-anchor="middle">pivotscope domain python.org</text>
+<g font-family="JetBrains Mono,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace" font-size="13.6">
+<text x="22.0" y="65" fill="#5ff0a8" font-weight="700" xml:space="preserve">$</text>
+<text x="38.8" y="65" fill="#c9d1d9" font-weight="700" xml:space="preserve">pivotscope domain python.org</text>
+<text x="47.2" y="103" fill="#c9d1d9" font-weight="700" xml:space="preserve">___  _          _   ___</text>
+<text x="38.8" y="122" fill="#c9d1d9" font-weight="700" xml:space="preserve">| _ \(_)_ _____ | |_/ __| __ ___ _ __  ___</text>
+<text x="38.8" y="141" fill="#c9d1d9" font-weight="700" xml:space="preserve">|  _/| \ V / _ \|  _\__ \/ _/ _ \ &#x27;_ \/ -_)</text>
+<text x="38.8" y="160" fill="#c9d1d9" font-weight="700" xml:space="preserve">|_|  |_|\_/\___/ \__|___/\__\___/ .__/\___|</text>
+<text x="307.6" y="179" fill="#c9d1d9" font-weight="700" xml:space="preserve">|_|</text>
+<text x="38.8" y="198" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">v1.0.0 · passive public-data OSINT · created by</text>
+<text x="442.0" y="198" fill="#c9d1d9" font-weight="700" xml:space="preserve">@qyyur</text>
+<text x="500.8" y="198" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">https://t.me/qyyur</text>
+<text x="38.8" y="236" fill="#c9d1d9" xml:space="preserve">▸ domain    python.org</text>
+<text x="22.0" y="255" fill="#c9d1d9" font-weight="700" xml:space="preserve">DNS · python.org                                                                          </text>
+<text x="22.0" y="274" fill="#c9d1d9" xml:space="preserve">╭──────┬─────────────────────────────────────────────────────────────────────────────────╮</text>
+<text x="22.0" y="293" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="38.8" y="293" fill="#c9d1d9" font-weight="700" xml:space="preserve">A   </text>
+<text x="80.8" y="293" fill="#c9d1d9" xml:space="preserve">│ 151.101.64.223                                                                  │</text>
+<text x="22.0" y="312" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="80.8" y="312" fill="#c9d1d9" xml:space="preserve">│ 151.101.0.223                                                                   │</text>
+<text x="22.0" y="331" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="80.8" y="331" fill="#c9d1d9" xml:space="preserve">│ 151.101.192.223                                                                 │</text>
+<text x="22.0" y="350" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="80.8" y="350" fill="#c9d1d9" xml:space="preserve">│ 151.101.128.223                                                                 │</text>
+<text x="22.0" y="369" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="38.8" y="369" fill="#c9d1d9" font-weight="700" xml:space="preserve">AAAA</text>
+<text x="80.8" y="369" fill="#c9d1d9" xml:space="preserve">│ 2a04:4e42:600::223                                                              │</text>
+<text x="22.0" y="388" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="80.8" y="388" fill="#c9d1d9" xml:space="preserve">│ 2a04:4e42:400::223                                                              │</text>
+<text x="22.0" y="407" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="80.8" y="407" fill="#c9d1d9" xml:space="preserve">│ 2a04:4e42:200::223                                                              │</text>
+<text x="22.0" y="426" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="80.8" y="426" fill="#c9d1d9" xml:space="preserve">│ 2a04:4e42::223                                                                  │</text>
+<text x="22.0" y="445" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="38.8" y="445" fill="#c9d1d9" font-weight="700" xml:space="preserve">MX  </text>
+<text x="80.8" y="445" fill="#c9d1d9" xml:space="preserve">│ 50 mail.python.org.                                                             │</text>
+<text x="22.0" y="464" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="38.8" y="464" fill="#c9d1d9" font-weight="700" xml:space="preserve">NS  </text>
+<text x="80.8" y="464" fill="#c9d1d9" xml:space="preserve">│ ns-1134.awsdns-13.org                                                           │</text>
+<text x="22.0" y="483" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="80.8" y="483" fill="#c9d1d9" xml:space="preserve">│ ns-2046.awsdns-63.co.uk                                                         │</text>
+<text x="22.0" y="502" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="80.8" y="502" fill="#c9d1d9" xml:space="preserve">│ ns-484.awsdns-60.com                                                            │</text>
+<text x="22.0" y="521" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="80.8" y="521" fill="#c9d1d9" xml:space="preserve">│ ns-981.awsdns-58.net                                                            │</text>
+<text x="22.0" y="540" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="38.8" y="540" fill="#c9d1d9" font-weight="700" xml:space="preserve">TXT </text>
+<text x="80.8" y="540" fill="#c9d1d9" xml:space="preserve">│ 888acb5757da46ad83b7e341ec544c64                                                │</text>
+<text x="22.0" y="559" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="80.8" y="559" fill="#c9d1d9" xml:space="preserve">│ MS=73147F1EC0843C399CF17F586EC6B8EAF8C57961                                     │</text>
+<text x="22.0" y="578" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="80.8" y="578" fill="#c9d1d9" xml:space="preserve">│ _globalsign-domain-verification=B57sRQpmte4G4w-gavZbVNmmNsMxGp5kcL19UP2599      │</text>
+<text x="22.0" y="597" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="80.8" y="597" fill="#c9d1d9" xml:space="preserve">│ anthropic-domain-verification-x3xt87=cFLP3aL71pAYPZLQR7JKvRhcF                  │</text>
+<text x="22.0" y="616" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="80.8" y="616" fill="#c9d1d9" xml:space="preserve">│ google-site-verification=9852CbTRhQ51-9gCUayPbGYqJeBle_MXLb6E4AL_qQk            │</text>
+<text x="22.0" y="635" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="80.8" y="635" fill="#c9d1d9" xml:space="preserve">│ google-site-verification=QALZObrGl2OVG8lWUE40uVSMCAka316yADn9ZfCU5OA            │</text>
+<text x="22.0" y="654" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="80.8" y="654" fill="#c9d1d9" xml:space="preserve">│ google-site-verification=dqhMiMzpbkSyEhgjGKyEOMlEg2tF0MSHD7UN-MYfD-M            │</text>
+<text x="22.0" y="673" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="80.8" y="673" fill="#c9d1d9" xml:space="preserve">│ google-site-verification=w3b8mU3wU6cZ8uSrj3E_5f1frPejJskDpSp_nMWJ99o            │</text>
+<text x="22.0" y="692" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="80.8" y="692" fill="#c9d1d9" xml:space="preserve">│ libera-1298aas                                                                  │</text>
+<text x="22.0" y="711" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="80.8" y="711" fill="#c9d1d9" xml:space="preserve">│ openai-domain-verification=dv-VgeNijVDgW7g56UZyGIVyKNr                          │</text>
+<text x="22.0" y="730" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="80.8" y="730" fill="#c9d1d9" xml:space="preserve">│ status-page-domain-verification=9y2klhzbxsgk                                    │</text>
+<text x="22.0" y="749" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="80.8" y="749" fill="#c9d1d9" xml:space="preserve">│ twilio-domain-verification=1c295667813cc0aaae819ed7657818f8                     │</text>
+<text x="22.0" y="768" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="38.8" y="768" fill="#c9d1d9" font-weight="700" xml:space="preserve">SOA </text>
+<text x="80.8" y="768" fill="#c9d1d9" xml:space="preserve">│ ns-2046.awsdns-63.co.uk. awsdns-hostmaster.amazon.com. 1 7200 900 1209600 86400 │</text>
+<text x="22.0" y="787" fill="#c9d1d9" xml:space="preserve">╰──────┴─────────────────────────────────────────────────────────────────────────────────╯</text>
+<text x="22.0" y="806" fill="#c9d1d9" font-weight="700" xml:space="preserve">Registration (rdap)                                                                             </text>
+<text x="22.0" y="825" fill="#c9d1d9" xml:space="preserve">╭─────────────┬────────────────────────────────────────────────────────────────────────────────╮</text>
+<text x="22.0" y="844" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="38.8" y="844" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">registrar  </text>
+<text x="139.6" y="844" fill="#c9d1d9" xml:space="preserve">│ Gandi SAS                                                                      │</text>
+<text x="22.0" y="863" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="38.8" y="863" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">created    </text>
+<text x="139.6" y="863" fill="#c9d1d9" xml:space="preserve">│ 1995-03-27T05:00:00.545Z                                                       │</text>
+<text x="22.0" y="882" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="38.8" y="882" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">expires    </text>
+<text x="139.6" y="882" fill="#c9d1d9" xml:space="preserve">│ 2033-03-28T05:00:00Z                                                           │</text>
+<text x="22.0" y="901" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="38.8" y="901" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">nameservers</text>
+<text x="139.6" y="901" fill="#c9d1d9" xml:space="preserve">│ ns-1134.awsdns-13.org, ns-2046.awsdns-63.co.uk, ns-484.awsdns-60.com,          │</text>
+<text x="22.0" y="920" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="139.6" y="920" fill="#c9d1d9" xml:space="preserve">│ ns-981.awsdns-58.net                                                           │</text>
+<text x="22.0" y="939" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="38.8" y="939" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">dnssec     </text>
+<text x="139.6" y="939" fill="#c9d1d9" xml:space="preserve">│ False                                                                          │</text>
+<text x="22.0" y="958" fill="#c9d1d9" xml:space="preserve">╰─────────────┴────────────────────────────────────────────────────────────────────────────────╯</text>
+<text x="22.0" y="977" fill="#c9d1d9" xml:space="preserve">╭─ Email-spoofing protection ────────────────────────────────────────────────────────────────╮</text>
+<text x="22.0" y="996" fill="#c9d1d9" xml:space="preserve">│ </text>
+<text x="38.8" y="996" fill="#c9d1d9" font-weight="700" xml:space="preserve">C</text>
+<text x="64.0" y="996" fill="#c9d1d9" xml:space="preserve">SPF </text>
+<text x="97.6" y="996" fill="#c9d1d9" font-weight="700" xml:space="preserve">B</text>
+<text x="114.4" y="996" fill="#c9d1d9" xml:space="preserve">(softfail) · DMARC </text>
+<text x="274.0" y="996" fill="#c9d1d9" font-weight="700" xml:space="preserve">D</text>
+<text x="290.8" y="996" fill="#c9d1d9" xml:space="preserve">(none) · DKIM </text>
+<text x="408.4" y="996" fill="#c9d1d9" font-weight="700" xml:space="preserve">google, k2, k3, mailjet</text>
+<text x="610.0" y="996" fill="#c9d1d9" xml:space="preserve">· MTA-STS no · BIMI no │</text>
+<text x="22.0" y="1015" fill="#c9d1d9" xml:space="preserve">╰────────────────────────────────────────────────────────────────────────────────────────────╯</text>
+<text x="22.0" y="1034" fill="#c9d1d9" font-weight="700" xml:space="preserve">Website                                                                          </text>
+<text x="22.0" y="1053" fill="#c9d1d9" xml:space="preserve">╭──────────────────┬────────────────────────────────────────────────────────────╮</text>
+<text x="22.0" y="1072" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="38.8" y="1072" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">url             </text>
+<text x="181.6" y="1072" fill="#c9d1d9" xml:space="preserve">│ https://www.python.org/                                    │</text>
+<text x="22.0" y="1091" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="38.8" y="1091" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">status          </text>
+<text x="181.6" y="1091" fill="#c9d1d9" xml:space="preserve">│ 200                                                        │</text>
+<text x="22.0" y="1110" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="38.8" y="1110" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">title           </text>
+<text x="181.6" y="1110" fill="#c9d1d9" xml:space="preserve">│ Welcome to Python.org                                      │</text>
+<text x="22.0" y="1129" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="38.8" y="1129" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">server          </text>
+<text x="181.6" y="1129" fill="#c9d1d9" xml:space="preserve">│ nginx                                                      │</text>
+<text x="22.0" y="1148" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="38.8" y="1148" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">security headers</text>
+<text x="181.6" y="1148" fill="#c9d1d9" xml:space="preserve">│ 2/6                                                        │</text>
+<text x="22.0" y="1167" fill="#c9d1d9" xml:space="preserve">│</text>
+<text x="38.8" y="1167" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">tech            </text>
+<text x="181.6" y="1167" fill="#c9d1d9" xml:space="preserve">│ Fastly, nginx, Varnish, jQuery, Font Awesome, HSTS preload │</text>
+<text x="22.0" y="1186" fill="#c9d1d9" xml:space="preserve">╰──────────────────┴────────────────────────────────────────────────────────────╯</text>
+<text x="391.6" y="1205" fill="#c9d1d9" font-weight="700" xml:space="preserve">Findings                                            </text>
+<text x="38.8" y="1243" fill="#c9d1d9" font-weight="700" xml:space="preserve">Severity</text>
+<text x="131.2" y="1243" fill="#c9d1d9" font-weight="700" xml:space="preserve">Finding                                                             </text>
+<text x="727.6" y="1243" fill="#c9d1d9" font-weight="700" xml:space="preserve">Entity    </text>
+<text x="30.4" y="1262" fill="#c9d1d9" xml:space="preserve">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ </text>
+<text x="38.8" y="1281" fill="#c9d1d9" font-weight="700" xml:space="preserve">MEDIUM</text>
+<text x="131.2" y="1281" fill="#c9d1d9" xml:space="preserve">DMARC: p=none: monitoring only, spoofed mail still delivered          </text>
+<text x="727.6" y="1281" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">python.org</text>
+<text x="38.8" y="1300" fill="#c9d1d9" xml:space="preserve">LOW        Email-spoofing protection grade: C                                    </text>
+<text x="727.6" y="1300" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">python.org</text>
+<text x="38.8" y="1319" fill="#c9d1d9" xml:space="preserve">LOW        Missing security headers: CSP, MIME sniffing protection,              </text>
+<text x="727.6" y="1319" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">python.org</text>
+<text x="131.2" y="1338" fill="#c9d1d9" xml:space="preserve">Referrer-Policy, Permissions-Policy                                   </text>
+<text x="38.8" y="1357" fill="#c9d1d9" xml:space="preserve">INFO       Registration expires 2033-03-28                                       </text>
+<text x="727.6" y="1357" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">python.org</text>
+<text x="22.0" y="1414" fill="#c9d1d9" fill-opacity="0.62" xml:space="preserve">21 entities · 20 links · 4 findings · 0.05s · created by @qyyur https://t.me/qyyur</text>
+</g>
+</svg>

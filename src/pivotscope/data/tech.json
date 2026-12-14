@@ -1,0 +1,528 @@
+[
+ {
+  "name": "Cloudflare",
+  "category": "CDN / WAF",
+  "headers": {
+   "server": "cloudflare",
+   "cf-ray": "."
+  }
+ },
+ {
+  "name": "Fastly",
+  "category": "CDN",
+  "headers": {
+   "x-served-by": "cache-",
+   "via": "varnish|fastly",
+   "x-fastly-request-id": "."
+  }
+ },
+ {
+  "name": "Akamai",
+  "category": "CDN",
+  "headers": {
+   "x-akamai-transformed": ".",
+   "server": "AkamaiGHost|AkamaiNetStorage"
+  }
+ },
+ {
+  "name": "Amazon CloudFront",
+  "category": "CDN",
+  "headers": {
+   "x-amz-cf-id": ".",
+   "via": "cloudfront"
+  }
+ },
+ {
+  "name": "Amazon S3",
+  "category": "Storage",
+  "headers": {
+   "server": "AmazonS3"
+  }
+ },
+ {
+  "name": "AWS ELB",
+  "category": "Load balancer",
+  "headers": {
+   "server": "awselb"
+  },
+  "cookies": [
+   "AWSALB"
+  ]
+ },
+ {
+  "name": "Google Cloud",
+  "category": "Hosting",
+  "headers": {
+   "via": "1.1 google",
+   "server": "Google Frontend|gws"
+  }
+ },
+ {
+  "name": "Vercel",
+  "category": "Hosting",
+  "headers": {
+   "server": "Vercel",
+   "x-vercel-id": "."
+  }
+ },
+ {
+  "name": "Netlify",
+  "category": "Hosting",
+  "headers": {
+   "server": "Netlify",
+   "x-nf-request-id": "."
+  }
+ },
+ {
+  "name": "GitHub Pages",
+  "category": "Hosting",
+  "headers": {
+   "server": "GitHub.com",
+   "x-github-request-id": "."
+  }
+ },
+ {
+  "name": "Cloudflare Pages",
+  "category": "Hosting",
+  "html": [
+   "cdn-cgi/pages"
+  ],
+  "headers": {
+   "x-pages-": "."
+  }
+ },
+ {
+  "name": "Heroku",
+  "category": "Hosting",
+  "headers": {
+   "via": "vegur"
+  }
+ },
+ {
+  "name": "Microsoft Azure",
+  "category": "Hosting",
+  "headers": {
+   "x-azure-ref": ".",
+   "x-ms-request-id": "."
+  }
+ },
+ {
+  "name": "nginx",
+  "category": "Web server",
+  "headers": {
+   "server": "nginx"
+  }
+ },
+ {
+  "name": "Apache",
+  "category": "Web server",
+  "headers": {
+   "server": "apache"
+  }
+ },
+ {
+  "name": "Microsoft IIS",
+  "category": "Web server",
+  "headers": {
+   "server": "IIS"
+  }
+ },
+ {
+  "name": "LiteSpeed",
+  "category": "Web server",
+  "headers": {
+   "server": "LiteSpeed"
+  }
+ },
+ {
+  "name": "Caddy",
+  "category": "Web server",
+  "headers": {
+   "server": "Caddy"
+  }
+ },
+ {
+  "name": "OpenResty",
+  "category": "Web server",
+  "headers": {
+   "server": "openresty"
+  }
+ },
+ {
+  "name": "Envoy",
+  "category": "Proxy",
+  "headers": {
+   "server": "envoy",
+   "x-envoy-upstream-service-time": "."
+  }
+ },
+ {
+  "name": "Varnish",
+  "category": "Cache",
+  "headers": {
+   "x-varnish": ".",
+   "via": "varnish"
+  }
+ },
+ {
+  "name": "PHP",
+  "category": "Language",
+  "headers": {
+   "x-powered-by": "PHP"
+  },
+  "cookies": [
+   "PHPSESSID"
+  ]
+ },
+ {
+  "name": "ASP.NET",
+  "category": "Framework",
+  "headers": {
+   "x-aspnet-version": ".",
+   "x-powered-by": "ASP\\.NET"
+  },
+  "cookies": [
+   "ASP\\.NET_SessionId"
+  ]
+ },
+ {
+  "name": "Express",
+  "category": "Framework",
+  "headers": {
+   "x-powered-by": "Express"
+  }
+ },
+ {
+  "name": "Next.js",
+  "category": "Framework",
+  "headers": {
+   "x-powered-by": "Next\\.js"
+  },
+  "html": [
+   "/_next/static/",
+   "__NEXT_DATA__"
+  ]
+ },
+ {
+  "name": "Nuxt",
+  "category": "Framework",
+  "html": [
+   "/_nuxt/",
+   "__NUXT__"
+  ]
+ },
+ {
+  "name": "Gatsby",
+  "category": "Framework",
+  "html": [
+   "___gatsby"
+  ]
+ },
+ {
+  "name": "Astro",
+  "category": "Framework",
+  "html": [
+   "astro-island",
+   "/_astro/"
+  ]
+ },
+ {
+  "name": "SvelteKit",
+  "category": "Framework",
+  "html": [
+   "__sveltekit"
+  ]
+ },
+ {
+  "name": "React",
+  "category": "JS library",
+  "html": [
+   "data-reactroot",
+   "react-dom"
+  ]
+ },
+ {
+  "name": "Vue.js",
+  "category": "JS library",
+  "html": [
+   "data-v-[0-9a-f]{6}",
+   "vue(\\.min)?\\.js"
+  ]
+ },
+ {
+  "name": "Angular",
+  "category": "Framework",
+  "html": [
+   "ng-version="
+  ]
+ },
+ {
+  "name": "jQuery",
+  "category": "JS library",
+  "html": [
+   "jquery[.-][0-9.]*(min\\.)?js"
+  ]
+ },
+ {
+  "name": "Bootstrap",
+  "category": "UI framework",
+  "html": [
+   "bootstrap(\\.min)?\\.(css|js)"
+  ]
+ },
+ {
+  "name": "Tailwind CSS",
+  "category": "UI framework",
+  "html": [
+   "tailwind"
+  ]
+ },
+ {
+  "name": "Django",
+  "category": "Framework",
+  "cookies": [
+   "csrftoken",
+   "django"
+  ],
+  "html": [
+   "csrfmiddlewaretoken"
+  ]
+ },
+ {
+  "name": "Laravel",
+  "category": "Framework",
+  "cookies": [
+   "laravel_session",
+   "XSRF-TOKEN"
+  ]
+ },
+ {
+  "name": "Ruby on Rails",
+  "category": "Framework",
+  "headers": {
+   "x-powered-by": "Phusion|Rails"
+  },
+  "html": [
+   "csrf-param\" content=\"authenticity_token"
+  ]
+ },
+ {
+  "name": "WordPress",
+  "category": "CMS",
+  "html": [
+   "wp-content/",
+   "wp-includes/"
+  ],
+  "headers": {
+   "link": "wp-json"
+  }
+ },
+ {
+  "name": "Drupal",
+  "category": "CMS",
+  "headers": {
+   "x-generator": "Drupal",
+   "x-drupal-cache": "."
+  },
+  "html": [
+   "Drupal\\.settings",
+   "/sites/default/files/"
+  ]
+ },
+ {
+  "name": "Joomla",
+  "category": "CMS",
+  "html": [
+   "/media/jui/",
+   "content=\"Joomla"
+  ]
+ },
+ {
+  "name": "Ghost",
+  "category": "CMS",
+  "html": [
+   "content=\"Ghost "
+  ]
+ },
+ {
+  "name": "Shopify",
+  "category": "E-commerce",
+  "headers": {
+   "x-shopid": ".",
+   "x-shopify-stage": "."
+  },
+  "html": [
+   "cdn\\.shopify\\.com"
+  ]
+ },
+ {
+  "name": "WooCommerce",
+  "category": "E-commerce",
+  "html": [
+   "woocommerce"
+  ]
+ },
+ {
+  "name": "Magento",
+  "category": "E-commerce",
+  "html": [
+   "Mage\\.Cookies",
+   "/static/version\\d+/frontend/"
+  ]
+ },
+ {
+  "name": "Wix",
+  "category": "Site builder",
+  "headers": {
+   "x-wix-request-id": "."
+  },
+  "html": [
+   "static\\.wixstatic\\.com"
+  ]
+ },
+ {
+  "name": "Squarespace",
+  "category": "Site builder",
+  "html": [
+   "static1\\.squarespace\\.com"
+  ]
+ },
+ {
+  "name": "Webflow",
+  "category": "Site builder",
+  "html": [
+   "webflow\\.(js|css)",
+   "data-wf-page"
+  ]
+ },
+ {
+  "name": "HubSpot",
+  "category": "Marketing",
+  "html": [
+   "js\\.hs-scripts\\.com",
+   "hs-analytics"
+  ]
+ },
+ {
+  "name": "Google Analytics",
+  "category": "Analytics",
+  "html": [
+   "google-analytics\\.com/(ga|analytics)\\.js",
+   "gtag\\(['\"]config['\"], ['\"]G-"
+  ]
+ },
+ {
+  "name": "Google Tag Manager",
+  "category": "Analytics",
+  "html": [
+   "googletagmanager\\.com/gtm\\.js"
+  ]
+ },
+ {
+  "name": "Meta Pixel",
+  "category": "Analytics",
+  "html": [
+   "connect\\.facebook\\.net/[^\"']*/fbevents\\.js"
+  ]
+ },
+ {
+  "name": "Hotjar",
+  "category": "Analytics",
+  "html": [
+   "static\\.hotjar\\.com"
+  ]
+ },
+ {
+  "name": "Plausible",
+  "category": "Analytics",
+  "html": [
+   "plausible\\.io/js"
+  ]
+ },
+ {
+  "name": "Matomo",
+  "category": "Analytics",
+  "html": [
+   "matomo\\.js",
+   "piwik\\.js"
+  ]
+ },
+ {
+  "name": "Segment",
+  "category": "Analytics",
+  "html": [
+   "cdn\\.segment\\.com"
+  ]
+ },
+ {
+  "name": "Sentry",
+  "category": "Monitoring",
+  "html": [
+   "browser\\.sentry-cdn\\.com",
+   "sentry\\.io"
+  ]
+ },
+ {
+  "name": "Stripe",
+  "category": "Payments",
+  "html": [
+   "js\\.stripe\\.com"
+  ]
+ },
+ {
+  "name": "reCAPTCHA",
+  "category": "Security",
+  "html": [
+   "google\\.com/recaptcha"
+  ]
+ },
+ {
+  "name": "hCaptcha",
+  "category": "Security",
+  "html": [
+   "hcaptcha\\.com"
+  ]
+ },
+ {
+  "name": "Cloudflare Turnstile",
+  "category": "Security",
+  "html": [
+   "challenges\\.cloudflare\\.com/turnstile"
+  ]
+ },
+ {
+  "name": "Intercom",
+  "category": "Support",
+  "html": [
+   "widget\\.intercom\\.io"
+  ]
+ },
+ {
+  "name": "Zendesk",
+  "category": "Support",
+  "html": [
+   "static\\.zdassets\\.com"
+  ]
+ },
+ {
+  "name": "Font Awesome",
+  "category": "Fonts",
+  "html": [
+   "font-?awesome"
+  ]
+ },
+ {
+  "name": "Google Fonts",
+  "category": "Fonts",
+  "html": [
+   "fonts\\.googleapis\\.com"
+  ]
+ },
+ {
+  "name": "HSTS preload",
+  "category": "Security",
+  "headers": {
+   "strict-transport-security": "preload"
+  }
+ }
+]

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PivotScope — passive OSINT that pivots · by @qyyur</title>
+<meta name="description" content="Open-source, keyless OSINT recon: usernames on 198 sites, domains, emails, IPs, phones and EXIF, auto-pivoted into a correlation graph. Created by @qyyur.">
+<meta property="og:title" content="PivotScope — passive OSINT that pivots"><meta property="og:image" content="assets/report.png">
+<link rel="icon" href="assets/logo.svg">
+<style>
+:root{--bg:#07090f;--p:#0e131d;--l:#1e2738;--t:#dbe4f3;--m:#7d8aa5;--a:#5ee7ff;--b:#a78bfa;--g:#3ddc97}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--a);text-decoration:none}.w{max-width:1120px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}nav .brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:18px}nav .links a{margin-left:20px;color:var(--m)}nav .links a:hover{color:var(--t)}
+.hero{padding:70px 0 40px;text-align:center;background:radial-gradient(800px 300px at 50% 0%,rgba(94,231,255,.13),transparent 70%)}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.05;margin:0 0 18px;letter-spacing:-.02em}h1 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--m);font-size:19px;max-width:760px;margin:0 auto 30px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.btn{padding:12px 20px;border-radius:12px;border:1px solid var(--l);background:var(--p);color:var(--t);font-weight:600}.btn.pri{background:linear-gradient(90deg,var(--a),var(--b));color:#07090f;border:0}
+pre{background:#0b0f18;border:1px solid var(--l);border-radius:14px;padding:16px 18px;overflow:auto;font:14px/1.6 JetBrains Mono,ui-monospace,Menlo,monospace;color:#c9d1d9;text-align:left}
+.shot{margin:46px auto 0;border-radius:18px;border:1px solid var(--l);box-shadow:0 30px 90px rgba(94,231,255,.12);max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:30px 0}
+.card{background:var(--p);border:1px solid var(--l);border-radius:16px;padding:20px}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--m);font-size:14.5px}
+h2{font-size:30px;margin:70px 0 10px;text-align:center}.sub{color:var(--m);text-align:center;margin:0 0 10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:860px){.two{grid-template-columns:1fr}}.two img{width:100%;border-radius:14px;border:1px solid var(--l)}
+.ethic{border:1px solid #2d2610;background:#141108;border-radius:16px;padding:20px 24px;color:#e9dcb0;margin-top:20px}
+footer{margin-top:80px;padding:30px 0;border-top:1px solid var(--l);color:var(--m);text-align:center}footer b{color:var(--t)}
+</style></head><body>
+<div class="w"><nav><div class="brand"><img src="assets/logo.svg" width="34" alt="">PivotScope</div><div class="links"><a href="demo/report.html">Demo report</a><a href="https://github.com/iliyaghobady403-ops/pivotscope#usage">Docs</a><a href="https://github.com/iliyaghobady403-ops/pivotscope">GitHub</a><a href="https://t.me/qyyur">@qyyur</a></div></nav></div>
+<section class="hero"><div class="w">
+<h1>OSINT recon that <span>pivots</span>.</h1>
+<p class="lead">One command takes a username, email, domain, IP, phone or photo, runs the right passive checks, follows the trail and draws every connection in an offline interactive report. No API keys needed.</p>
+<div class="cta"><a class="btn pri" href="demo/report.html">Open the live demo report →</a><a class="btn" href="https://github.com/iliyaghobady403-ops/pivotscope">★ Star on GitHub</a><a class="btn" href="https://github.com/iliyaghobady403-ops/pivotscope/releases/latest">Download v1.0.0</a></div>
+<pre style="max-width:760px;margin:34px auto 0">$ pip install "git+https://github.com/iliyaghobady403-ops/pivotscope"
+$ pivotscope scan example.com someone@example.com johndoe --depth 1 -o report.html</pre>
+<a href="demo/report.html"><img class="shot" src="assets/report.png" alt="PivotScope report" width="1000"></a>
+</div></section>
+<div class="w">
+<h2>Everything in one graph</h2><p class="sub">Six passive modules. Every result becomes an entity, and every relationship becomes an edge.</p>
+<div class="grid">
+<div class="card"><h3>👤 Usernames</h3><p>198 self-tested sites in 9 categories. Each hit is checked against a random control username, so soft-404s show as <i>unreliable</i>, not as false matches.</p></div>
+<div class="card"><h3>🌐 Domains</h3><p>DNS over HTTPS, RDAP and WHOIS, CT-log subdomains, HTTP security headers, 66 tech fingerprints.</p></div>
+<div class="card"><h3>✉️ Email security</h3><p>SPF, DMARC, DKIM (30 selectors), MTA-STS, TLS-RPT and BIMI, rolled into an A–F spoofing grade.</p></div>
+<div class="card"><h3>📧 Emails</h3><p>Syntax and canonical form, MX, 11k disposable domains, role accounts, and public Gravatar profiles with linked accounts.</p></div>
+<div class="card"><h3>🖧 IPs</h3><p>RDAP owner and abuse contact, ASN, PTR, approximate location. Private ranges are never sent anywhere.</p></div>
+<div class="card"><h3>📞 Phones · 🖼 EXIF</h3><p>Offline libphonenumber parsing. EXIF, GPS map links, serial numbers and editing software from photos.</p></div>
+<div class="card"><h3>🧭 Auto-pivot</h3><p><code>--depth N</code> follows new emails, domains, IPs and, if you ask, usernames, breadth-first.</p></div>
+<div class="card"><h3>📦 Exports</h3><p>A single-file dark HTML report, plus JSON, CSV, and GraphML for Gephi or yEd.</p></div>
+<div class="card"><h3>🤖 Telegram bot</h3><p><code>pivotscope bot</code> with a user whitelist and per-user rate limits. Every answer includes the HTML report.</p></div>
+</div>
+<h2>Terminal-first</h2><p class="sub">A rich CLI with caching, retries, per-host rate limits, and a leak-free proxy and Tor mode.</p>
+<div class="two"><img src="assets/demo-username.png" alt="username demo"><img src="assets/demo-domain.png" alt="domain demo"></div>
+<h2>Responsible by design</h2>
+<div class="ethic">PivotScope reads only data that is public without logging in. It never uses credentials, breach or leak databases, or exploits. It does no CAPTCHA or WAF bypassing, and it has no Telegram-ID-to-phone or other private-data lookups. Protected pages are reported as <b>blocked</b>. Use it lawfully, with authorization, and respect people's privacy.</div>
+<footer>PivotScope v1.0.0 · MIT · Created by <b><a href="https://t.me/qyyur">@qyyur</a></b> (t.me/qyyur) · <a href="https://github.com/iliyaghobady403-ops/pivotscope">github.com/iliyaghobady403-ops/pivotscope</a></footer>
+</div></body></html>

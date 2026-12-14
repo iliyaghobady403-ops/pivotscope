@@ -1,0 +1,1611 @@
+{
+ "$comment": "Site rules for PivotScope. Partially derived from the Sherlock Project (MIT). Each rule passed a live claimed/random self-test when generated; run 'pivotscope sites check' to re-verify.",
+ "About.me": {
+  "url": "https://about.me/{}",
+  "main": "https://about.me/",
+  "check": "status",
+  "category": "social",
+  "claimed": "blue"
+ },
+ "addons.wago.io": {
+  "url": "https://addons.wago.io/user/{}",
+  "main": "https://addons.wago.io/",
+  "check": "status",
+  "category": "gaming",
+  "claimed": "blue"
+ },
+ "Airbit": {
+  "url": "https://airbit.com/{}",
+  "main": "https://airbit.com/",
+  "check": "status",
+  "category": "media",
+  "claimed": "airbit"
+ },
+ "akniga": {
+  "url": "https://akniga.org/profile/{}",
+  "main": "https://akniga.org/",
+  "check": "status",
+  "category": "media",
+  "claimed": "blue"
+ },
+ "Aparat": {
+  "url": "https://www.aparat.com/{}/",
+  "main": "https://www.aparat.com/",
+  "check": "status",
+  "category": "media",
+  "claimed": "jadi",
+  "probe": "https://www.aparat.com/api/fa/v1/user/user/information/username/{}"
+ },
+ "Arduino Forum": {
+  "url": "https://forum.arduino.cc/u/{}/summary",
+  "main": "https://forum.arduino.cc/",
+  "check": "status",
+  "category": "forum",
+  "claimed": "system"
+ },
+ "Asciinema": {
+  "url": "https://asciinema.org/~{}",
+  "main": "https://asciinema.org",
+  "check": "status",
+  "category": "dev",
+  "claimed": "red"
+ },
+ "Atcoder": {
+  "url": "https://atcoder.jp/users/{}",
+  "main": "https://atcoder.jp/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "ksun48"
+ },
+ "Audiojungle": {
+  "url": "https://audiojungle.net/user/{}",
+  "main": "https://audiojungle.net/",
+  "check": "status",
+  "category": "media",
+  "claimed": "blue",
+  "regex": "^[a-zA-Z0-9_]+$"
+ },
+ "AWS Skills Profile": {
+  "url": "https://skillsprofile.skillbuilder.aws/user/{}/",
+  "main": "https://skillsprofile.skillbuilder.aws",
+  "check": "message",
+  "category": "dev",
+  "claimed": "mayank04pant",
+  "absent": [
+   "shareProfileAccepted\":false"
+  ]
+ },
+ "BiggerPockets": {
+  "url": "https://www.biggerpockets.com/users/{}",
+  "main": "https://www.biggerpockets.com/",
+  "check": "status",
+  "category": "commerce",
+  "claimed": "blue"
+ },
+ "BioHacking": {
+  "url": "https://forum.dangerousthings.com/u/{}",
+  "main": "https://forum.dangerousthings.com/",
+  "check": "status",
+  "category": "lifestyle",
+  "claimed": "blue"
+ },
+ "Blipfoto": {
+  "url": "https://www.blipfoto.com/{}",
+  "main": "https://www.blipfoto.com/",
+  "check": "status",
+  "category": "media",
+  "claimed": "blue"
+ },
+ "Blitz Tactics": {
+  "url": "https://blitztactics.com/{}",
+  "main": "https://blitztactics.com/",
+  "check": "message",
+  "category": "gaming",
+  "claimed": "Lance5500",
+  "absent": [
+   "That page doesn't exist"
+  ]
+ },
+ "Blogger": {
+  "url": "https://{}.blogspot.com",
+  "main": "https://www.blogger.com/",
+  "check": "status",
+  "category": "blog",
+  "claimed": "blue",
+  "regex": "^[a-zA-Z][a-zA-Z0-9_-]*$"
+ },
+ "Bluesky": {
+  "url": "https://bsky.app/profile/{}.bsky.social",
+  "main": "https://bsky.app/",
+  "check": "status",
+  "category": "social",
+  "claimed": "mcuban",
+  "probe": "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor={}.bsky.social"
+ },
+ "BoardGameGeek": {
+  "url": "https://boardgamegeek.com/user/{}",
+  "main": "https://boardgamegeek.com/",
+  "check": "message",
+  "category": "gaming",
+  "claimed": "blue",
+  "absent": [
+   "\"isValid\":true"
+  ],
+  "probe": "https://api.geekdo.com/api/accounts/validate/username?username={}"
+ },
+ "BraveCommunity": {
+  "url": "https://community.brave.com/u/{}/",
+  "main": "https://community.brave.com/",
+  "check": "status",
+  "category": "forum",
+  "claimed": "blue"
+ },
+ "BugCrowd": {
+  "url": "https://bugcrowd.com/{}",
+  "main": "https://bugcrowd.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "ppfeister"
+ },
+ "Caddy Community": {
+  "url": "https://caddy.community/u/{}/summary",
+  "main": "https://caddy.community/",
+  "check": "status",
+  "category": "forum",
+  "claimed": "taako_magnusen"
+ },
+ "Car Talk Community": {
+  "url": "https://community.cartalk.com/u/{}/summary",
+  "main": "https://community.cartalk.com/",
+  "check": "status",
+  "category": "lifestyle",
+  "claimed": "always_fixing"
+ },
+ "Carbonmade": {
+  "url": "https://{}.carbonmade.com",
+  "main": "https://carbonmade.com/",
+  "check": "redirect",
+  "category": "media",
+  "claimed": "jenny",
+  "regex": "^[\\w@-]+?$"
+ },
+ "Carrd": {
+  "url": "https://{}.carrd.co/",
+  "main": "https://carrd.co/",
+  "check": "status",
+  "category": "commerce",
+  "claimed": "blue",
+  "regex": "^[a-zA-Z0-9_-]{3,50}$"
+ },
+ "CashApp": {
+  "url": "https://cash.app/${}",
+  "main": "https://cash.app",
+  "check": "status",
+  "category": "commerce",
+  "claimed": "hotdiggitydog"
+ },
+ "Cfx.re Forum": {
+  "url": "https://forum.cfx.re/u/{}/summary",
+  "main": "https://forum.cfx.re",
+  "check": "status",
+  "category": "forum",
+  "claimed": "hightowerlssd"
+ },
+ "CGTrader": {
+  "url": "https://www.cgtrader.com/{}",
+  "main": "https://www.cgtrader.com",
+  "check": "status",
+  "category": "media",
+  "claimed": "blue",
+  "regex": "^[^.]*?$"
+ },
+ "Chess": {
+  "url": "https://www.chess.com/member/{}",
+  "main": "https://www.chess.com/",
+  "check": "message",
+  "category": "gaming",
+  "claimed": "blue",
+  "absent": [
+   "Username is valid"
+  ],
+  "probe": "https://www.chess.com/callback/user/valid?username={}",
+  "regex": "^[a-zA-Z0-9_]{3,25}$"
+ },
+ "Clozemaster": {
+  "url": "https://www.clozemaster.com/players/{}",
+  "main": "https://www.clozemaster.com",
+  "check": "message",
+  "category": "gaming",
+  "claimed": "green",
+  "absent": [
+   "Oh no! Player not found."
+  ]
+ },
+ "Clubhouse": {
+  "url": "https://www.clubhouse.com/@{}",
+  "main": "https://www.clubhouse.com",
+  "check": "status",
+  "category": "social",
+  "claimed": "waniathar"
+ },
+ "CNET": {
+  "url": "https://www.cnet.com/profiles/{}/",
+  "main": "https://www.cnet.com/",
+  "check": "status",
+  "category": "lifestyle",
+  "claimed": "melliott",
+  "regex": "^[a-z].*$"
+ },
+ "Codechef": {
+  "url": "https://www.codechef.com/users/{}",
+  "main": "https://www.codechef.com/",
+  "check": "redirect",
+  "category": "dev",
+  "claimed": "blue"
+ },
+ "Codeforces": {
+  "url": "https://codeforces.com/profile/{}",
+  "main": "https://codeforces.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "tourist",
+  "probe": "https://codeforces.com/api/user.info?handles={}"
+ },
+ "Coders Rank": {
+  "url": "https://profile.codersrank.io/user/{}/",
+  "main": "https://codersrank.io/",
+  "check": "message",
+  "category": "dev",
+  "claimed": "rootkit7628",
+  "absent": [
+   "not a registered member"
+  ],
+  "regex": "^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$"
+ },
+ "Coderwall": {
+  "url": "https://coderwall.com/{}",
+  "main": "https://coderwall.com",
+  "check": "status",
+  "category": "dev",
+  "claimed": "hacker"
+ },
+ "Codewars": {
+  "url": "https://www.codewars.com/users/{}",
+  "main": "https://www.codewars.com",
+  "check": "status",
+  "category": "dev",
+  "claimed": "example"
+ },
+ "Contently": {
+  "url": "https://{}.contently.com/",
+  "main": "https://contently.com/",
+  "check": "redirect",
+  "category": "other",
+  "claimed": "jordanteicher",
+  "regex": "^[a-zA-Z][a-zA-Z0-9_-]*$"
+ },
+ "couchsurfing": {
+  "url": "https://www.couchsurfing.com/people/{}",
+  "main": "https://www.couchsurfing.com/",
+  "check": "status",
+  "category": "lifestyle",
+  "claimed": "blue"
+ },
+ "Cplusplus": {
+  "url": "https://cplusplus.com/user/{}",
+  "main": "https://cplusplus.com",
+  "check": "message",
+  "category": "dev",
+  "claimed": "mbozzi",
+  "absent": [
+   "<title>404 Page Not Found</title>"
+  ]
+ },
+ "Credly": {
+  "url": "https://www.credly.com/users/{}",
+  "main": "https://www.credly.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "credly"
+ },
+ "Crevado": {
+  "url": "https://{}.crevado.com",
+  "main": "https://crevado.com/",
+  "check": "status",
+  "category": "media",
+  "claimed": "blue",
+  "regex": "^[\\w@-]+?$"
+ },
+ "Crowdin": {
+  "url": "https://crowdin.com/profile/{}",
+  "main": "https://crowdin.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "blue",
+  "regex": "^[a-zA-Z0-9._-]{2,255}$"
+ },
+ "CryptoHack": {
+  "url": "https://cryptohack.org/user/{}/",
+  "main": "https://cryptohack.org/",
+  "check": "redirect",
+  "category": "dev",
+  "claimed": "blue"
+ },
+ "Cryptomator Forum": {
+  "url": "https://community.cryptomator.org/u/{}",
+  "main": "https://community.cryptomator.org/",
+  "check": "status",
+  "category": "forum",
+  "claimed": "michael"
+ },
+ "CTAN": {
+  "url": "https://ctan.org/author/{}",
+  "main": "https://ctan.org/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "briggs"
+ },
+ "dcinside": {
+  "url": "https://gallog.dcinside.com/{}",
+  "main": "https://www.dcinside.com/",
+  "check": "status",
+  "category": "social",
+  "claimed": "anrbrb"
+ },
+ "DEV Community": {
+  "url": "https://dev.to/{}",
+  "main": "https://dev.to/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "blue",
+  "regex": "^[a-zA-Z][a-zA-Z0-9_-]*$"
+ },
+ "devRant": {
+  "url": "https://devrant.com/users/{}",
+  "main": "https://devrant.com/",
+  "check": "redirect",
+  "category": "dev",
+  "claimed": "blue"
+ },
+ "Discord.bio": {
+  "url": "https://discords.com/api-v2/bio/details/{}",
+  "main": "https://discord.bio/",
+  "check": "message",
+  "category": "social",
+  "claimed": "robert",
+  "absent": [
+   "<title>Server Error (500)</title>"
+  ]
+ },
+ "Discuss.Elastic.co": {
+  "url": "https://discuss.elastic.co/u/{}",
+  "main": "https://discuss.elastic.co/",
+  "check": "status",
+  "category": "forum",
+  "claimed": "blue"
+ },
+ "Disqus": {
+  "url": "https://disqus.com/{}",
+  "main": "https://disqus.com/",
+  "check": "status",
+  "category": "forum",
+  "claimed": "blue"
+ },
+ "Docker Hub": {
+  "url": "https://hub.docker.com/u/{}/",
+  "main": "https://hub.docker.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "blue",
+  "probe": "https://hub.docker.com/v2/users/{}/"
+ },
+ "drive2": {
+  "url": "https://www.drive2.ru/users/{}",
+  "main": "https://www.drive2.ru/",
+  "check": "status",
+  "category": "social",
+  "claimed": "blue"
+ },
+ "fl": {
+  "url": "https://www.fl.ru/users/{}",
+  "main": "https://www.fl.ru/",
+  "check": "status",
+  "category": "commerce",
+  "claimed": "blue"
+ },
+ "Flickr": {
+  "url": "https://www.flickr.com/people/{}",
+  "main": "https://www.flickr.com/",
+  "check": "status",
+  "category": "media",
+  "claimed": "blue"
+ },
+ "Flipboard": {
+  "url": "https://flipboard.com/@{}",
+  "main": "https://flipboard.com/",
+  "check": "status",
+  "category": "social",
+  "claimed": "blue",
+  "regex": "^([a-zA-Z0-9_]){1,15}$"
+ },
+ "Football": {
+  "url": "https://www.rusfootball.info/user/{}/",
+  "main": "https://www.rusfootball.info/",
+  "check": "message",
+  "category": "lifestyle",
+  "claimed": "solo87",
+  "absent": [
+   "Пользователь с таким именем не найден"
+  ]
+ },
+ "Framapiaf": {
+  "url": "https://framapiaf.org/@{}",
+  "main": "https://framapiaf.org",
+  "check": "status",
+  "category": "social",
+  "claimed": "pylapp",
+  "regex": "^[a-zA-Z0-9_]{1,30}$"
+ },
+ "Freelancer": {
+  "url": "https://www.freelancer.com/u/{}",
+  "main": "https://www.freelancer.com/",
+  "check": "message",
+  "category": "commerce",
+  "claimed": "red0xff",
+  "absent": [
+   "\"users\":{}"
+  ],
+  "probe": "https://www.freelancer.com/api/users/0.1/users?usernames%5B%5D={}&compact=true"
+ },
+ "Freesound": {
+  "url": "https://freesound.org/people/{}/",
+  "main": "https://freesound.org/",
+  "check": "status",
+  "category": "media",
+  "claimed": "blue"
+ },
+ "geocaching": {
+  "url": "https://www.geocaching.com/p/default.aspx?u={}",
+  "main": "https://www.geocaching.com/",
+  "check": "status",
+  "category": "gaming",
+  "claimed": "blue"
+ },
+ "Giphy": {
+  "url": "https://giphy.com/{}",
+  "main": "https://giphy.com/",
+  "check": "message",
+  "category": "media",
+  "claimed": "red",
+  "absent": [
+   "<title> GIFs - Find &amp; Share on GIPHY</title>"
+  ]
+ },
+ "GitBook": {
+  "url": "https://{}.gitbook.io/",
+  "main": "https://gitbook.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "gitbook",
+  "regex": "^[\\w@-]+?$"
+ },
+ "Gitea": {
+  "url": "https://gitea.com/{}",
+  "main": "https://gitea.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "xorm"
+ },
+ "Gitee": {
+  "url": "https://gitee.com/{}",
+  "main": "https://gitee.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "wizzer"
+ },
+ "GitHub": {
+  "url": "https://www.github.com/{}",
+  "main": "https://www.github.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "blue",
+  "regex": "^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$"
+ },
+ "GitLab": {
+  "url": "https://gitlab.com/{}",
+  "main": "https://gitlab.com/",
+  "check": "message",
+  "category": "dev",
+  "claimed": "blue",
+  "absent": [
+   "[]"
+  ],
+  "probe": "https://gitlab.com/api/v4/users?username={}"
+ },
+ "GoodReads": {
+  "url": "https://www.goodreads.com/{}",
+  "main": "https://www.goodreads.com/",
+  "check": "status",
+  "category": "blog",
+  "claimed": "blue"
+ },
+ "Google Play": {
+  "url": "https://play.google.com/store/apps/developer?id={}",
+  "main": "https://play.google.com",
+  "check": "message",
+  "category": "other",
+  "claimed": "GitHub",
+  "absent": [
+   "the requested URL was not found on this server"
+  ]
+ },
+ "Gradle": {
+  "url": "https://plugins.gradle.org/u/{}",
+  "main": "https://gradle.org/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "jetbrains",
+  "regex": "^(?!-)[a-zA-Z0-9-]{3,}(?<!-)$"
+ },
+ "Gumroad": {
+  "url": "https://www.gumroad.com/{}",
+  "main": "https://www.gumroad.com/",
+  "check": "message",
+  "category": "commerce",
+  "claimed": "blue",
+  "absent": [
+   "Page not found (404) - Gumroad"
+  ],
+  "regex": "^[^.]*?$"
+ },
+ "habr": {
+  "url": "https://habr.com/ru/users/{}",
+  "main": "https://habr.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "blue"
+ },
+ "Hackaday": {
+  "url": "https://hackaday.io/{}",
+  "main": "https://hackaday.io/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "adam"
+ },
+ "HackerEarth": {
+  "url": "https://hackerearth.com/@{}",
+  "main": "https://hackerearth.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "naveennamani877"
+ },
+ "HackerNews": {
+  "url": "https://news.ycombinator.com/user?id={}",
+  "main": "https://news.ycombinator.com/",
+  "check": "message",
+  "category": "forum",
+  "claimed": "blue",
+  "absent": [
+   "No such user.",
+   "Sorry."
+  ]
+ },
+ "HackerOne": {
+  "url": "https://hackerone.com/{}",
+  "main": "https://hackerone.com/",
+  "check": "message",
+  "category": "dev",
+  "claimed": "stok",
+  "absent": [
+   "Page not found"
+  ]
+ },
+ "HackerRank": {
+  "url": "https://hackerrank.com/{}",
+  "main": "https://hackerrank.com/",
+  "check": "message",
+  "category": "dev",
+  "claimed": "satznova",
+  "absent": [
+   "Something went wrong"
+  ],
+  "regex": "^[^.]*?$"
+ },
+ "HackMD": {
+  "url": "https://hackmd.io/@{}",
+  "main": "https://hackmd.io/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "blue"
+ },
+ "HackTheBox": {
+  "url": "https://forum.hackthebox.com/u/{}",
+  "main": "https://forum.hackthebox.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "angar"
+ },
+ "Hugging Face": {
+  "url": "https://huggingface.co/{}",
+  "main": "https://huggingface.co/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "Pasanlaksitha"
+ },
+ "Icons8 Community": {
+  "url": "https://community.icons8.com/u/{}/summary",
+  "main": "https://community.icons8.com/",
+  "check": "status",
+  "category": "forum",
+  "claimed": "thefourCraft"
+ },
+ "IFTTT": {
+  "url": "https://www.ifttt.com/p/{}",
+  "main": "https://www.ifttt.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "blue",
+  "regex": "^[A-Za-z0-9]{3,35}$"
+ },
+ "Ifunny": {
+  "url": "https://ifunny.co/user/{}",
+  "main": "https://ifunny.co/",
+  "check": "status",
+  "category": "media",
+  "claimed": "agua"
+ },
+ "Imgur": {
+  "url": "https://imgur.com/user/{}",
+  "main": "https://imgur.com/",
+  "check": "status",
+  "category": "media",
+  "claimed": "blue",
+  "probe": "https://api.imgur.com/account/v1/accounts/{}?client_id=546c25a59c58ad7"
+ },
+ "imood": {
+  "url": "https://www.imood.com/users/{}",
+  "main": "https://www.imood.com/",
+  "check": "status",
+  "category": "social",
+  "claimed": "blue"
+ },
+ "Instructables": {
+  "url": "https://www.instructables.com/member/{}",
+  "main": "https://www.instructables.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "blue",
+  "probe": "https://www.instructables.com/json-api/showAuthorExists?screenName={}"
+ },
+ "interpals": {
+  "url": "https://www.interpals.net/{}",
+  "main": "https://www.interpals.net/",
+  "check": "message",
+  "category": "social",
+  "claimed": "blue",
+  "absent": [
+   "The requested user does not exist or is inactive"
+  ]
+ },
+ "Ionic Forum": {
+  "url": "https://forum.ionicframework.com/u/{}",
+  "main": "https://forum.ionicframework.com/",
+  "check": "status",
+  "category": "forum",
+  "claimed": "theblue222"
+ },
+ "Issuu": {
+  "url": "https://issuu.com/{}",
+  "main": "https://issuu.com/",
+  "check": "status",
+  "category": "blog",
+  "claimed": "jenny"
+ },
+ "Itch.io": {
+  "url": "https://{}.itch.io/",
+  "main": "https://itch.io/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "blue",
+  "regex": "^[\\w@-]+?$"
+ },
+ "Itemfix": {
+  "url": "https://www.itemfix.com/c/{}",
+  "main": "https://www.itemfix.com/",
+  "check": "message",
+  "category": "media",
+  "claimed": "blue",
+  "absent": [
+   "<title>ItemFix - Channel: </title>"
+  ]
+ },
+ "Joplin Forum": {
+  "url": "https://discourse.joplinapp.org/u/{}",
+  "main": "https://discourse.joplinapp.org/",
+  "check": "status",
+  "category": "forum",
+  "claimed": "laurent"
+ },
+ "Jupyter Community Forum": {
+  "url": "https://discourse.jupyter.org/u/{}/summary",
+  "main": "https://discourse.jupyter.org",
+  "check": "message",
+  "category": "forum",
+  "claimed": "choldgraf",
+  "absent": [
+   "Oops! That page doesn’t exist or is private."
+  ]
+ },
+ "Kaggle": {
+  "url": "https://www.kaggle.com/{}",
+  "main": "https://www.kaggle.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "dansbecker"
+ },
+ "kaskus": {
+  "url": "https://www.kaskus.co.id/@{}",
+  "main": "https://www.kaskus.co.id",
+  "check": "status",
+  "category": "social",
+  "claimed": "l0mbart",
+  "probe": "https://www.kaskus.co.id/api/users?username={}"
+ },
+ "Keybase": {
+  "url": "https://keybase.io/{}",
+  "main": "https://keybase.io/",
+  "check": "status",
+  "category": "forum",
+  "claimed": "blue"
+ },
+ "Kongregate": {
+  "url": "https://www.kongregate.com/accounts/{}",
+  "main": "https://www.kongregate.com/",
+  "check": "status",
+  "category": "gaming",
+  "claimed": "blue",
+  "regex": "^[a-zA-Z][a-zA-Z0-9_-]*$",
+  "headers": {
+   "Accept": "text/html"
+  }
+ },
+ "kwork": {
+  "url": "https://kwork.ru/user/{}",
+  "main": "https://www.kwork.ru/",
+  "check": "status",
+  "category": "commerce",
+  "claimed": "blue"
+ },
+ "Laracast": {
+  "url": "https://laracasts.com/@{}",
+  "main": "https://laracasts.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "user1",
+  "regex": "^[a-zA-Z0-9_-]{3,}$"
+ },
+ "leasehackr": {
+  "url": "https://forum.leasehackr.com/u/{}/summary/",
+  "main": "https://forum.leasehackr.com/",
+  "check": "status",
+  "category": "commerce",
+  "claimed": "adam"
+ },
+ "Linktree": {
+  "url": "https://linktr.ee/{}",
+  "main": "https://linktr.ee/",
+  "check": "message",
+  "category": "social",
+  "claimed": "anne",
+  "absent": [
+   "\"statusCode\":404"
+  ],
+  "regex": "^[\\w\\.]{2,30}$"
+ },
+ "LinuxFR.org": {
+  "url": "https://linuxfr.org/users/{}",
+  "main": "https://linuxfr.org/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "pylapp"
+ },
+ "Listed": {
+  "url": "https://listed.to/@{}",
+  "main": "https://listed.to/",
+  "check": "redirect",
+  "category": "dev",
+  "claimed": "listed"
+ },
+ "livelib": {
+  "url": "https://www.livelib.ru/reader/{}",
+  "main": "https://www.livelib.ru/",
+  "check": "status",
+  "category": "media",
+  "claimed": "blue"
+ },
+ "Lobsters": {
+  "url": "https://lobste.rs/u/{}",
+  "main": "https://lobste.rs/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "jcs",
+  "regex": "[A-Za-z0-9][A-Za-z0-9_-]{0,24}"
+ },
+ "LOR": {
+  "url": "https://www.linux.org.ru/people/{}/profile",
+  "main": "https://linux.org.ru/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "red"
+ },
+ "LottieFiles": {
+  "url": "https://lottiefiles.com/{}",
+  "main": "https://lottiefiles.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "lottiefiles"
+ },
+ "Mamot": {
+  "url": "https://mamot.fr/@{}",
+  "main": "https://mamot.fr/",
+  "check": "status",
+  "category": "social",
+  "claimed": "anciensEnssat",
+  "regex": "^[a-zA-Z0-9_]{1,30}$"
+ },
+ "mastodon.cloud": {
+  "url": "https://mastodon.cloud/@{}",
+  "main": "https://mastodon.cloud/",
+  "check": "status",
+  "category": "social",
+  "claimed": "TheAdmin"
+ },
+ "mastodon.social": {
+  "url": "https://mastodon.social/@{}",
+  "main": "https://chaos.social/",
+  "check": "status",
+  "category": "social",
+  "claimed": "Gargron"
+ },
+ "mastodon.xyz": {
+  "url": "https://mastodon.xyz/@{}",
+  "main": "https://mastodon.xyz/",
+  "check": "status",
+  "category": "social",
+  "claimed": "TheKinrar"
+ },
+ "minds": {
+  "url": "https://www.minds.com/{}/",
+  "main": "https://www.minds.com",
+  "check": "message",
+  "category": "social",
+  "claimed": "john",
+  "absent": [
+   "\"valid\":true"
+  ],
+  "probe": "https://www.minds.com/api/v3/register/validate?username={}"
+ },
+ "Minecraft": {
+  "url": "https://api.mojang.com/users/profiles/minecraft/{}",
+  "main": "https://minecraft.net/",
+  "check": "message",
+  "category": "gaming",
+  "claimed": "blue",
+  "absent": [
+   "Couldn't find any profile with name"
+  ],
+  "regex": "^.{1,25}$"
+ },
+ "MixCloud": {
+  "url": "https://www.mixcloud.com/{}/",
+  "main": "https://www.mixcloud.com/",
+  "check": "status",
+  "category": "media",
+  "claimed": "jenny",
+  "probe": "https://api.mixcloud.com/{}/"
+ },
+ "mstdn.social": {
+  "url": "https://mstdn.social/@{}",
+  "main": "https://mstdn.social/",
+  "check": "status",
+  "category": "social",
+  "claimed": "MagicLike"
+ },
+ "Mydealz": {
+  "url": "https://www.mydealz.de/profile/{}",
+  "main": "https://www.mydealz.de/",
+  "check": "status",
+  "category": "commerce",
+  "claimed": "blue"
+ },
+ "Mydramalist": {
+  "url": "https://www.mydramalist.com/profile/{}",
+  "main": "https://mydramalist.com",
+  "check": "message",
+  "category": "media",
+  "claimed": "elhadidy12398",
+  "absent": [
+   "The requested page was not found"
+  ]
+ },
+ "Myspace": {
+  "url": "https://myspace.com/{}",
+  "main": "https://myspace.com/",
+  "check": "status",
+  "category": "social",
+  "claimed": "blue"
+ },
+ "n8n Community": {
+  "url": "https://community.n8n.io/u/{}/summary",
+  "main": "https://community.n8n.io/",
+  "check": "status",
+  "category": "forum",
+  "claimed": "n8n"
+ },
+ "Naver": {
+  "url": "https://blog.naver.com/{}",
+  "main": "https://naver.com",
+  "check": "status",
+  "category": "social",
+  "claimed": "blue"
+ },
+ "Nightbot": {
+  "url": "https://nightbot.tv/t/{}/commands",
+  "main": "https://nightbot.tv/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "green",
+  "probe": "https://api.nightbot.tv/1/channels/t/{}"
+ },
+ "NintendoLife": {
+  "url": "https://www.nintendolife.com/users/{}",
+  "main": "https://www.nintendolife.com/",
+  "check": "status",
+  "category": "gaming",
+  "claimed": "goku"
+ },
+ "note": {
+  "url": "https://note.com/{}",
+  "main": "https://note.com/",
+  "check": "status",
+  "category": "media",
+  "claimed": "blue"
+ },
+ "Nothing Community": {
+  "url": "https://nothing.community/u/{}",
+  "main": "https://nothing.community/",
+  "check": "status",
+  "category": "forum",
+  "claimed": "Carl"
+ },
+ "omg.lol": {
+  "url": "https://{}.omg.lol",
+  "main": "https://home.omg.lol",
+  "check": "message",
+  "category": "social",
+  "claimed": "adam",
+  "absent": [
+   "\"available\": true"
+  ],
+  "probe": "https://api.omg.lol/address/{}/availability"
+ },
+ "Open Collective": {
+  "url": "https://opencollective.com/{}",
+  "main": "https://opencollective.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "sindresorhus"
+ },
+ "OpenGameArt": {
+  "url": "https://opengameart.org/users/{}",
+  "main": "https://opengameart.org",
+  "check": "status",
+  "category": "media",
+  "claimed": "ski"
+ },
+ "OpenStreetMap": {
+  "url": "https://www.openstreetmap.org/user/{}",
+  "main": "https://www.openstreetmap.org/",
+  "check": "status",
+  "category": "lifestyle",
+  "claimed": "blue",
+  "regex": "^[^.]*?$"
+ },
+ "OurDJTalk": {
+  "url": "https://ourdjtalk.com/members?username={}",
+  "main": "https://ourdjtalk.com/",
+  "check": "message",
+  "category": "media",
+  "claimed": "steve",
+  "absent": [
+   "The specified member cannot be found"
+  ]
+ },
+ "Outgress": {
+  "url": "https://outgress.com/agents/{}",
+  "main": "https://outgress.com/",
+  "check": "message",
+  "category": "gaming",
+  "claimed": "pylapp",
+  "absent": [
+   "Outgress - Error"
+  ]
+ },
+ "Packagist": {
+  "url": "https://packagist.org/packages/{}/",
+  "main": "https://packagist.org/",
+  "check": "redirect",
+  "category": "dev",
+  "claimed": "psr"
+ },
+ "Pastebin": {
+  "url": "https://pastebin.com/u/{}",
+  "main": "https://pastebin.com/",
+  "check": "message",
+  "category": "dev",
+  "claimed": "blue",
+  "absent": [
+   "Not Found (#404)"
+  ]
+ },
+ "Patreon": {
+  "url": "https://www.patreon.com/{}",
+  "main": "https://www.patreon.com/",
+  "check": "status",
+  "category": "commerce",
+  "claimed": "blue"
+ },
+ "PentesterLab": {
+  "url": "https://pentesterlab.com/profile/{}",
+  "main": "https://pentesterlab.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "0day",
+  "regex": "^[\\w]{4,30}$"
+ },
+ "pikabu": {
+  "url": "https://pikabu.ru/@{}",
+  "main": "https://pikabu.ru/",
+  "check": "status",
+  "category": "social",
+  "claimed": "blue"
+ },
+ "Pinterest": {
+  "url": "https://www.pinterest.com/{}/",
+  "main": "https://www.pinterest.com/",
+  "check": "status",
+  "category": "social",
+  "claimed": "blue",
+  "probe": "https://www.pinterest.com/oembed.json?url=https://www.pinterest.com/{}/"
+ },
+ "Playstrategy": {
+  "url": "https://playstrategy.org/@/{}",
+  "main": "https://playstrategy.org",
+  "check": "status",
+  "category": "gaming",
+  "claimed": "oruro"
+ },
+ "Plurk": {
+  "url": "https://www.plurk.com/{}",
+  "main": "https://www.plurk.com/",
+  "check": "message",
+  "category": "social",
+  "claimed": "plurkoffice",
+  "absent": [
+   "User Not Found!"
+  ]
+ },
+ "Pokemon Showdown": {
+  "url": "https://pokemonshowdown.com/users/{}",
+  "main": "https://pokemonshowdown.com",
+  "check": "status",
+  "category": "gaming",
+  "claimed": "blue"
+ },
+ "Python.org Discussions": {
+  "url": "https://discuss.python.org/u/{}/summary",
+  "main": "https://discuss.python.org",
+  "check": "message",
+  "category": "forum",
+  "claimed": "pablogsal",
+  "absent": [
+   "Oops! That page doesn’t exist or is private."
+  ]
+ },
+ "Rclone Forum": {
+  "url": "https://forum.rclone.org/u/{}",
+  "main": "https://forum.rclone.org/",
+  "check": "status",
+  "category": "forum",
+  "claimed": "ncw"
+ },
+ "ReverbNation": {
+  "url": "https://www.reverbnation.com/{}",
+  "main": "https://www.reverbnation.com/",
+  "check": "message",
+  "category": "media",
+  "claimed": "blue",
+  "absent": [
+   "Sorry, we couldn't find that page"
+  ]
+ },
+ "Ruby Forums": {
+  "url": "https://ruby-forum.com/u/{}/summary",
+  "main": "https://ruby-forums.com",
+  "check": "message",
+  "category": "forum",
+  "claimed": "rishard",
+  "absent": [
+   "Oops! That page doesn’t exist or is private."
+  ]
+ },
+ "RubyGems": {
+  "url": "https://rubygems.org/profiles/{}",
+  "main": "https://rubygems.org/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "blue",
+  "regex": "^[a-zA-Z][a-zA-Z0-9_-]{1,40}"
+ },
+ "Scratch": {
+  "url": "https://scratch.mit.edu/users/{}",
+  "main": "https://scratch.mit.edu/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "griffpatch"
+ },
+ "SEOForum": {
+  "url": "https://seoforum.com/@{}",
+  "main": "https://www.seoforum.com/",
+  "check": "status",
+  "category": "forum",
+  "claimed": "ko"
+ },
+ "sessionize": {
+  "url": "https://sessionize.com/{}",
+  "main": "https://sessionize.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "jason-mayes"
+ },
+ "Signal": {
+  "url": "https://community.signalusers.org/u/{}",
+  "main": "https://community.signalusers.org",
+  "check": "message",
+  "category": "social",
+  "claimed": "jlund",
+  "absent": [
+   "Oops! That page doesn’t exist or is private."
+  ]
+ },
+ "Sketchfab": {
+  "url": "https://sketchfab.com/{}",
+  "main": "https://sketchfab.com/",
+  "check": "status",
+  "category": "media",
+  "claimed": "blue"
+ },
+ "Slides": {
+  "url": "https://slides.com/{}",
+  "main": "https://slides.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "blue"
+ },
+ "Snapchat": {
+  "url": "https://www.snapchat.com/add/{}",
+  "main": "https://www.snapchat.com",
+  "check": "status",
+  "category": "social",
+  "claimed": "teamsnapchat",
+  "regex": "^[a-z][a-z-_.]{3,15}"
+ },
+ "SOOP": {
+  "url": "https://www.sooplive.co.kr/station/{}",
+  "main": "https://www.sooplive.co.kr/",
+  "check": "status",
+  "category": "media",
+  "claimed": "udkn",
+  "probe": "https://api-channel.sooplive.co.kr/v1.1/channel/{}/station"
+ },
+ "SoundCloud": {
+  "url": "https://soundcloud.com/{}",
+  "main": "https://soundcloud.com/",
+  "check": "status",
+  "category": "media",
+  "claimed": "blue"
+ },
+ "SoylentNews": {
+  "url": "https://soylentnews.org/~{}",
+  "main": "https://soylentnews.org",
+  "check": "message",
+  "category": "other",
+  "claimed": "adam",
+  "absent": [
+   "The user you requested does not exist, no matter how much you wish this might be the case."
+  ]
+ },
+ "SpaceHey": {
+  "url": "https://spacehey.com/{}",
+  "main": "https://spacehey.com/",
+  "check": "message",
+  "category": "social",
+  "claimed": "blue",
+  "absent": [
+   "Not Found (Error 404) | SpaceHey"
+  ]
+ },
+ "Spells8": {
+  "url": "https://forum.spells8.com/u/{}",
+  "main": "https://spells8.com",
+  "check": "status",
+  "category": "lifestyle",
+  "claimed": "susurrus"
+ },
+ "spletnik": {
+  "url": "https://spletnik.ru/user/{}",
+  "main": "https://spletnik.ru/",
+  "check": "status",
+  "category": "lifestyle",
+  "claimed": "blue"
+ },
+ "Star Citizen": {
+  "url": "https://robertsspaceindustries.com/citizens/{}",
+  "main": "https://robertsspaceindustries.com/",
+  "check": "message",
+  "category": "gaming",
+  "claimed": "blue",
+  "absent": [
+   "404"
+  ]
+ },
+ "Status Cafe": {
+  "url": "https://status.cafe/users/{}",
+  "main": "https://status.cafe/",
+  "check": "message",
+  "category": "social",
+  "claimed": "blue",
+  "absent": [
+   "Page Not Found"
+  ]
+ },
+ "Steam Community (Group)": {
+  "url": "https://steamcommunity.com/groups/{}",
+  "main": "https://steamcommunity.com/",
+  "check": "message",
+  "category": "gaming",
+  "claimed": "blue",
+  "absent": [
+   "No group could be retrieved for the given URL"
+  ]
+ },
+ "Steam Community (User)": {
+  "url": "https://steamcommunity.com/id/{}/",
+  "main": "https://steamcommunity.com/",
+  "check": "message",
+  "category": "gaming",
+  "claimed": "blue",
+  "absent": [
+   "The specified profile could not be found"
+  ]
+ },
+ "Strava": {
+  "url": "https://www.strava.com/athletes/{}",
+  "main": "https://www.strava.com/",
+  "check": "status",
+  "category": "lifestyle",
+  "claimed": "blue",
+  "regex": "^[^.]*?$"
+ },
+ "SublimeForum": {
+  "url": "https://forum.sublimetext.com/u/{}",
+  "main": "https://forum.sublimetext.com/",
+  "check": "status",
+  "category": "forum",
+  "claimed": "blue"
+ },
+ "Tenor": {
+  "url": "https://tenor.com/users/{}",
+  "main": "https://tenor.com/",
+  "check": "status",
+  "category": "media",
+  "claimed": "red",
+  "regex": "^[A-Za-z0-9_]{2,32}$"
+ },
+ "Terraria Forums": {
+  "url": "https://forums.terraria.org/index.php?search/42798315/&c[users]={}&o=relevance",
+  "main": "https://forums.terraria.org/index.php",
+  "check": "message",
+  "category": "forum",
+  "claimed": "blue",
+  "absent": [
+   "The following members could not be found"
+  ]
+ },
+ "TETR.IO": {
+  "url": "https://ch.tetr.io/u/{}",
+  "main": "https://tetr.io",
+  "check": "message",
+  "category": "gaming",
+  "claimed": "osk",
+  "absent": [
+   "No such user!"
+  ],
+  "probe": "https://ch.tetr.io/api/users/{}"
+ },
+ "ThemeForest": {
+  "url": "https://themeforest.net/user/{}",
+  "main": "https://themeforest.net/",
+  "check": "status",
+  "category": "commerce",
+  "claimed": "user"
+ },
+ "threads": {
+  "url": "https://www.threads.net/@{}",
+  "main": "https://www.threads.net/",
+  "check": "message",
+  "category": "social",
+  "claimed": "zuck",
+  "absent": [
+   "<title>Threads • Log in</title>"
+  ],
+  "headers": {
+   "Sec-Fetch-Mode": "navigate"
+  }
+ },
+ "Tiendanube": {
+  "url": "https://{}.mitiendanube.com/",
+  "main": "https://www.tiendanube.com/",
+  "check": "status",
+  "category": "commerce",
+  "claimed": "blue"
+ },
+ "TikTok": {
+  "url": "https://www.tiktok.com/@{}",
+  "main": "https://www.tiktok.com",
+  "check": "message",
+  "category": "social",
+  "claimed": "charlidamelio",
+  "absent": [
+   "\"statusCode\":10221",
+   "Govt. of India decided to block 59 apps"
+  ]
+ },
+ "tistory": {
+  "url": "https://{}.tistory.com/",
+  "main": "https://www.tistory.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "notice"
+ },
+ "TradingView": {
+  "url": "https://www.tradingview.com/u/{}/",
+  "main": "https://www.tradingview.com/",
+  "check": "status",
+  "category": "forum",
+  "claimed": "blue"
+ },
+ "Trawelling": {
+  "url": "https://traewelling.de/@{}",
+  "main": "https://traewelling.de/",
+  "check": "status",
+  "category": "lifestyle",
+  "claimed": "lassestolley"
+ },
+ "Trello": {
+  "url": "https://trello.com/{}",
+  "main": "https://trello.com/",
+  "check": "message",
+  "category": "dev",
+  "claimed": "blue",
+  "absent": [
+   "model not found"
+  ],
+  "probe": "https://trello.com/1/Members/{}"
+ },
+ "tumblr": {
+  "url": "https://{}.tumblr.com/",
+  "main": "https://www.tumblr.com/",
+  "check": "status",
+  "category": "social",
+  "claimed": "goku"
+ },
+ "Twitch": {
+  "url": "https://www.twitch.tv/{}",
+  "main": "https://www.twitch.tv",
+  "check": "message",
+  "category": "media",
+  "claimed": "xqc",
+  "absent": [
+   "content='Twitch is the world&#39;s leading video platform and community for gamers.'"
+  ]
+ },
+ "Typeracer": {
+  "url": "https://data.typeracer.com/pit/profile?user={}",
+  "main": "https://typeracer.com",
+  "check": "message",
+  "category": "gaming",
+  "claimed": "blue",
+  "absent": [
+   "Profile Not Found"
+  ]
+ },
+ "Untappd": {
+  "url": "https://untappd.com/user/{}",
+  "main": "https://untappd.com/",
+  "check": "status",
+  "category": "lifestyle",
+  "claimed": "untappd"
+ },
+ "Valorant Forums": {
+  "url": "https://valorantforums.com/u/{}",
+  "main": "https://valorantforums.com",
+  "check": "message",
+  "category": "gaming",
+  "claimed": "Wolves",
+  "absent": [
+   "The page you requested could not be found."
+  ]
+ },
+ "Velog": {
+  "url": "https://velog.io/@{}/posts",
+  "main": "https://velog.io/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "qlgks1"
+ },
+ "Venmo": {
+  "url": "https://account.venmo.com/u/{}",
+  "main": "https://venmo.com/",
+  "check": "message",
+  "category": "commerce",
+  "claimed": "jenny",
+  "absent": [
+   "Venmo | Page Not Found"
+  ],
+  "probe": "https://test1.venmo.com/u/{}",
+  "headers": {
+   "Host": "account.venmo.com"
+  }
+ },
+ "VirusTotal": {
+  "url": "https://www.virustotal.com/gui/user/{}",
+  "main": "https://www.virustotal.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "blue",
+  "probe": "https://www.virustotal.com/ui/users/{}/avatar"
+ },
+ "VK": {
+  "url": "https://vk.com/{}",
+  "main": "https://vk.com/",
+  "check": "redirect",
+  "category": "social",
+  "claimed": "brown"
+ },
+ "VLR": {
+  "url": "https://www.vlr.gg/user/{}",
+  "main": "https://www.vlr.gg",
+  "check": "status",
+  "category": "gaming",
+  "claimed": "optms"
+ },
+ "Wakatime": {
+  "url": "https://wakatime.com/@{}",
+  "main": "https://wakatime.com/",
+  "check": "status",
+  "category": "dev",
+  "claimed": "blue"
+ },
+ "Warframe Market": {
+  "url": "https://warframe.market/profile/{}",
+  "main": "https://warframe.market/",
+  "check": "status",
+  "category": "gaming",
+  "claimed": "kaiallalone",
+  "probe": "https://api.warframe.market/v2/user/{}"
+ },
+ "Warrior Forum": {
+  "url": "https://www.warriorforum.com/members/{}.html",
+  "main": "https://www.warriorforum.com/",
+  "check": "status",
+  "category": "forum",
+  "claimed": "blue"
+ },
+ "Wattpad": {
+  "url": "https://www.wattpad.com/user/{}",
+  "main": "https://www.wattpad.com/",
+  "check": "status",
+  "category": "blog",
+  "claimed": "Dogstho7951",
+  "probe": "https://www.wattpad.com/api/v3/users/{}/"
+ },
+ "WebNode": {
+  "url": "https://{}.webnode.cz/",
+  "main": "https://www.webnode.cz/",
+  "check": "status",
+  "category": "commerce",
+  "claimed": "radkabalcarova",
+  "regex": "^[\\w@-]+?$"
+ },
+ "Weebly": {
+  "url": "https://{}.weebly.com/",
+  "main": "https://weebly.com/",
+  "check": "status",
+  "category": "commerce",
+  "claimed": "blue",
+  "regex": "^[a-zA-Z0-9-]{1,63}$"
+ },
+ "Windy": {
+  "url": "https://community.windy.com/user/{}",
+  "main": "https://windy.com/",
+  "check": "status",
+  "category": "lifestyle",
+  "claimed": "blue"
+ },
+ "WolframalphaForum": {
+  "url": "https://community.wolfram.com/web/{}/home",
+  "main": "https://community.wolfram.com/",
+  "check": "status",
+  "category": "forum",
+  "claimed": "unico"
+ },
+ "Wordnik": {
+  "url": "https://www.wordnik.com/users/{}",
+  "main": "https://www.wordnik.com/",
+  "check": "message",
+  "category": "media",
+  "claimed": "blue",
+  "absent": [
+   "Page Not Found"
+  ],
+  "regex": "^[a-zA-Z0-9_.+-]{1,40}$"
+ },
+ "WordPress": {
+  "url": "https://{}.wordpress.com/",
+  "main": "https://wordpress.com",
+  "check": "redirect",
+  "category": "dev",
+  "claimed": "blue",
+  "regex": "^[a-zA-Z][a-zA-Z0-9_-]*$"
+ },
+ "WordPressOrg": {
+  "url": "https://profiles.wordpress.org/{}/",
+  "main": "https://wordpress.org/",
+  "check": "redirect",
+  "category": "dev",
+  "claimed": "blue"
+ },
+ "write.as": {
+  "url": "https://write.as/{}",
+  "main": "https://write.as",
+  "check": "status",
+  "category": "blog",
+  "claimed": "pylapp"
+ },
+ "Wykop": {
+  "url": "https://www.wykop.pl/ludzie/{}",
+  "main": "https://www.wykop.pl",
+  "check": "status",
+  "category": "social",
+  "claimed": "blue"
+ },
+ "YouNow": {
+  "url": "https://www.younow.com/{}/",
+  "main": "https://www.younow.com/",
+  "check": "message",
+  "category": "social",
+  "claimed": "blue",
+  "absent": [
+   "No users found"
+  ],
+  "probe": "https://api.younow.com/php/api/broadcast/info/user={}/"
+ },
+ "YouPic": {
+  "url": "https://youpic.com/photographer/{}/",
+  "main": "https://youpic.com/",
+  "check": "status",
+  "category": "media",
+  "claimed": "blue"
+ }
+}
