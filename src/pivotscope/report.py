@@ -30,14 +30,14 @@ TEMPLATE = r"""<!doctype html>
 <meta name="generator" content="PivotScope __VERSION__ by __CREATOR__">
 <title>__TITLE__</title>
 <style>
-:root{--bg:#07090f;--panel:#0e131d;--panel2:#121927;--line:#1e2738;--text:#dbe4f3;--mute:#7d8aa5;--acc:#5ee7ff;--acc2:#a78bfa;--ok:#3ddc97;--low:#ffcb6b;--med:#ff9f43;--high:#ff5c7a}
+:root{--bg:#07090f;--panel:#0e131d;--panel2:#121927;--line:#1e2738;--text:#dbe4f3;--mute:#7d8aa5;--acc:#5ee7ff;--acc2:#3ddc97;--ok:#3ddc97;--low:#ffcb6b;--med:#ff9f43;--high:#ff5c7a}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 code,.mono{font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
 .wrap{max-width:1280px;margin:0 auto;padding:28px 22px 60px}
 header{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;padding:22px 26px;border:1px solid var(--line);border-radius:18px;
  background:radial-gradient(1200px 300px at 0% 0%,rgba(94,231,255,.12),transparent 60%),radial-gradient(900px 300px at 100% 0%,rgba(167,139,250,.14),transparent 60%),var(--panel)}
-.brand{display:flex;gap:14px;align-items:center}.logo{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#5ee7ff,#a78bfa);color:#07090f;font-weight:900;font-size:20px;box-shadow:0 0 30px rgba(94,231,255,.35)}
+.brand{display:flex;gap:14px;align-items:center}.logo{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#5ee7ff,#3ddc97);color:#07090f;font-weight:900;font-size:20px;box-shadow:0 0 30px rgba(94,231,255,.35)}
 h1{font-size:20px;margin:0}h2{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:34px 0 12px}
 h3{margin:0 0 10px;font-size:15px}.sub{color:var(--mute);font-size:13px}
 .seeds{display:flex;gap:8px;flex-wrap:wrap}.chip{display:inline-flex;gap:6px;align-items:center;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-size:12px}

@@ -35,6 +35,17 @@ app.add_typer(sites_app, name="sites")
 app.add_typer(cache_app, name="cache")
 
 console = Console(stderr=True, highlight=False)
+
+
+def _keep_valid(values: list[str], ok, kind: str) -> list[str]:
+    """Drop and report seeds that are not a valid <kind>; exit 2 when none remain."""
+    good = [v for v in values if ok(v)]
+    for v in values:
+        if v not in good:
+            console.print(f"[red]error:[/red] not a valid {kind}: {v!r}")
+    if not good:
+        raise typer.Exit(2)
+    return good
 out = Console(highlight=False)
 SEV_STYLE = {"high": "bold red", "medium": "bold dark_orange", "low": "yellow", "info": "cyan"}
 STATE: dict[str, Any] = {}
@@ -210,6 +221,8 @@ def domain(
 ) -> None:
     """DNS, RDAP/WHOIS, CT-log subdomains, HTTP & tech fingerprint, SPF/DMARC/DKIM posture."""
     banner()
+    from pivotscope.modules.domain import is_domain, normalize
+    domains = _keep_valid(domains, lambda d: is_domain(normalize(d)), "domain")
     inv = Investigation(seeds=list(domains))
 
     async def go(net: Net) -> Investigation:
@@ -306,6 +319,16 @@ def email(addresses: list[str] = typer.Argument(..., help="Email address(es)."),
 def ip(addresses: list[str] = typer.Argument(..., help="IPv4/IPv6 address(es)."), output: list[Path] = OutOpt, as_json: bool = JsonOpt) -> None:
     """RDAP owner & abuse contact, ASN, reverse DNS, approximate geolocation."""
     banner()
+    import ipaddress
+
+    def _is_ip(a: str) -> bool:
+        try:
+            ipaddress.ip_address(a.strip())
+            return True
+        except ValueError:
+            return False
+
+    addresses = _keep_valid(addresses, _is_ip, "IP address")
     inv = Investigation(seeds=list(addresses))
 
     async def go(net: Net) -> Investigation:

@@ -5,10 +5,11 @@
 <meta property="og:title" content="PivotScope — passive OSINT that pivots"><meta property="og:image" content="assets/report.png">
 <link rel="icon" href="assets/logo.svg">
 <style>
-:root{--bg:#07090f;--p:#0e131d;--l:#1e2738;--t:#dbe4f3;--m:#7d8aa5;--a:#5ee7ff;--b:#a78bfa;--g:#3ddc97}
+:root{--bg:#07090f;--p:#0e131d;--l:#1e2738;--t:#dbe4f3;--m:#7d8aa5;--a:#5ee7ff;--b:#3ddc97;--g:#3ddc97}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 a{color:var(--a);text-decoration:none}.w{max-width:1120px;margin:0 auto;padding:0 22px}
 nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}nav .brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:18px}nav .links a{margin-left:20px;color:var(--m)}nav .links a:hover{color:var(--t)}
+@media (max-width:640px){nav{flex-wrap:wrap;gap:10px}nav .links{display:flex;flex-wrap:wrap;gap:6px 16px}nav .links a{margin-left:0}}
 .hero{padding:70px 0 40px;text-align:center;background:radial-gradient(800px 300px at 50% 0%,rgba(94,231,255,.13),transparent 70%)}
 h1{font-size:clamp(36px,6vw,64px);line-height:1.05;margin:0 0 18px;letter-spacing:-.02em}h1 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{color:var(--m);font-size:19px;max-width:760px;margin:0 auto 30px}
@@ -34,15 +35,15 @@ $ pivotscope scan example.com someone@example.com johndoe --depth 1 -o report.ht
 <div class="w">
 <h2>Everything in one graph</h2><p class="sub">Six passive modules. Every result becomes an entity, and every relationship becomes an edge.</p>
 <div class="grid">
-<div class="card"><h3>👤 Usernames</h3><p>1,870 self-tested sites in 10 categories, including Telegram, Instagram, X, YouTube and Iranian platforms such as Aparat, Eitaa, Bale and Virgool. Each hit is checked against a random control username, so soft-404s show as <i>unreliable</i>, not as false matches.</p></div>
-<div class="card"><h3>🌐 Domains</h3><p>DNS over HTTPS, RDAP and WHOIS, CT-log subdomains, HTTP security headers, 66 tech fingerprints.</p></div>
-<div class="card"><h3>✉️ Email security</h3><p>SPF, DMARC, DKIM (30 selectors), MTA-STS, TLS-RPT and BIMI, rolled into an A–F spoofing grade.</p></div>
-<div class="card"><h3>📧 Emails</h3><p>Syntax and canonical form, MX, 11k disposable domains, role accounts, and public Gravatar profiles with linked accounts.</p></div>
-<div class="card"><h3>🖧 IPs</h3><p>RDAP owner and abuse contact, ASN, PTR, approximate location. Private ranges are never sent anywhere.</p></div>
-<div class="card"><h3>📞 Phones · 🖼 EXIF</h3><p>Offline libphonenumber parsing. EXIF, GPS map links, serial numbers and editing software from photos.</p></div>
-<div class="card"><h3>🧭 Auto-pivot</h3><p><code>--depth N</code> follows new emails, domains, IPs and, if you ask, usernames, breadth-first.</p></div>
-<div class="card"><h3>📦 Exports</h3><p>A single-file dark HTML report, plus JSON, CSV, and GraphML for Gephi or yEd.</p></div>
-<div class="card"><h3>🤖 Telegram bot</h3><p><code>pivotscope bot</code> with a user whitelist and per-user rate limits. Every answer includes the HTML report.</p></div>
+<div class="card"><h3>Usernames</h3><p>1,870 self-tested sites in 10 categories, including Telegram, Instagram, X, YouTube and Iranian platforms such as Aparat, Eitaa, Bale and Virgool. Each hit is checked against a random control username, so soft-404s show as <i>unreliable</i>, not as false matches.</p></div>
+<div class="card"><h3>Domains</h3><p>DNS over HTTPS, RDAP and WHOIS, CT-log subdomains, HTTP security headers, 66 tech fingerprints.</p></div>
+<div class="card"><h3>Email security</h3><p>SPF, DMARC, DKIM (30 selectors), MTA-STS, TLS-RPT and BIMI, rolled into an A–F spoofing grade.</p></div>
+<div class="card"><h3>Emails</h3><p>Syntax and canonical form, MX, 11k disposable domains, role accounts, and public Gravatar profiles with linked accounts.</p></div>
+<div class="card"><h3>IPs</h3><p>RDAP owner and abuse contact, ASN, PTR, approximate location. Private ranges are never sent anywhere.</p></div>
+<div class="card"><h3>Phones · EXIF</h3><p>Offline libphonenumber parsing. EXIF, GPS map links, serial numbers and editing software from photos.</p></div>
+<div class="card"><h3>Auto-pivot</h3><p><code>--depth N</code> follows new emails, domains, IPs and, if you ask, usernames, breadth-first.</p></div>
+<div class="card"><h3>Exports</h3><p>A single-file dark HTML report, plus JSON, CSV, and GraphML for Gephi or yEd.</p></div>
+<div class="card"><h3>Telegram bot</h3><p><code>pivotscope bot</code> with a user whitelist and per-user rate limits. Every answer includes the HTML report.</p></div>
 </div>
 <h2>Terminal-first</h2><p class="sub">A rich CLI with caching, retries, per-host rate limits, and a leak-free proxy and Tor mode.</p>
 <div class="two"><img src="assets/demo-username.png" alt="username demo"><img src="assets/demo-domain.png" alt="domain demo"></div>
