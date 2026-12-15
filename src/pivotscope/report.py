@@ -77,6 +77,7 @@ footer b{color:var(--text)}
 <h2>Findings</h2><div class="panel"><table id="findings"><thead><tr><th>Severity</th><th>Finding</th><th>Entity</th><th>Module</th></tr></thead><tbody></tbody></table></div>
 <div id="modules"></div>
 <h2>Entities</h2><div class="panel"><div class="flex" style="margin-bottom:10px"><input class="search" id="esearch" placeholder="Filter entities…"></div><table id="entities"><thead><tr><th>Type</th><th>Value</th><th>Source</th><th>Depth</th></tr></thead><tbody></tbody></table></div>
+<h2>Links and evidence</h2><div class="panel"><table id="links"><thead><tr><th>From</th><th>Relation</th><th>To</th><th>Score</th><th>Evidence</th></tr></thead><tbody>${[...D.edges].sort((a,b)=>(b.relation==="correlated")-(a.relation==="correlated")||(b.score||0)-(a.score||0)).map(e=>`<tr><td class="mono small">${esc((e.source.split(":").slice(1).join(":")))}</td><td>${esc(e.relation)}</td><td class="mono small">${esc(e.target.split(":").slice(1).join(":"))}</td><td>${e.score!=null?Number(e.score).toFixed(2):""}</td><td class="small muted">${esc((e.evidence||[]).join("; "))}</td></tr>`).join("")}</tbody></table></div>
 <div id="errors"></div>
 <footer><div>Created by <b><a href="__CREATOR_URL__" target="_blank" rel="noopener">__CREATOR__</a></b> (<a href="__CREATOR_URL__">t.me/qyyur</a>) · PivotScope v__VERSION__ · <a href="__REPO__">source</a> · MIT</div>
 <div class="ethics">Passive, public-data reconnaissance only. Use lawfully, with authorization, and respect privacy.</div></footer>
@@ -129,7 +130,7 @@ $("#dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjec
 const cv=$("#graph"),ctx=cv.getContext("2d"),box=$("#graphbox");let W,H;const dpr=window.devicePixelRatio||1;
 const nodes=D.entities.map((e,i)=>({...e,x:Math.cos(i*2.4)*(40+i*3),y:Math.sin(i*2.4)*(40+i*3),vx:0,vy:0,deg:0}));
 const idx=Object.fromEntries(nodes.map((n,i)=>[n.id,i]));
-const links=D.edges.filter(e=>e.source in idx&&e.target in idx).map(e=>({s:nodes[idx[e.source]],t:nodes[idx[e.target]],rel:e.relation}));
+const links=D.edges.filter(e=>e.source in idx&&e.target in idx).map(e=>({s:nodes[idx[e.source]],t:nodes[idx[e.target]],rel:e.relation,score:e.score,evidence:e.evidence}));
 links.forEach(l=>{l.s.deg++;l.t.deg++});
 nodes.forEach(n=>{n.r=n.depth===0?11:Math.min(4+Math.sqrt(n.deg)*2.2,12)});
 const hidden=new Set();let showLabels=nodes.length<120,view={x:0,y:0,k:1},sel=null,drag=null,pan=null,alpha=1;

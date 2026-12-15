@@ -26,6 +26,7 @@ class Response:
     elapsed: float = 0.0
     cached: bool = False
     history: list[str] = field(default_factory=list)
+    raw: bytes = b""
 
     def json(self) -> Any:
         import json
@@ -190,6 +191,7 @@ class Net:
             text=body,
             elapsed=round(time.monotonic() - t0, 3),
             history=history,
+            raw=raw,
         )
         if blocked:
             resp.headers = {**rh, "x-pivotscope-redirect-blocked": blocked}

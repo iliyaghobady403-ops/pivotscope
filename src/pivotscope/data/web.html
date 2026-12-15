@@ -143,14 +143,14 @@ const I18N={
   type:"Type",value:"Value",seen:"Sources",severity:"Severity",finding:"Finding",detail:"Detail",from:"From",relation:"Relation",to:"To",module:"Module",target:"Target",status:"Status",time:"Time",
   hosts:"Hosts",emails:"Emails",urls:"URLs",source:"Source",ok:"ok",none:"Nothing here yet.",elapsed:"Elapsed",seed:"Target",
   username:"username",email:"email",domain:"domain",ip:"IP address",phone:"phone",exif:"photo",unknown:"not recognised",pivot:"Following",done:"done",error:"failed",started:"started",
-  subdomains:"Subdomains",found_emails:"Emails found in public sources",ext_emails:"External contacts",arch_urls:"Archived and indexed URLs",email_format:"Likely email format",conf_high:"high confidence",conf_medium:"medium confidence",conf_low:"low confidence",candidates:"Candidate addresses for the registrant"},
+  subdomains:"Subdomains",found_emails:"Emails found in public sources",ext_emails:"External contacts",arch_urls:"Archived and indexed URLs",email_format:"Likely email format",score:"Score",evidence:"Evidence",conf_high:"high confidence",conf_medium:"medium confidence",conf_low:"low confidence",candidates:"Candidate addresses for the registrant"},
  fa:{title:"جست‌وجوی نام کاربری، ایمیل، دامنه، IP، شماره یا عکس",lead:"PivotScope خودش تشخیص می‌دهد چه چیزی وارد کرده‌اید، منابع عمومی را بررسی می‌کند و سرنخ‌هایی را که پیدا می‌کند دنبال می‌کند.",
   run:"جست‌وجو",running:"در حال جست‌وجو…",depth:"عمق پیگیری",max_pivots:"حداکثر سرنخ در هر مرحله",skipped:"سرنخ‌هایی که به‌خاطر محدودیت پیگیری نشدند",upload:"یا یک عکس انتخاب کنید",progress:"پیشرفت",filter:"فیلتر",scope:"فقط جست‌وجوی غیرفعال در داده‌های عمومی. فقط روی هدف‌هایی استفاده کنید که اجازه‌ی بررسی‌شان را دارید.",by:"ساخته‌ی",
   overview:"خلاصه",entities:"موجودیت‌ها",findings:"یافته‌ها",links:"ارتباط‌ها",sources:"منابع",details:"جزئیات",graph:"گراف",
   type:"نوع",value:"مقدار",seen:"منابع",severity:"شدت",finding:"یافته",detail:"جزئیات",from:"از",relation:"رابطه",to:"به",module:"ماژول",target:"هدف",status:"وضعیت",time:"زمان",
   hosts:"میزبان‌ها",emails:"ایمیل‌ها",urls:"URLها",source:"منبع",ok:"موفق",none:"هنوز چیزی اینجا نیست.",elapsed:"زمان",seed:"هدف",
   username:"نام کاربری",email:"ایمیل",domain:"دامنه",ip:"آدرس IP",phone:"شماره تلفن",exif:"عکس",unknown:"شناخته نشد",pivot:"پیگیری",done:"تمام",error:"ناموفق",started:"شروع",
-  subdomains:"زیردامنه‌ها",found_emails:"ایمیل‌های پیدا شده در منابع عمومی",ext_emails:"مخاطبان بیرونی",arch_urls:"URLهای آرشیو و ایندکس‌شده",email_format:"الگوی احتمالی ایمیل",conf_high:"اطمینان بالا",conf_medium:"اطمینان متوسط",conf_low:"اطمینان کم",candidates:"آدرس‌های پیشنهادی برای صاحب دامنه"}
+  subdomains:"زیردامنه‌ها",found_emails:"ایمیل‌های پیدا شده در منابع عمومی",ext_emails:"مخاطبان بیرونی",arch_urls:"URLهای آرشیو و ایندکس‌شده",email_format:"الگوی احتمالی ایمیل",score:"امتیاز",evidence:"شواهد",conf_high:"اطمینان بالا",conf_medium:"اطمینان متوسط",conf_low:"اطمینان کم",candidates:"آدرس‌های پیشنهادی برای صاحب دامنه"}
 };
 let L=localStorage.getItem("ps-lang")||"en", job=null, poll=null, tab="overview";
 const $$=s=>document.querySelector(s), t=k=>I18N[L][k]??I18N.en[k]??k;
@@ -246,7 +246,7 @@ function discovery(d,r){
 }
 function entities(R,q){return table([t("type"),t("value"),t("seen")],R.entities.filter(e=>hit(q,e.type,e.value)).map(e=>'<tr><td><span class="type">'+esc(e.type)+'</span></td><td class="mono">'+esc(e.value)+'</td><td>'+esc((e.sources||[]).join(", "))+'</td></tr>'));}
 function findings(R,q){return table([t("severity"),t("module"),t("finding"),t("detail")],R.findings.filter(f=>hit(q,f.title,f.detail,f.module)).map(f=>'<tr><td class="sev '+esc(f.severity)+'">'+esc(f.severity)+'</td><td>'+esc(f.module)+'</td><td>'+esc(f.title)+'</td><td class="mono">'+esc(f.detail||"")+'</td></tr>'));}
-function links(R,q){return table([t("from"),t("relation"),t("to")],R.edges.filter(e=>hit(q,e.source,e.target,e.relation)).map(e=>'<tr><td class="mono">'+esc(e.source)+'</td><td>'+esc(e.relation)+'</td><td class="mono">'+esc(e.target)+'</td></tr>'));}
+function links(R,q){const es=R.edges.filter(e=>hit(q,e.source,e.target,e.relation,(e.evidence||[]).join(" "))).sort((a,b)=>(b.relation==="correlated")-(a.relation==="correlated")||(b.score||0)-(a.score||0));return table([t("from"),t("relation"),t("to"),t("score"),t("evidence")],es.map(e=>'<tr'+(e.relation==="correlated"?' style="font-weight:600"':"")+'><td class="mono">'+esc(e.source)+'</td><td>'+esc(e.relation)+'</td><td class="mono">'+esc(e.target)+'</td><td>'+(e.score!=null?Number(e.score).toFixed(2):"")+'</td><td>'+esc((e.evidence||[]).join("; "))+'</td></tr>'));}
 function sources(R){
   const rows=[];
   for(const [d,r] of Object.entries(R.results.domain||{})) for(const [n,v] of Object.entries(r.discovery?.sources||{})) rows.push('<tr><td class="mono">'+esc(d)+'</td><td>'+esc(n)+'</td><td class="'+(v.ok?"src-ok":"src-bad")+'">'+(v.ok?esc(t("ok")):esc(v.error||""))+'</td><td>'+(v.subdomains??"")+'</td><td>'+(v.emails??"")+'</td><td>'+(v.urls??"")+'</td><td>'+num(v.seconds)+'s</td></tr>');

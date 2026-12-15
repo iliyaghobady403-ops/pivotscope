@@ -29,6 +29,8 @@ class Edge:
     target: str
     relation: str
     module: str = ""
+    score: float = 0.0  # 0..1, strength of the evidence for this link (set by correlation)
+    evidence: list[str] = field(default_factory=list)
 
 
 @dataclass

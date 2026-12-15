@@ -24,7 +24,7 @@ def to_csv(inv: Investigation) -> str:
     for f in inv.findings:
         w.writerow(["finding", f.module, f.entity, f.title, f.severity, f.detail, ""])
     for ed in inv.edges:
-        w.writerow(["edge", ed.module, ed.source, ed.target, "", ed.relation, ""])
+        w.writerow(["edge", ed.module, ed.source, ed.target, "", ed.relation, (f"score={ed.score}; " + "; ".join(ed.evidence)) if ed.evidence else ""])
     return buf.getvalue()
 
 
@@ -35,13 +35,15 @@ def to_graphml(inv: Investigation) -> str:
         '<key id="type" for="node" attr.name="type" attr.type="string"/>',
         '<key id="label" for="node" attr.name="label" attr.type="string"/>',
         '<key id="relation" for="edge" attr.name="relation" attr.type="string"/>',
+        '<key id="score" for="edge" attr.name="score" attr.type="double"/>',
+        '<key id="evidence" for="edge" attr.name="evidence" attr.type="string"/>',
         '<graph id="pivotscope" edgedefault="directed">',
     ]
     for e in inv.entities.values():
         out.append(f'<node id="{escape(e.id, {chr(34): "&quot;"})}"><data key="type">{escape(e.type)}</data><data key="label">{escape(e.value)}</data></node>')
     for i, ed in enumerate(inv.edges):
         out.append(
-            f'<edge id="e{i}" source="{escape(ed.source, {chr(34): "&quot;"})}" target="{escape(ed.target, {chr(34): "&quot;"})}"><data key="relation">{escape(ed.relation)}</data></edge>'
+            f'<edge id="e{i}" source="{escape(ed.source, {chr(34): "&quot;"})}" target="{escape(ed.target, {chr(34): "&quot;"})}"><data key="relation">{escape(ed.relation)}</data><data key="score">{ed.score}</data><data key="evidence">{escape("; ".join(ed.evidence))}</data></edge>'
         )
     out += ["</graph>", "</graphml>"]
     return "\n".join(out)

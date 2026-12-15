@@ -145,6 +145,35 @@ def random_controls(user: str = "") -> list[str]:
     return out
 
 
+_TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.I | re.S)
+_OG_TITLE = re.compile(r"<meta[^>]+property=[\"']og:title[\"'][^>]+content=[\"']([^\"']+)", re.I)
+_OG_IMAGE = re.compile(r"<meta[^>]+property=[\"']og:image[\"'][^>]+content=[\"']([^\"']+)", re.I)
+_HREF = re.compile(r"href=[\"'](https?://[^\"'#]+)", re.I)
+_BIO_SKIP = ("cdn", "static", "assets", "fonts.", "schema.org", "w3.org", "gstatic", "googleapis", "cloudflare")
+
+
+def profile_signals(body: str, profile_url: str) -> dict[str, Any]:
+    # Public signals on a profile page used later for correlation: name, avatar URL, linked sites, emails.
+    from urllib.parse import urlsplit
+
+    body = body[:400_000]
+    title = _OG_TITLE.search(body) or _TITLE.search(body)
+    img = _OG_IMAGE.search(body)
+    own = (urlsplit(profile_url).hostname or "").lower().removeprefix("www.")
+    links: list[str] = []
+    for h in _HREF.findall(body):
+        host = (urlsplit(h).hostname or "").lower().removeprefix("www.")
+        if host and host != own and not host.endswith("." + own) and not any(x in host for x in _BIO_SKIP) and h not in links:
+            links.append(h)
+    emails = sorted({m.lower() for m in re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", body) if not m.lower().endswith((".png", ".jpg", ".svg"))})
+    return {
+        "display_name": re.sub(r"\s+", " ", title.group(1)).strip()[:120] if title else None,
+        "avatar": img.group(1)[:500] if img else None,
+        "links": links[:25],
+        "emails": emails[:10],
+    }
+
+
 async def check_site(net: Net, site: Site, user: str, calibrate: bool = True, control: str | list[str] | None = None) -> dict[str, Any]:
     out: dict[str, Any] = {"site": site.name, "category": site.category, "url": site.profile_url(user)}
     if site.reliability != "verified":
@@ -156,6 +185,7 @@ async def check_site(net: Net, site: Site, user: str, calibrate: bool = True, co
         resp = await net.get(site.probe_url(user), headers=site.headers, browser=True, follow_redirects=follow)
         status = classify(site, resp, user)
         out.update(http=resp.status, ms=int(resp.elapsed * 1000))
+        page_body = resp.text or ""
         if status == FOUND and calibrate:
             controls = [control] if isinstance(control, str) else (control or random_controls(user))
             controls = [c for c in controls if site.valid(c)] or [random_username()]
@@ -190,6 +220,8 @@ async def check_site(net: Net, site: Site, user: str, calibrate: bool = True, co
         if status == BLOCKED and site.note:
             out["reason"] = site.note
         out["status"] = status
+        if status == FOUND:
+            out["signals"] = profile_signals(page_body, out["url"])
     except Exception as e:  # network errors are data, not crashes
         out.update(status=ERROR, reason=str(e)[:200])
     return out
@@ -223,8 +255,10 @@ async def run(
     results = await asyncio.gather(*(one(s) for s in sites))
     found = [r for r in results if r["status"] == FOUND]
     for r in found:
-        aid = inv.add_entity("account", r["url"], source=MODULE, depth=depth, site=r["site"], category=r["category"])
+        aid = inv.add_entity("account", r["url"], source=MODULE, depth=depth, site=r["site"], category=r["category"], confidence=r.get("confidence"), **(r.get("signals") or {}))
         inv.link(uid, aid, f"has account on {r['site']}", MODULE)
+        for e in (r.get("signals") or {}).get("emails", []):
+            inv.link(aid, inv.add_entity("email", e, source="profile", depth=depth + 1), "lists email", MODULE)
     summary = {s: sum(1 for r in results if r["status"] == s) for s in (FOUND, NOT_FOUND, UNRELIABLE, BLOCKED, INVALID, ERROR)}
     summary["checked"] = len(results)
     summary["confidence"] = {c: sum(1 for r in found if r.get("confidence") == c) for c in ("high", "medium", "low")}

@@ -122,6 +122,14 @@ class Engine:
                 self.on_event("pivot", {"level": level + 1, "targets": [t for _, t in frontier]})
             else:
                 break
+        try:
+            from pivotscope.correlate import avatar_hashes, correlate
+
+            if self.net is not None:
+                await avatar_hashes(inv, self.net)
+            correlate(inv)
+        except Exception as e:  # correlation must never break a scan
+            inv.add_error("correlation", "", f"{type(e).__name__}: {e}")
         inv.results.setdefault("pivots", {})["skipped"] = skipped
         inv.results["pivots"].update(depth=depth, max_pivots=max_pivots)
         if skipped:
