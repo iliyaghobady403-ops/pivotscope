@@ -367,7 +367,7 @@ async def run(
     for e in (disco or {}).get("emails", {}):
         inv.link(did, inv.add_entity("email", e, source="public sources", depth=depth + 1), "published email", MODULE)
     for e in list((disco or {}).get("external_emails", {}))[:30]:
-        inv.link(did, inv.add_entity("email", e, source="public sources", depth=depth + 1, external=True), "contact email", MODULE)
+        inv.link(did, inv.add_entity("contact", e, source="public sources", depth=depth + 1), "contact email", MODULE)
     if web and not web.get("error"):
         for t in web["tech"]:
             inv.link(did, inv.add_entity("technology", t["name"], source=MODULE, depth=depth + 1, category=t["category"]), "runs", MODULE)

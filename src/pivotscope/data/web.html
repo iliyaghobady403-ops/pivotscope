@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PivotScope</title>
+<style>
+:root{
+  --paper:#f3f1ea; --sheet:#fbfaf6; --ink:#1d2420; --ink2:#4d5751; --muted:#6f7872;
+  --line:#dcd8cc; --line2:#c9c4b5; --pine:#1f5a45; --pine2:#174736; --pine-soft:#e3ece6;
+  --high:#a3341f; --med:#a8641a; --low:#7a6a12; --info:#3d5a6c;
+  --sans:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; --mono:"IBM Plex Mono","Cascadia Code",ui-monospace,Menlo,monospace;
+  --fa:"Vazirmatn","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans)}
+[dir=rtl]{font-family:var(--fa);line-height:1.8}
+button,input{font:inherit;color:inherit}
+a{color:var(--pine);text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line2);background:var(--sheet)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font-size:18px;letter-spacing:-.01em}
+.brand span{color:var(--muted);font-size:13px}
+.lang{border:1px solid var(--line2);background:transparent;padding:6px 12px;border-radius:4px;cursor:pointer}
+.lang:hover{background:var(--pine-soft)}
+.search{padding:32px 0 24px;border-bottom:1px solid var(--line)}
+.search h1{margin:0 0 6px;font-size:26px;line-height:1.2;letter-spacing:-.015em;font-weight:600}
+.search p.lead{margin:0 0 20px;color:var(--ink2);max-width:64ch}
+.row{display:grid;grid-template-columns:1fr auto;gap:8px;max-width:860px}
+.field{position:relative}
+.field input[type=text]{width:100%;height:48px;padding:0 120px 0 14px;border:1px solid var(--line2);border-radius:4px;background:var(--sheet);font-size:16px}
+[dir=rtl] .field input[type=text]{padding:0 14px 0 120px}
+.field input::placeholder{color:#8a918b}
+.kind{position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--pine);background:var(--pine-soft);padding:2px 8px;border-radius:3px}
+.kind:empty{display:none}
+.run{height:48px;padding:0 22px;border:1px solid var(--pine2);border-radius:4px;background:var(--pine);color:#f7f5ee;font-weight:600;cursor:pointer}
+.run:hover{background:var(--pine2)}
+.run[disabled]{background:#8fa79b;border-color:#8fa79b;cursor:default}
+.opts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:14px;color:var(--ink2);font-size:14px}
+.opts label.depth{display:flex;align-items:center;gap:10px}
+input[type=range]{accent-color:var(--pine);width:140px}
+.depth output{font-variant-numeric:tabular-nums;min-width:1.5em;font-weight:600;color:var(--ink)}
+.upload{border:0;background:none;padding:0;color:var(--pine);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.err{margin-top:12px;color:var(--high)}
+main{padding:24px 0 48px}
+.layout{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:start}
+aside{position:sticky;top:16px}
+aside h2{font-size:15px;margin:0 0 12px;font-weight:600}
+.steps{list-style:none;margin:0;padding:0;border-inline-start:1px solid var(--line2)}
+.steps li{position:relative;padding:4px 0 4px 16px;font-size:13.5px;color:var(--ink2)}
+[dir=rtl] .steps li{padding:4px 16px 4px 0}
+.steps li::before{content:"";position:absolute;inset-inline-start:-4px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--line2)}
+.steps li.run::before{background:var(--med)}
+.steps li.ok::before{background:var(--pine)}
+.steps li.bad::before{background:var(--high)}
+.steps{width:240px}
+td.mono,.mono{overflow-wrap:anywhere}
+.steps .t{display:block;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.steps .s{color:var(--muted);font-size:12.5px}
+.meta{margin-top:16px;font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line2);overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 12px;cursor:pointer;color:var(--ink2);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--pine);font-weight:600}
+.tabs .n{color:var(--muted);font-variant-numeric:tabular-nums;margin-inline-start:4px;font-weight:400}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 12px}
+.exports{display:flex;gap:6px}
+.exports a{border:1px solid var(--line2);border-radius:4px;padding:5px 10px;font-size:13px;text-decoration:none;color:var(--ink);background:var(--sheet)}
+.exports a:hover{border-color:var(--pine);color:var(--pine)}
+.filter{height:34px;border:1px solid var(--line2);border-radius:4px;background:var(--sheet);padding:0 10px;min-width:200px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:start;font-weight:600;color:var(--ink2);border-bottom:1px solid var(--line2);padding:8px 10px 8px 0;font-size:13px}
+td{border-bottom:1px solid var(--line);word-break:normal;padding:8px 10px 8px 0;vertical-align:top}
+td.mono,.mono{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}
+td:first-child{white-space:nowrap;overflow-wrap:normal}
+[dir=rtl] .mono{direction:ltr;text-align:right;unicode-bidi:plaintext}
+.type{display:inline-block;font-size:12.5px;color:var(--ink2);border:1px solid var(--line2);border-radius:3px;padding:0 6px}
+.sev{font-weight:600}
+.sev.high{color:var(--high)} .sev.medium{color:var(--med)} .sev.low{color:var(--low)} .sev.info{color:var(--info)}
+.summary{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 16px;padding:0;list-style:none;color:var(--ink2);font-size:14px}
+.summary b{color:var(--ink);font-variant-numeric:tabular-nums}
+.block{margin:0 0 28px}
+.block h3{font-size:16px;margin:0 0 8px;font-weight:600}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 20px;font-size:14px}
+.kv dt{color:var(--ink2)} .kv dd{margin:0}
+.src-ok{color:var(--pine)} .src-bad{color:var(--muted)}
+iframe.graph{width:100%;height:720px;border:1px solid var(--line2);background:#fff;border-radius:4px}
+.empty{color:var(--muted);padding:24px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+footer{border-top:1px solid var(--line);padding:16px 0 32px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+@media (max-width:860px){.layout{grid-template-columns:1fr}.two{grid-template-columns:1fr}aside{position:static}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><b>PivotScope</b><span>v{{VERSION}}</span></div>
+  <button class="lang" id="lang" type="button">فارسی</button>
+</div></header>
+
+<section class="search"><div class="wrap">
+  <h1 data-i18n="title">Look up a username, email, domain, IP, phone or photo</h1>
+  <p class="lead" data-i18n="lead">PivotScope detects what you typed, checks public sources, and follows what it finds to the next clue.</p>
+  <form id="form" class="row" autocomplete="off">
+    <div class="field"><input id="target" type="text" spellcheck="false" placeholder="example.com, jane.doe, jane@example.com, 8.8.8.8" aria-label="Target"><span class="kind" id="kind"></span></div>
+    <button class="run" id="run" type="submit" data-i18n="run">Look up</button>
+  </form>
+  <div class="opts">
+    <label class="depth"><span data-i18n="depth">Pivot depth</span><input id="depth" type="range" min="0" max="3" value="1"><output id="depthv" for="depth">1</output></label>
+    <label><input type="file" id="file" accept="image/*" hidden><button type="button" class="upload" id="upload" data-i18n="upload">or choose a photo</button></label>
+  </div>
+  <div class="err" id="err" role="alert"></div>
+</div></section>
+
+<main class="wrap" id="main" hidden>
+  <div class="layout">
+    <aside>
+      <h2 data-i18n="progress">Progress</h2>
+      <ul class="steps" id="steps"></ul>
+      <div class="meta" id="meta"></div>
+    </aside>
+    <div class="pane">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="toolbar">
+        <input class="filter" id="filter" type="search" placeholder="Filter" data-i18n-ph="filter">
+        <div class="exports" id="exports"></div>
+      </div>
+      <div id="content"></div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap"><span data-i18n="scope">Passive lookups of public data only. Use it only on targets you are allowed to investigate.</span><span>PivotScope · <span data-i18n="by">created by</span> <a href="https://t.me/qyyur" rel="noopener">@qyyur</a></span></div></footer>
+
+<script>
+const I18N={
+ en:{title:"Look up a username, email, domain, IP, phone or photo",lead:"PivotScope detects what you typed, checks public sources, and follows what it finds to the next clue.",
+  run:"Look up",running:"Looking up…",depth:"Pivot depth",upload:"or choose a photo",progress:"Progress",filter:"Filter",scope:"Passive lookups of public data only. Use it only on targets you are allowed to investigate.",by:"created by",
+  overview:"Overview",entities:"Entities",findings:"Findings",links:"Links",sources:"Sources",details:"Details",graph:"Graph",
+  type:"Type",value:"Value",seen:"Sources",severity:"Severity",finding:"Finding",detail:"Detail",from:"From",relation:"Relation",to:"To",module:"Module",target:"Target",status:"Status",time:"Time",
+  hosts:"Hosts",emails:"Emails",urls:"URLs",source:"Source",ok:"ok",none:"Nothing here yet.",elapsed:"Elapsed",seed:"Target",
+  username:"username",email:"email",domain:"domain",ip:"IP address",phone:"phone",exif:"photo",unknown:"not recognised",pivot:"Following",done:"done",error:"failed",started:"started",
+  subdomains:"Subdomains",found_emails:"Emails found in public sources",ext_emails:"External contacts",arch_urls:"Archived and indexed URLs",email_format:"Likely email format",candidates:"Candidate addresses for the registrant"},
+ fa:{title:"جست‌وجوی نام کاربری، ایمیل، دامنه، IP، شماره یا عکس",lead:"PivotScope خودش تشخیص می‌دهد چه چیزی وارد کرده‌اید، منابع عمومی را بررسی می‌کند و سرنخ‌هایی را که پیدا می‌کند دنبال می‌کند.",
+  run:"جست‌وجو",running:"در حال جست‌وجو…",depth:"عمق پیگیری",upload:"یا یک عکس انتخاب کنید",progress:"پیشرفت",filter:"فیلتر",scope:"فقط جست‌وجوی غیرفعال در داده‌های عمومی. فقط روی هدف‌هایی استفاده کنید که اجازه‌ی بررسی‌شان را دارید.",by:"ساخته‌ی",
+  overview:"خلاصه",entities:"موجودیت‌ها",findings:"یافته‌ها",links:"ارتباط‌ها",sources:"منابع",details:"جزئیات",graph:"گراف",
+  type:"نوع",value:"مقدار",seen:"منابع",severity:"شدت",finding:"یافته",detail:"جزئیات",from:"از",relation:"رابطه",to:"به",module:"ماژول",target:"هدف",status:"وضعیت",time:"زمان",
+  hosts:"میزبان‌ها",emails:"ایمیل‌ها",urls:"URLها",source:"منبع",ok:"موفق",none:"هنوز چیزی اینجا نیست.",elapsed:"زمان",seed:"هدف",
+  username:"نام کاربری",email:"ایمیل",domain:"دامنه",ip:"آدرس IP",phone:"شماره تلفن",exif:"عکس",unknown:"شناخته نشد",pivot:"پیگیری",done:"تمام",error:"ناموفق",started:"شروع",
+  subdomains:"زیردامنه‌ها",found_emails:"ایمیل‌های پیدا شده در منابع عمومی",ext_emails:"مخاطبان بیرونی",arch_urls:"URLهای آرشیو و ایندکس‌شده",email_format:"الگوی احتمالی ایمیل",candidates:"آدرس‌های پیشنهادی برای صاحب دامنه"}
+};
+let L=localStorage.getItem("ps-lang")||"en", job=null, poll=null, tab="overview";
+const $$=s=>document.querySelector(s), t=k=>I18N[L][k]??I18N.en[k]??k;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=n=>L==="fa"?String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]):String(n);
+
+function applyLang(){
+  document.documentElement.lang=L; document.documentElement.dir=L==="fa"?"rtl":"ltr";
+  document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
+  document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=t(e.dataset.i18nPh));
+  $$("#lang").textContent=L==="fa"?"English":"فارسی";
+  if(kindVal) showKind(kindVal);
+  if(job) render();
+}
+$$("#lang").onclick=()=>{L=L==="fa"?"en":"fa";localStorage.setItem("ps-lang",L);applyLang();};
+
+let kindVal=null, dt=null;
+function showKind(k){kindVal=k;$$("#kind").textContent=k?t(k):"";}
+$$("#target").addEventListener("input",()=>{clearTimeout(dt);const v=$$("#target").value.trim();if(!v){showKind(null);return;}
+  dt=setTimeout(async()=>{try{const r=await fetch("/api/detect?target="+encodeURIComponent(v));const d=await r.json();showKind(d.kind||"unknown");}catch(e){}},180);});
+$$("#depth").oninput=e=>$$("#depthv").textContent=num(e.target.value);
+$$("#upload").onclick=()=>$$("#file").click();
+$$("#file").onchange=async e=>{const f=e.target.files[0];if(!f)return;$$("#err").textContent="";
+  const r=await fetch("/api/upload?name="+encodeURIComponent(f.name),{method:"POST",body:f});const d=await r.json();
+  if(!r.ok){$$("#err").textContent=d.error;return;} $$("#target").value=d.path;showKind("exif");};
+
+$$("#form").onsubmit=async e=>{e.preventDefault();const target=$$("#target").value.trim();if(!target){$$("#target").focus();return;}
+  $$("#err").textContent="";$$("#run").disabled=true;$$("#run").textContent=t("running");
+  const r=await fetch("/api/scan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({target,depth:+$$("#depth").value})});
+  const d=await r.json();
+  if(!r.ok){$$("#err").textContent=d.error;$$("#run").disabled=false;$$("#run").textContent=t("run");return;}
+  job={id:d.id,kind:d.kind,target,state:"running",events:[]};tab="overview";$$("#main").hidden=false;render();
+  clearInterval(poll);poll=setInterval(tick,700);tick();};
+async function tick(){if(!job)return;const r=await fetch("/api/jobs/"+job.id);if(!r.ok)return;job=await r.json();render();
+  if(job.state!=="running"){clearInterval(poll);$$("#run").disabled=false;$$("#run").textContent=t("run");}}
+
+const TABS=["overview","entities","findings","links","sources","details","graph"];
+function render(){
+  if(!job)return;
+  const steps=new Map();
+  for(const ev of job.events||[]){
+    if(ev.kind==="pivot"){steps.set("pivot"+ev.level,{cls:"ok",title:t("pivot"),sub:(ev.targets||[]).slice(0,4).join(", ")});continue;}
+    const key=ev.module+":"+ev.target;
+    const s=steps.get(key)||{title:ev.target};
+    if(ev.kind==="start"){s.cls="run";s.sub=ev.module+" · "+t("started");}
+    if(ev.kind==="done"){s.cls="ok";s.sub=ev.module+" · "+t("done")+" · "+num(ev.seconds)+"s";}
+    if(ev.kind==="error"){s.cls="bad";s.sub=ev.module+" · "+t("error");}
+    steps.set(key,s);
+  }
+  $$("#steps").innerHTML=[...steps.values()].map(s=>'<li class="'+s.cls+'"><span class="t mono">'+esc(s.title)+'</span><span class="s">'+esc(s.sub||"")+'</span></li>').join("");
+  $$("#meta").textContent=t("elapsed")+": "+num(job.elapsed??0)+"s";
+  const R=job.result;
+  const counts={entities:R?R.entities.length:"",findings:R?R.findings.length:"",links:R?R.edges.length:""};
+  $$("#tabs").innerHTML=TABS.map(k=>'<button role="tab" data-tab="'+k+'" aria-selected="'+(k===tab)+'">'+esc(t(k))+(counts[k]!==undefined&&counts[k]!==""?'<span class="n">'+num(counts[k])+'</span>':"")+'</button>').join("");
+  $$("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render();});
+  $$("#exports").innerHTML=R?["html","json","csv","graphml"].map(f=>'<a href="/api/jobs/'+job.id+'/export.'+f+'" download>'+f.toUpperCase()+'</a>').join(""):"";
+  const c=$$("#content");
+  if(job.state==="error"){c.innerHTML='<p class="err">'+esc(job.error)+'</p>';return;}
+  if(!R){c.innerHTML='<p class="empty">'+esc(t("running"))+'</p>';return;}
+  const q=$$("#filter").value.trim().toLowerCase();
+  c.innerHTML=({overview,entities,findings,links,sources,details,graph}[tab])(R,q);
+}
+$$("#filter").oninput=()=>render();
+const hit=(q,...v)=>!q||v.some(x=>String(x??"").toLowerCase().includes(q));
+const table=(head,rows)=>rows.length?'<table><tr>'+head.map(h=>'<th>'+esc(h)+'</th>').join("")+'</tr>'+rows.join("")+'</table>':'<p class="empty">'+esc(t("none"))+'</p>';
+const order={high:0,medium:1,low:2,info:3};
+
+function overview(R){
+  const st=R.stats||{}, types=Object.entries(st.entity_types||{}).sort((a,b)=>b[1]-a[1]);
+  const sev=["high","medium","low","info"].map(s=>[s,(R.findings||[]).filter(f=>f.severity===s).length]).filter(x=>x[1]);
+  let h='<ul class="summary"><li>'+esc(t("seed"))+': <b class="mono">'+esc(job.target)+'</b> ('+esc(t(job.kind))+')</li>'+types.map(([k,v])=>'<li>'+esc(k)+' <b>'+num(v)+'</b></li>').join("")+'</ul>';
+  if(sev.length)h+='<ul class="summary">'+sev.map(([s,n])=>'<li><span class="sev '+s+'">'+esc(s)+'</span> <b>'+num(n)+'</b></li>').join("")+'</ul>';
+  const top=[...(R.findings||[])].sort((a,b)=>order[a.severity]-order[b.severity]).slice(0,12);
+  h+=table([t("severity"),t("finding"),t("detail")],top.map(f=>'<tr><td class="sev '+esc(f.severity)+'">'+esc(f.severity)+'</td><td>'+esc(f.title)+'</td><td class="mono">'+esc(f.detail||"")+'</td></tr>'));
+  for(const [d,r] of Object.entries(R.results.domain||{})){ if(r.discovery) h+=discovery(d,r); }
+  if((R.errors||[]).length)h+='<div class="block" style="margin-top:24px"><h3>'+esc(t("error"))+'</h3>'+R.errors.map(e=>'<div class="mono">'+esc(e.module)+' '+esc(e.target)+': '+esc(e.error)+'</div>').join("")+'</div>';
+  return h;
+}
+function discovery(d,r){
+  const dv=r.discovery, subs=r.certificate_transparency?.subdomains||[];
+  let h='<div class="block" style="margin-top:28px"><h3>'+esc(d)+' · '+esc(t("subdomains"))+' ('+num(subs.length)+')</h3><div class="mono">'+subs.slice(0,80).map(esc).join(", ")+(subs.length>80?" …":"")+'</div></div>';
+  const em=Object.entries(dv.emails||{});
+  h+='<div class="two"><div class="block"><h3>'+esc(t("found_emails"))+' ('+num(em.length)+')</h3>'+table([t("emails"),t("seen")],em.map(([e,s])=>'<tr><td class="mono">'+esc(e)+'</td><td>'+esc((s||[]).join(", "))+'</td></tr>'));
+  if(dv.email_format&&dv.email_format.pattern)h+='<p>'+esc(t("email_format"))+': <b>'+esc(dv.email_format.pattern)+'</b></p>';
+  if((dv.candidate_emails||[]).length)h+='<p class="mono">'+esc(t("candidates"))+': '+dv.candidate_emails.map(esc).join(", ")+'</p>';
+  if(Object.keys(dv.external_emails||{}).length)h+='<p>'+esc(t("ext_emails"))+': <span class="mono">'+Object.keys(dv.external_emails).map(esc).join(", ")+'</span></p>';
+  h+='</div><div class="block"><h3>'+esc(t("sources"))+'</h3>'+table([t("source"),t("status"),t("hosts"),t("emails"),t("urls")],Object.entries(dv.sources||{}).map(([n,v])=>'<tr><td>'+esc(n)+'</td><td class="'+(v.ok?"src-ok":"src-bad")+'">'+(v.ok?esc(t("ok")):esc(v.error||""))+'</td><td>'+(v.subdomains??"")+'</td><td>'+(v.emails??"")+'</td><td>'+(v.urls??"")+'</td></tr>'))+'</div></div>';
+  const urls=Object.keys(dv.urls||{});
+  if(urls.length)h+='<div class="block"><h3>'+esc(t("arch_urls"))+' ('+num(dv.url_count||urls.length)+')</h3><div class="mono">'+urls.slice(0,40).map(u=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(u)+'</a>').join("<br>")+'</div></div>';
+  return h;
+}
+function entities(R,q){return table([t("type"),t("value"),t("seen")],R.entities.filter(e=>hit(q,e.type,e.value)).map(e=>'<tr><td><span class="type">'+esc(e.type)+'</span></td><td class="mono">'+esc(e.value)+'</td><td>'+esc((e.sources||[]).join(", "))+'</td></tr>'));}
+function findings(R,q){return table([t("severity"),t("module"),t("finding"),t("detail")],R.findings.filter(f=>hit(q,f.title,f.detail,f.module)).map(f=>'<tr><td class="sev '+esc(f.severity)+'">'+esc(f.severity)+'</td><td>'+esc(f.module)+'</td><td>'+esc(f.title)+'</td><td class="mono">'+esc(f.detail||"")+'</td></tr>'));}
+function links(R,q){return table([t("from"),t("relation"),t("to")],R.edges.filter(e=>hit(q,e.source,e.target,e.relation)).map(e=>'<tr><td class="mono">'+esc(e.source)+'</td><td>'+esc(e.relation)+'</td><td class="mono">'+esc(e.target)+'</td></tr>'));}
+function sources(R){
+  const rows=[];
+  for(const [d,r] of Object.entries(R.results.domain||{})) for(const [n,v] of Object.entries(r.discovery?.sources||{})) rows.push('<tr><td class="mono">'+esc(d)+'</td><td>'+esc(n)+'</td><td class="'+(v.ok?"src-ok":"src-bad")+'">'+(v.ok?esc(t("ok")):esc(v.error||""))+'</td><td>'+(v.subdomains??"")+'</td><td>'+(v.emails??"")+'</td><td>'+(v.urls??"")+'</td><td>'+num(v.seconds)+'s</td></tr>');
+  if(rows.length)return table([t("domain"),t("source"),t("status"),t("hosts"),t("emails"),t("urls"),t("time")],rows);
+  const steps=(job.events||[]).filter(e=>e.kind!=="pivot"&&e.kind!=="start");
+  return table([t("module"),t("target"),t("status")],[...new Map(steps.map(e=>[e.module+e.target,e])).values()].map(e=>'<tr><td>'+esc(e.module)+'</td><td class="mono">'+esc(e.target)+'</td><td>'+esc(t(e.kind==="done"?"done":"error"))+'</td></tr>'));
+}
+function details(R){
+  let h="";
+  for(const [mod,items] of Object.entries(R.results||{})) for(const [k,r] of Object.entries(items||{})){
+    const flat={}; for(const [kk,vv] of Object.entries(r||{})){ if(vv===null||vv===undefined||vv===""||typeof vv==="object")continue; flat[kk]=vv; }
+    if(r&&r.dns) flat.dns=Object.entries(r.dns).map(([ty,v])=>ty+": "+v.join(", ")).join(" | ");
+    h+='<div class="block"><h3>'+esc(mod)+' · <span class="mono">'+esc(k)+'</span></h3><dl class="kv">'+Object.entries(flat).map(([kk,vv])=>'<dt>'+esc(kk)+'</dt><dd class="mono">'+esc(Array.isArray(vv)?vv.join(", "):vv)+'</dd>').join("")+'</dl>';
+    const found=(r&&(r.found||r.accounts))||null;
+    if(Array.isArray(found)&&found.length)h+=table([t("value"),"URL"],found.slice(0,300).map(a=>'<tr><td>'+esc(a.site||a.name||"")+'</td><td class="mono">'+(a.url?'<a href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer">'+esc(a.url)+'</a>':"")+'</td></tr>'));
+    h+="</div>";
+  }
+  return h||'<p class="empty">'+esc(t("none"))+'</p>';
+}
+function graph(){return '<iframe class="graph" src="/api/jobs/'+job.id+'/graph" title="graph"></iframe>';}
+applyLang();
+</script>
+</body>
+</html>
+

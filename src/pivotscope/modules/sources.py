@@ -409,6 +409,19 @@ def load_api_keys(settings: Settings) -> dict[str, str]:
     return {k: v for k, v in keys.items() if k in KEYED}
 
 
+def short_error(kind: str, msg: str) -> str:
+    """Human-readable failure reason without long URLs."""
+    m = re.search(r"HTTP (\d{3})", msg)
+    if m:
+        code = m.group(1)
+        return {"403": "blocked (HTTP 403)", "404": "not found (HTTP 404)", "429": "rate limited (HTTP 429)"}.get(code, f"HTTP {code}")
+    if "Connect" in kind or "Timeout" in kind or "Connect" in msg or "Timeout" in msg:
+        return "unreachable or timed out"
+    if "JSONDecode" in kind or "Expecting value" in msg:
+        return "unexpected response"
+    return f"{kind}: {msg}"[:80]
+
+
 @dataclass
 class SourceReport:
     found: dict[str, Found]
@@ -459,7 +472,7 @@ async def run_sources(domain: str, net: Net, settings: Settings, only: list[str]
             status[name] = {"ok": False, "error": f"timeout after {settings.source_timeout:g}s", "keyed": name in KEYED}
         except Exception as e:  # noqa: BLE001 - a source must never break the scan
             msg = str(e).replace(keys.get(name, "\0"), "***")
-            status[name] = {"ok": False, "error": f"{type(e).__name__}: {msg}"[:160], "keyed": name in KEYED}
+            status[name] = {"ok": False, "error": short_error(type(e).__name__, msg), "keyed": name in KEYED}
         status[name]["seconds"] = round(time.monotonic() - t0, 1)
 
     await asyncio.gather(*(one(n, f) for n, f in table.items()))

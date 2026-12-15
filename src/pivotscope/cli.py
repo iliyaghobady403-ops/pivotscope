@@ -276,8 +276,26 @@ def show_domain(r: dict[str, Any]) -> None:
         )
     ct = r.get("certificate_transparency") or {}
     subs = ct.get("subdomains", [])
+    dv = r.get("discovery")
     if subs:
-        out.print(f"[bold cyan]CT logs[/] [dim]({ct.get('source')})[/]: {len(subs)} hostnames — " + ", ".join(subs[:15]) + (" …" if len(subs) > 15 else ""))
+        label = "Subdomains" if dv else "CT logs"
+        out.print(f"[bold cyan]{label}[/]: {len(subs)} hostnames — " + ", ".join(subs[:15]) + (" …" if len(subs) > 15 else ""))
+    if dv:
+        st = Table(title="Passive sources", box=box.SIMPLE, title_style="bold cyan", title_justify="left")
+        for col in ("Source", "Status", "Hosts", "Emails", "URLs", "Time"):
+            st.add_column(col, justify="right" if col not in ("Source", "Status") else "left", overflow="fold")
+        for name, s_ in dv["sources"].items():
+            status = "[green]ok[/]" if s_.get("ok") else f"[dim]{s_.get('error', 'failed')}[/]"
+            st.add_row(name + (" [dim](key)[/]" if s_.get("keyed") else ""), status, *(str(s_.get(k, "")) if s_.get("ok") else "" for k in ("subdomains", "emails", "urls")), f"{s_.get('seconds', '')}s")
+        out.print(st)
+        em = dv.get("emails", {})
+        if em:
+            out.print("[bold cyan]Emails[/] [dim](public sources)[/]: " + ", ".join(list(em)[:20]) + (" …" if len(em) > 20 else ""))
+        ef = dv.get("email_format") or {}
+        if ef.get("pattern"):
+            out.print(f"[bold cyan]Likely email format[/]: {ef['pattern']} [dim]({int(ef['confidence'] * 100)}% of {ef['samples']})[/]")
+        if dv.get("url_count"):
+            out.print(f"[bold cyan]Archived / indexed URLs[/]: {dv['url_count']}")
 
 
 @app.command()
@@ -566,6 +584,18 @@ def about() -> None:
     )
 
 
+@app.command()
+def web(
+    port: int = typer.Option(8765, "--port", "-p", help="Port on localhost."),
+    host: str = typer.Option("127.0.0.1", "--host", help="Bind address (keep 127.0.0.1 unless you know what you are doing)."),
+    no_browser: bool = typer.Option(False, "--no-browser", help="Do not open the browser automatically."),
+) -> None:
+    """Open the simple local web UI: one search box, live progress, tabs, graph and exports."""
+    from pivotscope.web import run
+
+    run(settings(), host=host, port=port, open_browser=not no_browser)
+
+
 def _event(kind: str, d: dict[str, Any]) -> None:
     if STATE.get("quiet"):
         return
@@ -577,7 +607,31 @@ def _event(kind: str, d: dict[str, Any]) -> None:
         console.print(f"  [magenta]⤳ pivot hop {d['level']}[/]: " + ", ".join(d["targets"][:8]) + (" …" if len(d["targets"]) > 8 else ""))
 
 
+COMMANDS = {
+    "username", "domain", "email", "ip", "phone", "exif", "scan", "report", "bot", "sites", "cache", "init-config", "about", "web",
+}
+
+
+def rewrite_argv(argv: list[str]) -> list[str]:
+    """`pivotscope example.com` means `pivotscope scan example.com`: the first positional that is not a command becomes a scan seed."""
+    takes_value = {"--config", "-c", "--proxy", "--timeout", "--rps"}
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a in takes_value:
+            i += 2
+            continue
+        if a in COMMANDS:
+            return argv
+        if a.startswith("-"):
+            i += 1
+            continue
+        return argv[:i] + ["scan"] + argv[i:]
+    return argv
+
+
 def main() -> None:
+    sys.argv[1:] = rewrite_argv(sys.argv[1:])
     if sys.platform == "win32":  # pragma: no cover
         asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())  # type: ignore[attr-defined]
     app()
