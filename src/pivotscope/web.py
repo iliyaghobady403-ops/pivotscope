@@ -27,7 +27,7 @@ MAX_BODY = 30_000_000
 
 
 def _job_view(job: dict[str, Any]) -> dict[str, Any]:
-    out = {k: job[k] for k in ("id", "target", "kind", "depth", "state", "events", "started")}
+    out = {k: job[k] for k in ("id", "target", "kind", "depth", "max_pivots", "state", "events", "started")}
     out["elapsed"] = round((job.get("finished") or time.time()) - job["started"], 1)
     if job.get("error"):
         out["error"] = job["error"]
@@ -44,7 +44,7 @@ async def _run_job(job: dict[str, Any], settings: Settings) -> None:
     try:
         async with Net(settings) as net:
             eng = Engine(settings, net, on_event=on_event)
-            job["inv"] = await eng.scan([job["target"]], depth=job["depth"], max_pivots=job.get("max_pivots", 12))
+            job["inv"] = await eng.scan([job["target"]], depth=job["depth"], max_pivots=job.get("max_pivots", 25))
         job["state"] = "done"
     except Exception as e:  # noqa: BLE001
         job["state"] = "error"
@@ -52,9 +52,9 @@ async def _run_job(job: dict[str, Any], settings: Settings) -> None:
     job["finished"] = time.time()
 
 
-def _start_job(target: str, depth: int, settings: Settings) -> dict[str, Any]:
+def _start_job(target: str, depth: int, settings: Settings, max_pivots: int = 25) -> dict[str, Any]:
     kind = detect(target)
-    job = {"id": uuid.uuid4().hex[:12], "target": target, "kind": kind, "depth": depth, "state": "running", "events": [], "started": time.time()}
+    job = {"id": uuid.uuid4().hex[:12], "target": target, "kind": kind, "depth": depth, "max_pivots": max_pivots, "state": "running", "events": [], "started": time.time()}
     JOBS[job["id"]] = job
     for old in sorted(JOBS.values(), key=lambda j: j["started"])[:-20]:
         JOBS.pop(old["id"], None)
@@ -133,12 +133,13 @@ def make_handler(settings: Settings) -> type[BaseHTTPRequestHandler]:
                     req = json.loads(body or b"{}")
                     target = str(req.get("target", "")).strip()
                     depth = max(0, min(3, int(req.get("depth", 1))))
+                    max_pivots = max(1, min(500, int(req.get("max_pivots", 25))))
                 except (ValueError, TypeError):
                     return self._json(400, {"error": "bad request"})
                 if not target:
                     return self._json(400, {"error": "Enter a username, email, domain, IP, phone number or image."})
                 try:
-                    job = _start_job(target, depth, settings)
+                    job = _start_job(target, depth, settings, max_pivots)
                 except ValueError as e:
                     return self._json(400, {"error": str(e)})
                 return self._json(200, {"id": job["id"], "kind": job["kind"]})

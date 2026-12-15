@@ -109,6 +109,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   </form>
   <div class="opts">
     <label class="depth"><span data-i18n="depth">Pivot depth</span><input id="depth" type="range" min="0" max="3" value="1"><output id="depthv" for="depth">1</output></label>
+    <label class="depth"><span data-i18n="max_pivots">Max leads per hop</span><input id="maxpiv" type="number" min="1" max="500" value="25" style="width:72px;height:32px;border:1px solid var(--line2);border-radius:4px;background:var(--sheet);padding:0 8px"></label>
     <label><input type="file" id="file" accept="image/*" hidden><button type="button" class="upload" id="upload" data-i18n="upload">or choose a photo</button></label>
   </div>
   <div class="err" id="err" role="alert"></div>
@@ -137,14 +138,14 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 <script>
 const I18N={
  en:{title:"Look up a username, email, domain, IP, phone or photo",lead:"PivotScope detects what you typed, checks public sources, and follows what it finds to the next clue.",
-  run:"Look up",running:"Looking up…",depth:"Pivot depth",upload:"or choose a photo",progress:"Progress",filter:"Filter",scope:"Passive lookups of public data only. Use it only on targets you are allowed to investigate.",by:"created by",
+  run:"Look up",running:"Looking up…",depth:"Pivot depth",max_pivots:"Max leads per hop",skipped:"Leads not followed (pivot limit)",upload:"or choose a photo",progress:"Progress",filter:"Filter",scope:"Passive lookups of public data only. Use it only on targets you are allowed to investigate.",by:"created by",
   overview:"Overview",entities:"Entities",findings:"Findings",links:"Links",sources:"Sources",details:"Details",graph:"Graph",
   type:"Type",value:"Value",seen:"Sources",severity:"Severity",finding:"Finding",detail:"Detail",from:"From",relation:"Relation",to:"To",module:"Module",target:"Target",status:"Status",time:"Time",
   hosts:"Hosts",emails:"Emails",urls:"URLs",source:"Source",ok:"ok",none:"Nothing here yet.",elapsed:"Elapsed",seed:"Target",
   username:"username",email:"email",domain:"domain",ip:"IP address",phone:"phone",exif:"photo",unknown:"not recognised",pivot:"Following",done:"done",error:"failed",started:"started",
   subdomains:"Subdomains",found_emails:"Emails found in public sources",ext_emails:"External contacts",arch_urls:"Archived and indexed URLs",email_format:"Likely email format",conf_high:"high confidence",conf_medium:"medium confidence",conf_low:"low confidence",candidates:"Candidate addresses for the registrant"},
  fa:{title:"جست‌وجوی نام کاربری، ایمیل، دامنه، IP، شماره یا عکس",lead:"PivotScope خودش تشخیص می‌دهد چه چیزی وارد کرده‌اید، منابع عمومی را بررسی می‌کند و سرنخ‌هایی را که پیدا می‌کند دنبال می‌کند.",
-  run:"جست‌وجو",running:"در حال جست‌وجو…",depth:"عمق پیگیری",upload:"یا یک عکس انتخاب کنید",progress:"پیشرفت",filter:"فیلتر",scope:"فقط جست‌وجوی غیرفعال در داده‌های عمومی. فقط روی هدف‌هایی استفاده کنید که اجازه‌ی بررسی‌شان را دارید.",by:"ساخته‌ی",
+  run:"جست‌وجو",running:"در حال جست‌وجو…",depth:"عمق پیگیری",max_pivots:"حداکثر سرنخ در هر مرحله",skipped:"سرنخ‌هایی که به‌خاطر محدودیت پیگیری نشدند",upload:"یا یک عکس انتخاب کنید",progress:"پیشرفت",filter:"فیلتر",scope:"فقط جست‌وجوی غیرفعال در داده‌های عمومی. فقط روی هدف‌هایی استفاده کنید که اجازه‌ی بررسی‌شان را دارید.",by:"ساخته‌ی",
   overview:"خلاصه",entities:"موجودیت‌ها",findings:"یافته‌ها",links:"ارتباط‌ها",sources:"منابع",details:"جزئیات",graph:"گراف",
   type:"نوع",value:"مقدار",seen:"منابع",severity:"شدت",finding:"یافته",detail:"جزئیات",from:"از",relation:"رابطه",to:"به",module:"ماژول",target:"هدف",status:"وضعیت",time:"زمان",
   hosts:"میزبان‌ها",emails:"ایمیل‌ها",urls:"URLها",source:"منبع",ok:"موفق",none:"هنوز چیزی اینجا نیست.",elapsed:"زمان",seed:"هدف",
@@ -178,7 +179,7 @@ $$("#file").onchange=async e=>{const f=e.target.files[0];if(!f)return;$$("#err")
 
 $$("#form").onsubmit=async e=>{e.preventDefault();const target=$$("#target").value.trim();if(!target){$$("#target").focus();return;}
   $$("#err").textContent="";$$("#run").disabled=true;$$("#run").textContent=t("running");
-  const r=await fetch("/api/scan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({target,depth:+$$("#depth").value})});
+  const r=await fetch("/api/scan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({target,depth:+$$("#depth").value,max_pivots:+$$("#maxpiv").value||25})});
   const d=await r.json();
   if(!r.ok){$$("#err").textContent=d.error;$$("#run").disabled=false;$$("#run").textContent=t("run");return;}
   job={id:d.id,kind:d.kind,target,state:"running",events:[]};tab="overview";$$("#main").hidden=false;render();
@@ -225,6 +226,8 @@ function overview(R){
   const top=[...(R.findings||[])].sort((a,b)=>order[a.severity]-order[b.severity]).slice(0,12);
   h+=table([t("severity"),t("finding"),t("detail")],top.map(f=>'<tr><td class="sev '+esc(f.severity)+'">'+esc(f.severity)+'</td><td>'+esc(f.title)+'</td><td class="mono">'+esc(f.detail||"")+'</td></tr>'));
   for(const [d,r] of Object.entries(R.results.domain||{})){ if(r.discovery) h+=discovery(d,r); }
+  const sk=(R.results.pivots||{}).skipped||[];
+  if(sk.length)h+='<div class="block" style="margin-top:24px"><h3>'+esc(t("skipped"))+' ('+num(sk.length)+')</h3><div class="mono">'+sk.map(x=>esc(x.type+': '+x.value)).join(", ")+'</div></div>';
   if((R.errors||[]).length)h+='<div class="block" style="margin-top:24px"><h3>'+esc(t("error"))+'</h3>'+R.errors.map(e=>'<div class="mono">'+esc(e.module)+' '+esc(e.target)+': '+esc(e.error)+'</div>').join("")+'</div>';
   return h;
 }

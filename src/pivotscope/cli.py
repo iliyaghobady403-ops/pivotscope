@@ -444,7 +444,7 @@ def exif(
 def scan(
     seeds: list[str] = typer.Argument(..., help="Any mix of usernames, emails, domains, IPs, phone numbers, image files."),
     depth: int = typer.Option(1, "--depth", "-d", min=0, max=3, help="How many pivot hops to follow."),
-    max_pivots: int = typer.Option(12, "--max-pivots", help="Max new targets per hop."),
+    max_pivots: int = typer.Option(25, "--max-pivots", min=1, max=500, help="Max new targets followed per hop (best leads first; skipped leads are listed)."),
     pivot: list[str] = typer.Option(["email", "domain", "ip"], "--pivot", "-p", help="Entity types to pivot on (add 'username' to hunt handles)."),
     output: list[Path] = OutOpt,
     as_json: bool = JsonOpt,

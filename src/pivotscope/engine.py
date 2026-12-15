@@ -73,6 +73,8 @@ class Engine:
         for seed in seeds:
             module = detect(seed)
             frontier.append((module, seed))
+        queued: set[str] = set()
+        skipped: list[dict[str, Any]] = []
         for level in range(depth + 1):
             next_ids_before = set(inv.entities)
             for module, target in frontier:
@@ -83,17 +85,46 @@ class Engine:
                 await self.run_module(inv, module, target, depth=level, **opts.get(module, {}))
             if level == depth:
                 break
-            # choose pivots among entities discovered at this level
-            frontier = []
+            # choose pivots among entities discovered at this level, best leads first
+            cands: list[tuple[str, str, str]] = []
             fresh = [e for eid, e in inv.entities.items() if eid not in next_ids_before or e.depth == level + 1]
             for e in fresh:
                 mod = PIVOTS.get(e.type)
-                if mod and e.type in pivot_types and f"{mod}:{e.value.lower()}" not in done:
-                    frontier.append((mod, e.value))
-            frontier = frontier[:max_pivots]
+                key = f"{mod}:{e.value.lower()}"
+                if mod and e.type in pivot_types and key not in done and key not in queued and all(k != key for _, _, k in cands):
+                    cands.append((mod, e.value, key))
+            degree: dict[str, int] = {}
+            for ed in inv.edges:
+                degree[ed.source] = degree.get(ed.source, 0) + 1
+                degree[ed.target] = degree.get(ed.target, 0) + 1
+
+            def priority(c: tuple[str, str, str], degree: dict[str, int] = degree) -> tuple[float, str]:
+                mod, value, _ = c
+                ent = inv.entities.get(f"{mod}:{value.lower()}")
+                score = {"email": 3.0, "username": 2.5, "domain": 2.0, "ip": 1.0}.get(mod, 0.0)
+                if ent is not None:
+                    score += min(degree.get(ent.id, 0), 5) * 0.2  # well-connected leads first
+                    if ent.data.get("external"):
+                        score -= 2.0
+                return (-score, value.lower())
+
+            cands.sort(key=priority)
+            chosen, rest = cands[:max_pivots], cands[max_pivots:]
+            for mod, value, key in rest:
+                queued.add(key)
+                skipped.append({"type": mod, "value": value, "level": level + 1, "reason": f"pivot limit ({max_pivots} per hop)"})
+            for _, _, key in chosen:
+                queued.add(key)
+            frontier = [(mod, value) for mod, value, _ in chosen]
+            if rest:
+                self.on_event("skipped", {"level": level + 1, "count": len(rest)})
             if frontier:
                 self.on_event("pivot", {"level": level + 1, "targets": [t for _, t in frontier]})
             else:
                 break
+        inv.results.setdefault("pivots", {})["skipped"] = skipped
+        inv.results["pivots"].update(depth=depth, max_pivots=max_pivots)
+        if skipped:
+            inv.add_finding("scan", "", f"{len(skipped)} leads not followed because of the pivot limit ({max_pivots} per hop)", "info", ", ".join(x["value"] for x in skipped[:20]))
         inv.finished = time.time()
         return inv

@@ -75,3 +75,32 @@ def test_csv_graphml_and_write(tmp_path):
         assert write(inv, tmp_path / f"r.{ext}").stat().st_size > 100
     with pytest.raises(ValueError):
         write(inv, tmp_path / "r.txt")
+
+
+async def test_pivot_limit_reports_skipped_and_prioritises(settings, monkeypatch):
+    from pivotscope import engine as E
+    from pivotscope.modules import REGISTRY
+
+    class FakeDomain:
+        @staticmethod
+        async def run(target, inv, net, s, depth=0, **_):
+            d = inv.add_entity("domain", target, depth=depth)
+            for i in range(4):
+                inv.link(d, inv.add_entity("ip", f"10.0.0.{i}", depth=depth + 1), "resolves to")
+            inv.link(d, inv.add_entity("email", "owner@ex.test", depth=depth + 1), "published email")
+            return {}
+
+    class FakeOther:
+        @staticmethod
+        async def run(target, inv, net, s, depth=0, **_):
+            return {}
+
+    monkeypatch.setitem(REGISTRY, "domain", FakeDomain)
+    monkeypatch.setitem(REGISTRY, "ip", FakeOther)
+    monkeypatch.setitem(REGISTRY, "email", FakeOther)
+    seen = []
+    eng = E.Engine(settings, None, on_event=lambda k, d: seen.append(d.get("target")) if k == "start" else None)
+    inv = await eng.scan(["ex.test"], depth=1, max_pivots=2)
+    assert seen[1] == "owner@ex.test"  # email leads rank above plain IPs
+    skipped = inv.results["pivots"]["skipped"]
+    assert len(skipped) == 3 and all(x["type"] == "ip" for x in skipped)
