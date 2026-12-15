@@ -12,6 +12,16 @@ from pivotscope.models import Investigation
 from pivotscope.net import Net
 
 MODULE = "exif"
+MAX_IMAGE_BYTES = 50_000_000
+MAX_PIXELS = 120_000_000
+
+
+def _is_image(head: bytes) -> bool:
+    return (
+        head.startswith((b"\xff\xd8\xff", b"\x89PNG\r\n\x1a\n", b"II*\x00", b"MM\x00*"))
+        or (head[:4] == b"RIFF" and head[8:12] == b"WEBP")
+        or (head[4:8] == b"ftyp" and head[8:12] in (b"heic", b"heix", b"hevc", b"mif1", b"msf1"))
+    )
 SENSITIVE = {"BodySerialNumber", "CameraSerialNumber", "LensSerialNumber", "CameraOwnerName", "Artist", "Copyright", "HostComputer"}
 
 
@@ -45,7 +55,17 @@ def _plain(v: Any) -> Any:
 
 def extract(path: str | Path) -> dict[str, Any]:
     p = Path(path)
+    if not p.is_file():
+        raise ValueError(f"not a file: {p.name}")
+    if p.stat().st_size > MAX_IMAGE_BYTES:
+        raise ValueError(f"image too large ({p.stat().st_size // 1_000_000} MB, limit {MAX_IMAGE_BYTES // 1_000_000} MB)")
+    with open(p, "rb") as fh:
+        head = fh.read(16)
+    if not _is_image(head):
+        raise ValueError("not a supported image (JPEG, PNG, TIFF, WebP or HEIC)")
     with Image.open(p) as img:
+        if img.size[0] * img.size[1] > MAX_PIXELS:
+            raise ValueError("image dimensions too large")
         info: dict[str, Any] = {"file": p.name, "format": img.format, "size": list(img.size), "mode": img.mode, "bytes": p.stat().st_size}
         exif = img.getexif()
         tags: dict[str, Any] = {}

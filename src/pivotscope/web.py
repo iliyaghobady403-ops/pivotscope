@@ -24,6 +24,26 @@ from pivotscope.report import render_html
 JOBS: dict[str, dict[str, Any]] = {}
 UPLOADS = Path.home() / ".cache" / "pivotscope" / "uploads"
 MAX_BODY = 30_000_000
+MAX_UPLOAD = 20_000_000
+MAX_TARGET = 512
+IMAGE_MAGIC = {
+    b"\xff\xd8\xff": "jpeg",
+    b"\x89PNG\r\n\x1a\n": "png",
+    b"II*\x00": "tiff",
+    b"MM\x00*": "tiff",
+}
+LOOPBACK = {"127.0.0.1", "localhost", "::1", "[::1]"}
+
+
+def sniff_image(data: bytes) -> str | None:
+    for magic, kind in IMAGE_MAGIC.items():
+        if data.startswith(magic):
+            return kind
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "webp"
+    if data[4:8] == b"ftyp" and data[8:12] in (b"heic", b"heix", b"hevc", b"mif1", b"msf1"):
+        return "heic"
+    return None
 
 
 def _job_view(job: dict[str, Any]) -> dict[str, Any]:
@@ -84,6 +104,9 @@ def make_handler(settings: Settings) -> type[BaseHTTPRequestHandler]:
             self.send_header("Content-Length", str(len(data)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Referrer-Policy", "no-referrer")
+            if ctype.startswith("text/html"):
+                self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; frame-src 'self'; frame-ancestors 'self'")
             for k, v in (extra or {}).items():
                 self.send_header(k, v)
             self.end_headers()
@@ -92,7 +115,24 @@ def make_handler(settings: Settings) -> type[BaseHTTPRequestHandler]:
         def _json(self, status: int, obj: Any) -> None:
             self._send(status, json.dumps(obj, ensure_ascii=False, default=str))
 
+        def _local_only(self) -> bool:
+            """Block DNS-rebinding and cross-site requests: the Host must be loopback (or the configured bind address)
+            and a browser Origin, when sent, must be this same server."""
+            host = (self.headers.get("Host") or "").strip().lower()
+            hostname = host.rsplit(":", 1)[0] if not host.endswith("]") else host
+            allowed = LOOPBACK | {self.server.server_address[0].lower()}
+            if hostname not in allowed:
+                self._json(403, {"error": "forbidden host"})
+                return False
+            origin = self.headers.get("Origin")
+            if origin and urlsplit(origin).netloc.lower() != host:
+                self._json(403, {"error": "cross-origin request refused"})
+                return False
+            return True
+
         def do_GET(self) -> None:  # noqa: N802
+            if not self._local_only():
+                return
             url = urlsplit(self.path)
             parts = [p for p in url.path.split("/") if p]
             if url.path in ("/", "/index.html"):
@@ -123,19 +163,30 @@ def make_handler(settings: Settings) -> type[BaseHTTPRequestHandler]:
             self._json(404, {"error": "not found"})
 
         def do_POST(self) -> None:  # noqa: N802
+            if not self._local_only():
+                return
             url = urlsplit(self.path)
-            length = int(self.headers.get("Content-Length") or 0)
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                return self._json(400, {"error": "bad Content-Length"})
+            if length < 0:
+                return self._json(400, {"error": "bad Content-Length"})
             if length > MAX_BODY:
                 return self._json(413, {"error": "file too large (30 MB max)"})
             body = self.rfile.read(length) if length else b""
             if url.path == "/api/scan":
                 try:
                     req = json.loads(body or b"{}")
+                    if not isinstance(req, dict):
+                        return self._json(400, {"error": "bad request"})
                     target = str(req.get("target", "")).strip()
                     depth = max(0, min(3, int(req.get("depth", 1))))
                     max_pivots = max(1, min(500, int(req.get("max_pivots", 25))))
                 except (ValueError, TypeError):
                     return self._json(400, {"error": "bad request"})
+                if len(target) > MAX_TARGET:
+                    return self._json(400, {"error": f"Target too long ({MAX_TARGET} characters max)."})
                 if not target:
                     return self._json(400, {"error": "Enter a username, email, domain, IP, phone number or image."})
                 try:
@@ -148,6 +199,10 @@ def make_handler(settings: Settings) -> type[BaseHTTPRequestHandler]:
                 ext = Path(name).suffix.lower()
                 if ext not in {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp", ".heic", ".jfif"}:
                     return self._json(400, {"error": "Use a JPG, PNG, TIFF, WebP or HEIC image."})
+                if len(body) > MAX_UPLOAD:
+                    return self._json(413, {"error": "file too large (20 MB max)"})
+                if not sniff_image(body):
+                    return self._json(400, {"error": "This file is not a JPG, PNG, TIFF, WebP or HEIC image."})
                 UPLOADS.mkdir(parents=True, exist_ok=True)
                 path = UPLOADS / f"{uuid.uuid4().hex[:8]}{ext}"
                 path.write_bytes(body)

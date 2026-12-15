@@ -56,7 +56,42 @@ def test_web_ui_endpoints(settings):
             assert st == 200 and "attachment" in hdr["Content-Disposition"] and body
         assert "PivotScope" in get(base + f"/api/jobs/{d['id']}/graph")[1]
         assert post(base + "/api/upload?name=x.exe", b"123")[0] == 400
-        st, up = post(base + "/api/upload?name=photo.png", b"\x89PNG")
+        st, up = post(base + "/api/upload?name=photo.png", b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR")
         assert st == 200 and up["path"].endswith(".png")
+    finally:
+        httpd.shutdown()
+
+
+def raw(url, headers=None, data=None):
+    req = urllib.request.Request(url, data=data, method="POST" if data is not None else "GET", headers=headers or {})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as r:
+            return r.status, dict(r.headers)
+    except urllib.error.HTTPError as e:
+        return e.code, dict(e.headers)
+
+
+def test_web_security_guards(settings):
+    httpd = serve(settings, "127.0.0.1", 0, open_browser=False)
+    port = httpd.server_address[1]
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{port}"
+    try:
+        st, hdr = raw(base + "/")
+        assert st == 200 and "Content-Security-Policy" in hdr and hdr.get("X-Content-Type-Options") == "nosniff"
+        assert raw(base + "/", {"Host": "evil.example"})[0] == 403  # DNS rebinding
+        assert raw(base + "/api/scan", {"Origin": "http://evil.example"}, b'{"target": "jane"}')[0] == 403
+        assert post(base + "/api/scan", b'{"target": "' + b"a" * 600 + b'"}')[0] == 400
+        assert post(base + "/api/scan", b"[1, 2]")[0] == 400
+        assert post(base + "/api/upload?name=x.png", b"<html>not an image</html>")[0] == 400
+        assert post(base + "/api/upload?name=../../../etc/passwd.png", b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR")[0] in (200, 400)
+        st, up = post(base + "/api/upload?name=../../evil.png", b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR")
+        if st == 200:
+            from pathlib import Path
+
+            from pivotscope.web import UPLOADS
+
+            assert Path(up["path"]).resolve().parent == UPLOADS.resolve()
+        assert post(base + "/api/upload?name=big.jpg", b"\xff\xd8\xff" + b"0" * 20_000_001)[0] == 413
     finally:
         httpd.shutdown()

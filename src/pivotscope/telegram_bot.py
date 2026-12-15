@@ -51,6 +51,12 @@ ABOUT_TEXT = (
 )
 
 
+def safe_upload_name(file_name: str | None) -> str:
+    """Turn an untrusted Telegram file name into a plain name that cannot leave its directory."""
+    name = "".join(c if c.isalnum() or c in "-_." else "_" for c in (file_name or "image.jpg")).lstrip(".")[:80]
+    return name or "image.jpg"
+
+
 class RateLimiter:
     """Sliding-window limiter: at most `per_minute` actions per user per 60 s."""
 
@@ -210,6 +216,9 @@ class PivotBot:
             if not await self.guard(update):
                 return
             args = list(context.args or [])
+            if args and len(args[0]) > 512:
+                await update.effective_message.reply_text("Input too long (512 characters max).")
+                return
             if not args:
                 await update.effective_message.reply_html(f"Usage: <code>{escape(usage)}</code>")
                 return
@@ -232,8 +241,7 @@ class PivotBot:
             await msg.reply_text("File too large (20 MB max for bots).")
             return
         with tempfile.TemporaryDirectory() as tmp:
-            name = "".join(c if c.isalnum() or c in "-_." else "_" for c in (doc.file_name or "image.jpg"))[:80]
-            path = Path(tmp) / name
+            path = Path(tmp) / safe_upload_name(doc.file_name)
             f = await doc.get_file()
             await f.download_to_drive(str(path))
             await self.run_and_reply(update, "exif", str(path))

@@ -58,3 +58,16 @@ def test_build_application_registers_handlers(settings):
     cmds = {c for h in app.handlers[0] for c in getattr(h, "commands", [])}
     assert {"start", "about", "username", "domain", "email", "ip", "phone"} <= cmds
     assert not any("lookup" in c or "tg" == c for c in cmds)
+
+
+def test_safe_upload_name():
+    from pathlib import Path
+
+    from pivotscope.telegram_bot import safe_upload_name
+
+    for evil in ("../../etc/passwd", "..", "/abs/path.jpg", "a/b\\c.jpg", "\u0000x.png"):
+        name = safe_upload_name(evil)
+        assert "/" not in name and "\\" not in name and not name.startswith(".")
+        assert (Path("/tmp/x") / name).resolve().parent == Path("/tmp/x").resolve()
+    assert safe_upload_name(None) == "image.jpg" and safe_upload_name("..") == "image.jpg"
+    assert safe_upload_name("photo.jpg") == "photo.jpg"

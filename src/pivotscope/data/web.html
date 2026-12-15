@@ -155,6 +155,7 @@ const I18N={
 let L=localStorage.getItem("ps-lang")||"en", job=null, poll=null, tab="overview";
 const $$=s=>document.querySelector(s), t=k=>I18N[L][k]??I18N.en[k]??k;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(String(u??""))?u:"#";
 const num=n=>L==="fa"?String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]):String(n);
 
 function applyLang(){
@@ -241,7 +242,7 @@ function discovery(d,r){
   if(Object.keys(dv.external_emails||{}).length)h+='<p>'+esc(t("ext_emails"))+': <span class="mono">'+Object.keys(dv.external_emails).map(esc).join(", ")+'</span></p>';
   h+='</div><div class="block"><h3>'+esc(t("sources"))+'</h3>'+table([t("source"),t("status"),t("hosts"),t("emails"),t("urls")],Object.entries(dv.sources||{}).map(([n,v])=>'<tr><td>'+esc(n)+'</td><td class="'+(v.ok?"src-ok":"src-bad")+'">'+(v.ok?esc(t("ok")):esc(v.error||""))+'</td><td>'+(v.subdomains??"")+'</td><td>'+(v.emails??"")+'</td><td>'+(v.urls??"")+'</td></tr>'))+'</div></div>';
   const urls=Object.keys(dv.urls||{});
-  if(urls.length)h+='<div class="block"><h3>'+esc(t("arch_urls"))+' ('+num(dv.url_count||urls.length)+')</h3><div class="mono">'+urls.slice(0,40).map(u=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(u)+'</a>').join("<br>")+'</div></div>';
+  if(urls.length)h+='<div class="block"><h3>'+esc(t("arch_urls"))+' ('+num(dv.url_count||urls.length)+')</h3><div class="mono">'+urls.slice(0,40).map(u=>'<a href="'+esc(safeUrl(u))+'" target="_blank" rel="noopener noreferrer">'+esc(u)+'</a>').join("<br>")+'</div></div>';
   return h;
 }
 function entities(R,q){return table([t("type"),t("value"),t("seen")],R.entities.filter(e=>hit(q,e.type,e.value)).map(e=>'<tr><td><span class="type">'+esc(e.type)+'</span></td><td class="mono">'+esc(e.value)+'</td><td>'+esc((e.sources||[]).join(", "))+'</td></tr>'));}
@@ -261,7 +262,7 @@ function details(R){
     if(r&&r.dns) flat.dns=Object.entries(r.dns).map(([ty,v])=>ty+": "+v.join(", ")).join(" | ");
     h+='<div class="block"><h3>'+esc(mod)+' · <span class="mono">'+esc(k)+'</span></h3><dl class="kv">'+Object.entries(flat).map(([kk,vv])=>'<dt>'+esc(kk)+'</dt><dd class="mono">'+esc(Array.isArray(vv)?vv.join(", "):vv)+'</dd>').join("")+'</dl>';
     const found=(r&&(r.found||r.accounts||(Array.isArray(r.results)?r.results.filter(x=>x.status==="found"||x.status==="unreliable"):null)))||null;
-    if(Array.isArray(found)&&found.length)h+=table([t("value"),"URL"],found.slice(0,300).map(a=>'<tr><td>'+esc(a.site||a.name||"")+(a.confidence?' <span class="type">'+esc(t("conf_"+a.confidence) || a.confidence)+'</span>':"")+'</td><td class="mono">'+(a.url?'<a href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer">'+esc(a.url)+'</a>':"")+'</td></tr>'));
+    if(Array.isArray(found)&&found.length)h+=table([t("value"),"URL"],found.slice(0,300).map(a=>'<tr><td>'+esc(a.site||a.name||"")+(a.confidence?' <span class="type">'+esc(t("conf_"+a.confidence) || a.confidence)+'</span>':"")+'</td><td class="mono">'+(a.url?'<a href="'+esc(safeUrl(a.url))+'" target="_blank" rel="noopener noreferrer">'+esc(a.url)+'</a>':"")+'</td></tr>'));
     h+="</div>";
   }
   return h||'<p class="empty">'+esc(t("none"))+'</p>';

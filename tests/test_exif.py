@@ -32,3 +32,20 @@ async def test_exif_none(tmp_path):
     inv = Investigation()
     r = await X.run(str(p), inv, None, None)
     assert r["gps"] == {} and "No EXIF" in inv.findings[0].title
+
+
+def test_exif_rejects_non_images(tmp_path):
+    import pytest
+
+    bad = tmp_path / "fake.jpg"
+    bad.write_bytes(b"<html>not an image</html>")
+    with pytest.raises(ValueError, match="not a supported image"):
+        X.extract(bad)
+    with pytest.raises(ValueError, match="not a file"):
+        X.extract(tmp_path)
+    big = tmp_path / "big.jpg"
+    with open(big, "wb") as fh:
+        fh.write(b"\xff\xd8\xff")
+        fh.truncate(X.MAX_IMAGE_BYTES + 1)
+    with pytest.raises(ValueError, match="too large"):
+        X.extract(big)
