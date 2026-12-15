@@ -17,7 +17,7 @@ Give it a username, email, domain, IP, phone number or photo. It runs the right 
 
 **Created by [@qyyur](https://t.me/qyyur)** · [Live demo report](https://iliyaghobady403-ops.github.io/pivotscope/demo/report.html) · [Website](https://iliyaghobady403-ops.github.io/pivotscope/) · [فارسی](#-راهنمای-فارسی)
 
-<img src="assets/report.png" width="860" alt="PivotScope HTML report with correlation graph">
+<img src="assets/web-ui.png" width="860" alt="PivotScope web UI showing results for python.org">
 
 </div>
 
@@ -32,6 +32,11 @@ Great single-purpose tools already exist. PivotScope's job is to connect them:
 | Username search | ✅ | – | ✅ | ✅ 1,870 self-tested sites |
 | False-positive calibration per run | – | – | – | ✅ random-username control |
 | Domain, DNS, RDAP, CT subdomains | – | ✅ | ✅ | ✅ |
+| Keyless passive subdomain sources, queried together | – | several (more with API keys) | several | ✅ 14 keyless sources, per-source status |
+| Domain emails from public sources (PGP keyserver, site pages, archives, DNS, RDAP) | – | ✅ | ✅ | ✅ |
+| Archived / indexed URLs (urlscan, Wayback, Common Crawl, OTX) | – | ✅ | ✅ | ✅ |
+| Email-format inference | – | – | – | ✅ |
+| Local web UI | – | – | ✅ | ✅ `pivotscope web`, English / فارسی |
 | SPF / DMARC / DKIM / MTA-STS grade | – | – | partial | ✅ A–F grade |
 | Email, IP, phone, EXIF in one CLI | – | partial | ✅ | ✅ |
 | **Auto-pivot across entity types** | – | – | ✅ (heavy web UI) | ✅ one command, `--depth` |
@@ -68,6 +73,12 @@ Requires Python 3.10+. Runs on Linux, macOS and Windows.
 ## Usage
 
 ```bash
+# Simple local web UI: one search box that detects the target type
+pivotscope web
+
+# Or just type the target; PivotScope detects it and pivots
+pivotscope example.com -o report.html
+
 # Let it figure out what each seed is, then follow the trail one hop
 pivotscope scan example.com someone@example.com johndoe --depth 1 -o report.html -o report.json
 
@@ -110,6 +121,20 @@ pivotscope --version             # PivotScope v1.1.0, created by @qyyur (https:/
 | `ip` | public or private check, RDAP network, owner, CIDR, abuse contact, ASN, ISP, PTR, approximate city | rdap.org, ipwho.is → ip-api.com |
 | `phone` | validity, type, region, original carrier, time zones, E.164 and national formats. **Offline only, no lookups.** | libphonenumber |
 | `exif` | camera, lens, software, timestamps, **GPS → map link**, serial numbers and owner tags | local file |
+
+### Optional API keys
+
+Everything works without keys. To add Shodan, Hunter, VirusTotal or SecurityTrails, create `~/.config/pivotscope/api-keys.toml` (keep it private, `chmod 600`):
+
+```toml
+[keys]
+shodan = "..."
+hunter = "..."
+virustotal = "..."
+securitytrails = "..."
+```
+
+Or set `PIVOTSCOPE_KEY_SHODAN` etc. A keyed source only runs when its key is present.
 
 ## Configuration
 
@@ -196,7 +221,7 @@ You are responsible for complying with the laws of your jurisdiction (for exampl
 
 ## Data sources
 
-Cloudflare DNS-over-HTTPS · rdap.org (IANA RDAP bootstrap) and WHOIS port 43 fallback · crt.sh and Cert Spotter (certificate transparency) · Gravatar public profiles · ipwho.is and ip-api.com · libphonenumber · Pillow. Username rules combine PivotScope's own curated rules with data from [WhatsMyName](https://github.com/WebBreacher/WhatsMyName) (CC BY-SA 4.0), [Maigret](https://github.com/soxoj/maigret) (MIT) and the [Sherlock Project](https://github.com/sherlock-project/sherlock) (MIT), and every rule is re-validated by PivotScope. See [NOTICE](NOTICE).
+Cloudflare DNS-over-HTTPS · rdap.org (IANA RDAP bootstrap) and WHOIS port 43 fallback · crt.sh and Cert Spotter (certificate transparency) · HackerTarget · AlienVault OTX · urlscan.io · Wayback Machine · Common Crawl · RapidDNS · AnubisDB · ThreatMiner · CertificateDetails · Ubuntu PGP keyserver · Mnemonic passive DNS · public site pages · Gravatar public profiles · ipwho.is and ip-api.com · libphonenumber · Pillow. Username rules combine PivotScope's own curated rules with data from [WhatsMyName](https://github.com/WebBreacher/WhatsMyName) (CC BY-SA 4.0), [Maigret](https://github.com/soxoj/maigret) (MIT) and the [Sherlock Project](https://github.com/sherlock-project/sherlock) (MIT), and every rule is re-validated by PivotScope. See [NOTICE](NOTICE).
 
 ## Development
 

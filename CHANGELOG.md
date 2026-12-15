@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.2.0 (2026-12-15)
+* **Domain recon from many passive sources:** 14 keyless sources run concurrently with per-source timeouts: crt.sh, CertSpotter, HackerTarget, AlienVault OTX, urlscan.io, Wayback Machine, Common Crawl, RapidDNS, AnubisDB, ThreatMiner, CertificateDetails, Ubuntu PGP keyserver, Mnemonic passive DNS and the site's own public pages. Results are merged and deduplicated, and every hostname remembers which sources saw it.
+* **Email and URL discovery per domain:** addresses from the PGP keyserver, public pages (contact, about, privacy, security.txt, robots.txt, sitemap), archived URLs, DNS (DMARC `rua`, SOA) and RDAP/WHOIS contacts. Archived and indexed URLs are collected too.
+* **Email-format inference** from the addresses found, plus candidate addresses when RDAP names a registrant.
+* **Per-source status** (ok / blocked / timed out, counts, time) in the HTML report, CLI and web UI.
+* **Optional API keys** for Shodan, Hunter, VirusTotal and SecurityTrails, off by default.
+* **`pivotscope web`:** a local web UI (standard library, 127.0.0.1) with one input that detects the target type, a photo upload, a pivot-depth slider, live progress per module, tabs (overview, entities, findings, links, sources, details, graph), a filter, HTML/JSON/CSV/GraphML export and an English/فارسی switch.
+* **`pivotscope <target>`** works as a shortcut for `pivotscope scan <target>`.
+* External contact addresses (for example DMARC report mailboxes of third parties) are shown but no longer pivoted on.
+* Competitor notes in `docs/COMPETITORS.md`.
+
 ## v1.1.0 (2026-12-14)
 * Username coverage grows from 198 to **1,870 sites**. Each one passed two live self-tests (known user found, random user not found).
 * New curated rules: **Telegram** (t.me profile detection via <code>tgme_page_title</code>), **X/Twitter**, **YouTube** (consent-safe), **Lichess**, **Roblox**, **Dribbble**, and a new <code>iran</code> category: **Aparat, Eitaa, Bale, Soroush+, Virgool, Quera, Ponisha**.
