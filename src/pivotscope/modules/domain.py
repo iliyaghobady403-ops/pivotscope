@@ -140,7 +140,22 @@ def parse_rdap_domain(d: dict[str, Any]) -> dict[str, Any]:
     for ent in d.get("entities", []):
         if "registrar" in ent.get("roles", []):
             registrar = _vcard_name(ent) or ent.get("handle")
+    emails: set[str] = set()
+    names: list[str] = []
+
+    def walk(ents: list[dict[str, Any]]) -> None:
+        for ent in ents or []:
+            for item in (ent.get("vcardArray") or [None, []])[1]:
+                if item and item[0] == "email" and item[3]:
+                    emails.add(str(item[3]).strip().lower())
+                if item and item[0] in ("fn", "org") and item[3] and "registrant" in ent.get("roles", []):
+                    names.append(str(item[3]))
+            walk(ent.get("entities", []))
+
+    walk(d.get("entities", []))
     return {
+        "emails": sorted(emails),
+        "registrant": names[0] if names else None,
         "handle": d.get("handle"),
         "registrar": registrar,
         "created": events.get("registration"),
@@ -182,6 +197,7 @@ def parse_whois_text(txt: str) -> dict[str, Any]:
         "expires": grab("Registry Expiry Date", "Expiration Date", "expire-date", "Expiry date", "paid-till"),
         "nameservers": sorted({m.lower().rstrip(".") for m in re.findall(r"^\s*(?:Name Server|nserver)\s*:\s*(\S+)", txt, re.I | re.M)}),
         "source": "whois",
+        "emails": sorted({e.lower() for e in re.findall(r"^\s*[^:\n]*e-?mail[^:\n]*:\s*(\S+@\S+)", txt, re.I | re.M)}),
     }
 
 
@@ -284,11 +300,14 @@ async def http_probe(domain: str, net: Net) -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------- module entry
-async def run(target: str, inv: Investigation, net: Net, settings: Settings, depth: int = 0, ct: bool = True, http: bool = True, **_: Any) -> dict[str, Any]:
+async def run(
+    target: str, inv: Investigation, net: Net, settings: Settings, depth: int = 0, ct: bool = True, http: bool = True, sources: bool | None = None, **_: Any
+) -> dict[str, Any]:
     domain = normalize(target)
     if not is_domain(domain):
         raise ValueError(f"not a domain: {target}")
     did = inv.add_entity("domain", domain, source=MODULE, depth=depth)
+    multi = ct and (settings.passive_sources if sources is None else sources)
 
     async def rr(t: str) -> tuple[str, list[str]]:
         return t, await net.dns(domain, t)
@@ -296,7 +315,7 @@ async def run(target: str, inv: Investigation, net: Net, settings: Settings, dep
     dns_pairs, reg, ctres, web = await asyncio.gather(
         asyncio.gather(*(rr(t) for t in RECORD_TYPES)),
         registration(domain, net, settings),
-        ct_subdomains(domain, net, settings) if ct else _none(),
+        ct_subdomains(domain, net, settings) if (ct and not multi) else _none(),
         http_probe(domain, net) if http else _none(),
     )
     dns = {t: v for t, v in dns_pairs if v}
@@ -311,10 +330,44 @@ async def run(target: str, inv: Investigation, net: Net, settings: Settings, dep
         inv.link(did, inv.add_entity("mailserver", host, source=MODULE, depth=depth + 1), "mail handled by", MODULE)
     if reg.get("registrar"):
         inv.link(did, inv.add_entity("organization", reg["registrar"], source=MODULE, depth=depth + 1, role="registrar"), "registered via", MODULE)
+    disco: dict[str, Any] | None = None
+    if multi:
+        from pivotscope.modules import sources as S
+        from pivotscope.modules.emailformat import candidates, infer_format
+
+        rep = await S.run_sources(domain, net, settings)
+        merged = rep.merged()
+        for tag, f in (("dns", S.dns_emails(dns, await net.dns("_dmarc." + domain, "TXT"), domain)), ("whois", S.whois_emails(reg, domain))):
+            for e in f.emails:
+                merged["emails"].setdefault(e, []).append(tag)
+            for e in f.other_emails:
+                merged["external_emails"].setdefault(e, []).append(tag)
+        ctres = {
+            "source": ", ".join(n for n, st in rep.status.items() if st.get("ok")),
+            "subdomains": sorted(merged["subdomains"])[: settings.max_subdomains],
+            "certificates": sum(f.extra.get("certificates", 0) for n, f in rep.found.items()),
+        }
+        fmt = infer_format(list(merged["emails"]))
+        disco = {
+            "sources": rep.status,
+            "subdomain_sources": merged["subdomains"],
+            "emails": merged["emails"],
+            "external_emails": merged["external_emails"],
+            "urls": dict(list(merged["urls"].items())[:300]),
+            "url_count": len(merged["urls"]),
+            "resolved": merged["resolved"],
+            "email_format": fmt,
+            "candidate_emails": candidates(reg["registrant"], domain, fmt["pattern"]) if reg.get("registrant") and " " in str(reg.get("registrant")) else [],
+        }
     subs = (ctres or {}).get("subdomains", [])
+    prov = (disco or {}).get("subdomain_sources", {})
     for s in subs[:150]:
         if s != domain:
-            inv.link(did, inv.add_entity("subdomain", s, source="ct", depth=depth + 1), "subdomain", MODULE)
+            inv.link(did, inv.add_entity("subdomain", s, source=",".join(prov.get(s, ["ct"])) or "ct", depth=depth + 1), "subdomain", MODULE)
+    for e in (disco or {}).get("emails", {}):
+        inv.link(did, inv.add_entity("email", e, source="public sources", depth=depth + 1), "published email", MODULE)
+    for e in list((disco or {}).get("external_emails", {}))[:30]:
+        inv.link(did, inv.add_entity("email", e, source="public sources", depth=depth + 1, external=True), "contact email", MODULE)
     if web and not web.get("error"):
         for t in web["tech"]:
             inv.link(did, inv.add_entity("technology", t["name"], source=MODULE, depth=depth + 1, category=t["category"]), "runs", MODULE)
@@ -346,7 +399,15 @@ async def run(target: str, inv: Investigation, net: Net, settings: Settings, dep
 
         await asyncio.gather(*(res(s) for s in subs[: settings.resolve_subdomains] if s != domain))
 
+    if disco:
+        ok = sum(1 for st in disco["sources"].values() if st.get("ok"))
+        inv.add_finding(MODULE, did, f"{len(subs)} hostnames, {len(disco['emails'])} emails and {disco['url_count']} URLs from {ok}/{len(disco['sources'])} passive sources", "info")
+        if disco["email_format"].get("pattern"):
+            ef = disco["email_format"]
+            inv.add_finding(MODULE, did, f"Likely email format: {ef['pattern']} ({int(ef['confidence'] * 100)}% of {ef['samples']} addresses)", "low")
     payload = {"domain": domain, "dns": dns, "registration": reg, "certificate_transparency": ctres, "http": web, "email_security": mail}
+    if disco:
+        payload["discovery"] = disco
     inv.add_result(MODULE, domain, payload)
     return payload
 

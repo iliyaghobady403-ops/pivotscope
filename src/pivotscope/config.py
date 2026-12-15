@@ -77,6 +77,9 @@ class Settings:
         ]
     )
     max_subdomains: int = 500
+    source_timeout: float = 30.0
+    passive_sources: bool = True
+    api_keys_file: str | None = None
     resolve_subdomains: int = 40
     # telegram bot
     telegram_allowed_users: list[int] = field(default_factory=list)
