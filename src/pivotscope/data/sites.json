@@ -15586,10 +15586,15 @@
   "check": "message",
   "category": "media",
   "claimed": "xqc",
-  "absent": [
-   "content='Twitch is the world&#39;s leading video platform and community for gamers.'"
+  "present": [
+   "- Twitch</title>"
   ],
-  "source": "existing"
+  "absent": [
+   "og:title\" content=\"Twitch\"",
+   "og:title' content='Twitch'"
+  ],
+  "source": "pivotscope",
+  "note": "Rule rewritten in v1.3.0: existing channels have '<name> - Twitch' as title; missing ones are titled just 'Twitch'."
  },
  "twpro": {
   "url": "https://twpro.jp/{}",

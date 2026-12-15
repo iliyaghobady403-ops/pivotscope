@@ -1,0 +1,201 @@
+{
+ "note": "Ground truth checked by hand on 2026-12-15 where possible; 'exists' means a public profile with that handle is expected. Random handles are almost certainly unregistered.",
+ "pairs": [
+  {
+   "site": "GitHub",
+   "username": "torvalds",
+   "exists": true
+  },
+  {
+   "site": "GitHub",
+   "username": "gvanrossum",
+   "exists": true
+  },
+  {
+   "site": "GitHub",
+   "username": "zq81xkq0vw27plm4tn6",
+   "exists": false
+  },
+  {
+   "site": "GitLab",
+   "username": "torvalds",
+   "exists": false,
+   "note": "GitLab API /users?username=torvalds returns [], so no such account"
+  },
+  {
+   "site": "GitLab",
+   "username": "zq81xkq0vw27plm4tn6",
+   "exists": false
+  },
+  {
+   "site": "Reddit",
+   "username": "spez",
+   "exists": true
+  },
+  {
+   "site": "Reddit",
+   "username": "zq81xkq0vw27plm4tn6",
+   "exists": false
+  },
+  {
+   "site": "Telegram",
+   "username": "durov",
+   "exists": true
+  },
+  {
+   "site": "Telegram",
+   "username": "zq81xkq0vw27plm4tn6",
+   "exists": false
+  },
+  {
+   "site": "YouTube",
+   "username": "mkbhd",
+   "exists": true
+  },
+  {
+   "site": "YouTube",
+   "username": "zq81xkq0vw27plm4tn6",
+   "exists": false
+  },
+  {
+   "site": "Docker Hub",
+   "username": "library",
+   "exists": true
+  },
+  {
+   "site": "Docker Hub",
+   "username": "zq81xkq0vw27plm4tn6",
+   "exists": false
+  },
+  {
+   "site": "DeviantArt",
+   "username": "spyed",
+   "exists": true
+  },
+  {
+   "site": "DeviantArt",
+   "username": "zq81xkq0vw27plm4tn6",
+   "exists": false
+  },
+  {
+   "site": "HackerNews",
+   "username": "pg",
+   "exists": true
+  },
+  {
+   "site": "HackerNews",
+   "username": "zq81xkq0vw27plm4tn6",
+   "exists": false
+  },
+  {
+   "site": "Chess",
+   "username": "hikaru",
+   "exists": true
+  },
+  {
+   "site": "Chess",
+   "username": "zq81xkq0vw27plm4tn6",
+   "exists": false
+  },
+  {
+   "site": "Lichess",
+   "username": "DrNykterstein",
+   "exists": true
+  },
+  {
+   "site": "Lichess",
+   "username": "zq81xkq0vw27plm4tn6",
+   "exists": false
+  },
+  {
+   "site": "Keybase",
+   "username": "chris",
+   "exists": true
+  },
+  {
+   "site": "Keybase",
+   "username": "zq81xkq0vw27plm4tn6",
+   "exists": false
+  },
+  {
+   "site": "Gravatar",
+   "username": "beau",
+   "exists": true
+  },
+  {
+   "site": "Gravatar",
+   "username": "zq81xkq0vw27plm4tn6",
+   "exists": false
+  },
+  {
+   "site": "SoundCloud",
+   "username": "forss",
+   "exists": true
+  },
+  {
+   "site": "SoundCloud",
+   "username": "zq81xkq0vw27plm4tn6",
+   "exists": false
+  },
+  {
+   "site": "Vimeo",
+   "username": "staff",
+   "exists": true
+  },
+  {
+   "site": "Vimeo",
+   "username": "zq81xkq0vw27plm4tn6",
+   "exists": false
+  },
+  {
+   "site": "DEV Community",
+   "username": "ben",
+   "exists": true
+  },
+  {
+   "site": "DEV Community",
+   "username": "zq81xkq0vw27plm4tn6",
+   "exists": false
+  },
+  {
+   "site": "devRant",
+   "username": "dfox",
+   "exists": true
+  },
+  {
+   "site": "devRant",
+   "username": "zq81xkq0vw27plm4tn6",
+   "exists": false
+  },
+  {
+   "site": "Steam Community (User)",
+   "username": "robinwalker",
+   "exists": true
+  },
+  {
+   "site": "Steam Community (User)",
+   "username": "zq81xkq0vw27plm4tn6",
+   "exists": false
+  },
+  {
+   "site": "Twitch",
+   "username": "shroud",
+   "exists": true
+  },
+  {
+   "site": "Twitch",
+   "username": "zq81xkq0vw27plm4tn6",
+   "exists": false
+  },
+  {
+   "site": "Pinterest",
+   "username": "nasa",
+   "exists": true
+  },
+  {
+   "site": "Pinterest",
+   "username": "zq81xkq0vw27plm4tn6",
+   "exists": false
+  }
+ ]
+}

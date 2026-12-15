@@ -342,6 +342,20 @@ async def s_mnemonic(d: str, net: Net, s: Settings, k: dict[str, str]) -> Found:
     return Found(subdomains=clean_hosts(names, d))
 
 
+ANSI = re.compile(r"\[[0-9;]*[A-Za-z]")
+
+
+async def s_crtname(d: str, net: Net, s: Settings, k: dict[str, str]) -> Found:
+    """crt.name: plain-text list of names from certificate transparency."""
+    return Found(subdomains=clean_hosts(ANSI.sub("", await _text(net, f"https://crt.name/v1/search?apex={d}", max_bytes=6_000_000)).splitlines(), d))
+
+
+async def s_thc(d: str, net: Net, s: Settings, k: dict[str, str]) -> Found:
+    """ip.thc.org subdomain list (plain text with ANSI colours)."""
+    text = ANSI.sub("", await _text(net, f"https://ip.thc.org/sb/{d}?l=500", max_bytes=6_000_000))
+    return Found(subdomains=clean_hosts([x for x in text.splitlines() if not x.startswith(";;")], d))
+
+
 # -- optional keyed sources (only run when a key is configured) ------------------
 async def s_shodan(d: str, net: Net, s: Settings, k: dict[str, str]) -> Found:
     data = await net.get_json(f"https://api.shodan.io/dns/domain/{d}?key={k['shodan']}", use_cache=False)
@@ -382,6 +396,8 @@ KEYLESS: dict[str, Fn] = {
     "certificatedetails": s_certdetails,
     "pgp-keyserver": s_keyserver,
     "mnemonic-pdns": s_mnemonic,
+    "crt.name": s_crtname,
+    "thc": s_thc,
     "site-pages": s_sitecrawl,
 }
 KEYED: dict[str, Fn] = {"shodan": s_shodan, "hunter": s_hunter, "virustotal": s_virustotal, "securitytrails": s_securitytrails}

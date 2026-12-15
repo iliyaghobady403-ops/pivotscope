@@ -78,7 +78,7 @@ class Settings:
         ]
     )
     max_subdomains: int = 500
-    source_timeout: float = 30.0
+    source_timeout: float = 75.0
     passive_sources: bool = True
     api_keys_file: str | None = None
     resolve_subdomains: int = 40

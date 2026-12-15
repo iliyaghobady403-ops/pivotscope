@@ -133,5 +133,5 @@ async def test_domain_run_uses_many_sources_and_pivots_emails(settings):
     assert d["email_format"]["pattern"] == "first.last"
     assert "jane.doe@ex.test" in d["candidate_emails"]
     ok = [n for n, s in d["sources"].items() if s["ok"]]
-    assert {"crt.sh", "hackertarget", "pgp-keyserver", "site-pages"} <= set(ok) and len(d["sources"]) == 14
+    assert {"crt.sh", "hackertarget", "pgp-keyserver", "site-pages"} <= set(ok) and len(d["sources"]) == 16
     assert "email:sales@ex.test" in inv.entities and "subdomain:vpn.ex.test" in inv.entities

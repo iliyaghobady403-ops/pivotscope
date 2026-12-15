@@ -1,0 +1,412 @@
+{
+ "pivotscope_version": "1.2.0",
+ "date": "2026-12-15 14:05 +0330",
+ "theharvester_available": true,
+ "usernames": {
+  "pairs": 39,
+  "answered": 35,
+  "coverage": 0.897,
+  "status_counts": {
+   "blocked": 4,
+   "found": 17,
+   "not_found": 18
+  },
+  "reported_found": {
+   "tp": 17,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "false_positive_rate": 0.0
+  },
+  "found_or_unreliable": {
+   "tp": 17,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "false_positive_rate": 0.0
+  },
+  "high_confidence_only": {
+   "tp": 17,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "false_positive_rate": 0.0
+  },
+  "rows": [
+   {
+    "site": "Chess",
+    "username": "hikaru",
+    "exists": true,
+    "status": "found",
+    "confidence": "high"
+   },
+   {
+    "site": "Chess",
+    "username": "zq81xkq0vw27plm4tn6",
+    "exists": false,
+    "status": "not_found",
+    "confidence": null
+   },
+   {
+    "site": "DEV Community",
+    "username": "ben",
+    "exists": true,
+    "status": "found",
+    "confidence": "high"
+   },
+   {
+    "site": "DEV Community",
+    "username": "zq81xkq0vw27plm4tn6",
+    "exists": false,
+    "status": "not_found",
+    "confidence": null
+   },
+   {
+    "site": "DeviantArt",
+    "username": "spyed",
+    "exists": true,
+    "status": "found",
+    "confidence": "high"
+   },
+   {
+    "site": "DeviantArt",
+    "username": "zq81xkq0vw27plm4tn6",
+    "exists": false,
+    "status": "not_found",
+    "confidence": null
+   },
+   {
+    "site": "Docker Hub",
+    "username": "library",
+    "exists": true,
+    "status": "found",
+    "confidence": "high"
+   },
+   {
+    "site": "Docker Hub",
+    "username": "zq81xkq0vw27plm4tn6",
+    "exists": false,
+    "status": "not_found",
+    "confidence": null
+   },
+   {
+    "site": "GitHub",
+    "username": "gvanrossum",
+    "exists": true,
+    "status": "found",
+    "confidence": "high"
+   },
+   {
+    "site": "GitHub",
+    "username": "torvalds",
+    "exists": true,
+    "status": "found",
+    "confidence": "high"
+   },
+   {
+    "site": "GitHub",
+    "username": "zq81xkq0vw27plm4tn6",
+    "exists": false,
+    "status": "not_found",
+    "confidence": null
+   },
+   {
+    "site": "GitLab",
+    "username": "torvalds",
+    "exists": false,
+    "status": "not_found",
+    "confidence": null
+   },
+   {
+    "site": "GitLab",
+    "username": "zq81xkq0vw27plm4tn6",
+    "exists": false,
+    "status": "not_found",
+    "confidence": null
+   },
+   {
+    "site": "Gravatar",
+    "username": "beau",
+    "exists": true,
+    "status": "found",
+    "confidence": "high"
+   },
+   {
+    "site": "Gravatar",
+    "username": "zq81xkq0vw27plm4tn6",
+    "exists": false,
+    "status": "not_found",
+    "confidence": null
+   },
+   {
+    "site": "HackerNews",
+    "username": "pg",
+    "exists": true,
+    "status": "blocked",
+    "confidence": null
+   },
+   {
+    "site": "HackerNews",
+    "username": "zq81xkq0vw27plm4tn6",
+    "exists": false,
+    "status": "blocked",
+    "confidence": null
+   },
+   {
+    "site": "Keybase",
+    "username": "chris",
+    "exists": true,
+    "status": "found",
+    "confidence": "high"
+   },
+   {
+    "site": "Keybase",
+    "username": "zq81xkq0vw27plm4tn6",
+    "exists": false,
+    "status": "not_found",
+    "confidence": null
+   },
+   {
+    "site": "Lichess",
+    "username": "DrNykterstein",
+    "exists": true,
+    "status": "found",
+    "confidence": "high"
+   },
+   {
+    "site": "Lichess",
+    "username": "zq81xkq0vw27plm4tn6",
+    "exists": false,
+    "status": "not_found",
+    "confidence": null
+   },
+   {
+    "site": "Pinterest",
+    "username": "nasa",
+    "exists": true,
+    "status": "found",
+    "confidence": "high"
+   },
+   {
+    "site": "Pinterest",
+    "username": "zq81xkq0vw27plm4tn6",
+    "exists": false,
+    "status": "not_found",
+    "confidence": null
+   },
+   {
+    "site": "Reddit",
+    "username": "spez",
+    "exists": true,
+    "status": "blocked",
+    "confidence": null
+   },
+   {
+    "site": "Reddit",
+    "username": "zq81xkq0vw27plm4tn6",
+    "exists": false,
+    "status": "blocked",
+    "confidence": null
+   },
+   {
+    "site": "SoundCloud",
+    "username": "forss",
+    "exists": true,
+    "status": "found",
+    "confidence": "high"
+   },
+   {
+    "site": "SoundCloud",
+    "username": "zq81xkq0vw27plm4tn6",
+    "exists": false,
+    "status": "not_found",
+    "confidence": null
+   },
+   {
+    "site": "Steam Community (User)",
+    "username": "robinwalker",
+    "exists": true,
+    "status": "found",
+    "confidence": "high"
+   },
+   {
+    "site": "Steam Community (User)",
+    "username": "zq81xkq0vw27plm4tn6",
+    "exists": false,
+    "status": "not_found",
+    "confidence": null
+   },
+   {
+    "site": "Telegram",
+    "username": "durov",
+    "exists": true,
+    "status": "found",
+    "confidence": "high"
+   },
+   {
+    "site": "Telegram",
+    "username": "zq81xkq0vw27plm4tn6",
+    "exists": false,
+    "status": "not_found",
+    "confidence": null
+   },
+   {
+    "site": "Twitch",
+    "username": "shroud",
+    "exists": true,
+    "status": "found",
+    "confidence": "high"
+   },
+   {
+    "site": "Twitch",
+    "username": "zq81xkq0vw27plm4tn6",
+    "exists": false,
+    "status": "not_found",
+    "confidence": null
+   },
+   {
+    "site": "Vimeo",
+    "username": "staff",
+    "exists": true,
+    "status": "found",
+    "confidence": "high"
+   },
+   {
+    "site": "Vimeo",
+    "username": "zq81xkq0vw27plm4tn6",
+    "exists": false,
+    "status": "not_found",
+    "confidence": null
+   },
+   {
+    "site": "YouTube",
+    "username": "mkbhd",
+    "exists": true,
+    "status": "found",
+    "confidence": "high"
+   },
+   {
+    "site": "YouTube",
+    "username": "zq81xkq0vw27plm4tn6",
+    "exists": false,
+    "status": "not_found",
+    "confidence": null
+   },
+   {
+    "site": "devRant",
+    "username": "dfox",
+    "exists": true,
+    "status": "found",
+    "confidence": "high"
+   },
+   {
+    "site": "devRant",
+    "username": "zq81xkq0vw27plm4tn6",
+    "exists": false,
+    "status": "not_found",
+    "confidence": null
+   }
+  ]
+ },
+ "domains": {
+  "python.org": {
+   "pivotscope_subdomains": 156,
+   "pivotscope_emails": 0,
+   "pivotscope_urls": 39,
+   "sources_ok": 8,
+   "sources_total": 16,
+   "per_source": {
+    "alienvault-otx": "blocked (HTTP 403)",
+    "anubisdb": "blocked (HTTP 403)",
+    "certificatedetails": "blocked (HTTP 403)",
+    "certspotter": 51,
+    "commoncrawl": "unreachable or timed out",
+    "crt.name": 148,
+    "crt.sh": 74,
+    "hackertarget": "unreachable or timed out",
+    "mnemonic-pdns": 1,
+    "pgp-keyserver": "HTTP 500",
+    "rapiddns": 57,
+    "site-pages": 14,
+    "thc": 77,
+    "threatminer": "unreachable or timed out",
+    "urlscan.io": 3,
+    "wayback": "unreachable or timed out"
+   },
+   "pivotscope_seconds": 48.9,
+   "theharvester_subdomains": 228,
+   "theharvester_emails": 0,
+   "overlap": 155,
+   "only_pivotscope": 1,
+   "only_theharvester": 73,
+   "theharvester_seconds": 20.6
+  },
+  "owasp.org": {
+   "pivotscope_subdomains": 102,
+   "pivotscope_emails": 31,
+   "pivotscope_urls": 106,
+   "sources_ok": 8,
+   "sources_total": 16,
+   "per_source": {
+    "alienvault-otx": "blocked (HTTP 403)",
+    "anubisdb": "blocked (HTTP 403)",
+    "certificatedetails": "blocked (HTTP 403)",
+    "certspotter": 28,
+    "commoncrawl": "unreachable or timed out",
+    "crt.name": 101,
+    "crt.sh": "not found (HTTP 404)",
+    "hackertarget": "unreachable or timed out",
+    "mnemonic-pdns": 2,
+    "pgp-keyserver": 0,
+    "rapiddns": 21,
+    "site-pages": 3,
+    "thc": 61,
+    "threatminer": "unreachable or timed out",
+    "urlscan.io": 4,
+    "wayback": "unreachable or timed out"
+   },
+   "pivotscope_seconds": 49.1,
+   "theharvester_subdomains": 162,
+   "theharvester_emails": 0,
+   "overlap": 102,
+   "only_pivotscope": 0,
+   "only_theharvester": 60,
+   "theharvester_seconds": 20.8
+  },
+  "debian.org": {
+   "pivotscope_subdomains": 1399,
+   "pivotscope_emails": 15,
+   "pivotscope_urls": 37,
+   "sources_ok": 7,
+   "sources_total": 16,
+   "per_source": {
+    "alienvault-otx": "blocked (HTTP 403)",
+    "anubisdb": "blocked (HTTP 403)",
+    "certificatedetails": "blocked (HTTP 403)",
+    "certspotter": 124,
+    "commoncrawl": "unreachable or timed out",
+    "crt.name": 1387,
+    "crt.sh": "HTTP 502",
+    "hackertarget": "unreachable or timed out",
+    "mnemonic-pdns": 1,
+    "pgp-keyserver": "HTTP 500",
+    "rapiddns": 81,
+    "site-pages": 10,
+    "thc": 98,
+    "threatminer": "unreachable or timed out",
+    "urlscan.io": 9,
+    "wayback": "unreachable or timed out"
+   },
+   "pivotscope_seconds": 49.1,
+   "theharvester_subdomains": 1694,
+   "theharvester_emails": 0,
+   "overlap": 1399,
+   "only_pivotscope": 0,
+   "only_theharvester": 295,
+   "theharvester_seconds": 121.1
+  }
+ }
+}
