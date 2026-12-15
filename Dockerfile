@@ -12,7 +12,9 @@ LABEL org.opencontainers.image.title="PivotScope" \
       org.opencontainers.image.authors="@qyyur (https://t.me/qyyur)" \
       org.opencontainers.image.licenses="MIT"
 COPY --from=build /dist/*.whl /tmp/
-RUN pip install --no-cache-dir "$(ls /tmp/*.whl)[telegram]" && rm -f /tmp/*.whl \
+COPY requirements-runtime.lock /tmp/requirements-runtime.lock
+RUN pip install --no-cache-dir --require-hashes -r /tmp/requirements-runtime.lock \
+ && pip install --no-cache-dir --no-deps /tmp/*.whl && rm -f /tmp/*.whl /tmp/requirements-runtime.lock \
  && useradd -m -u 10001 osint
 USER osint
 WORKDIR /work
