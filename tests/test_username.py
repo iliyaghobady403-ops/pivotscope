@@ -6,7 +6,7 @@ import respx
 
 from pivotscope.models import Investigation
 from pivotscope.modules import username as U
-from pivotscope.net import Response
+from pivotscope.net import Net, Response
 
 
 def site(**kw):
@@ -94,3 +94,44 @@ async def test_run_builds_graph(settings):
     assert res["summary"]["found"] == 1 and res["summary"]["not_found"] == 1
     assert "account:https://good.test/alice" in inv.entities
     assert inv.edges[0].source == "username:alice"
+
+
+def test_random_controls_have_different_shapes():
+    c = U.random_controls("someone")
+    assert len(c) == 3 and len({len(x) for x in c}) == 3
+    assert any("." in x for x in c) and any(ch.isdigit() for ch in c[0])
+
+
+async def _check(settings, control_status):
+    """control_status: callable(url) -> http status for control requests."""
+    s = site(url="https://t.test/{}")
+
+    def handler(request):
+        u = request.url.path.strip("/")
+        return httpx.Response(200 if u == "alice" else control_status(u))
+
+    with respx.mock:
+        respx.get(url__startswith="https://t.test/").mock(side_effect=handler)
+        async with Net(settings) as net:
+            return await U.check_site(net, s, "alice")
+
+
+async def test_confidence_high_when_all_controls_absent(settings):
+    r = await _check(settings, lambda u: 404)
+    assert r["status"] == "found" and r["confidence"] == "high" and len(r["controls"]) == 3
+
+
+async def test_one_control_found_makes_hit_unreliable(settings):
+    calls = {"n": 0}
+
+    def cs(u):
+        calls["n"] += 1
+        return 200 if calls["n"] == 2 else 404
+
+    r = await _check(settings, cs)
+    assert r["status"] == "unreliable" and "1 of 3" in r["reason"]
+
+
+async def test_blocked_controls_lower_confidence(settings):
+    r = await _check(settings, lambda u: 429)
+    assert r["status"] == "found" and r["confidence"] == "low"

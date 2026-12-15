@@ -132,7 +132,20 @@ def random_username(n: int = 14) -> str:
     return "zq" + "".join(secrets.choice(alphabet) for _ in range(n - 2))
 
 
-async def check_site(net: Net, site: Site, user: str, calibrate: bool = True, control: str | None = None) -> dict[str, Any]:
+def random_controls(user: str = "") -> list[str]:
+    """Three random, almost-certainly-unregistered usernames of different shapes (length and charset)."""
+    letters = string.ascii_lowercase
+    short = "" .join(secrets.choice(letters) for _ in range(5)) + str(secrets.randbelow(90) + 10)  # short, letters + digits
+    dotted = "".join(secrets.choice(letters) for _ in range(6)) + "." + "".join(secrets.choice(letters) for _ in range(7))  # medium, with a dot
+    long_ = "zq" + "".join(secrets.choice(letters + string.digits + "_") for _ in range(15))  # long, mixed
+    out = []
+    for c in (short, dotted, long_):
+        if c.lower() != user.lower() and c not in out:
+            out.append(c)
+    return out
+
+
+async def check_site(net: Net, site: Site, user: str, calibrate: bool = True, control: str | list[str] | None = None) -> dict[str, Any]:
     out: dict[str, Any] = {"site": site.name, "category": site.category, "url": site.profile_url(user)}
     if site.reliability != "verified":
         out["reliability"] = site.reliability
@@ -144,12 +157,35 @@ async def check_site(net: Net, site: Site, user: str, calibrate: bool = True, co
         status = classify(site, resp, user)
         out.update(http=resp.status, ms=int(resp.elapsed * 1000))
         if status == FOUND and calibrate:
-            ctrl = control or random_username()
-            cresp = await net.get(site.probe_url(ctrl), headers=site.headers, browser=True, follow_redirects=follow)
-            if classify(site, cresp, ctrl) == FOUND:
+            controls = [control] if isinstance(control, str) else (control or random_controls(user))
+            controls = [c for c in controls if site.valid(c)] or [random_username()]
+
+            async def probe(c: str) -> str:
+                try:
+                    return classify(site, await net.get(site.probe_url(c), headers=site.headers, browser=True, follow_redirects=follow), c)
+                except Exception:
+                    return ERROR
+
+            outcomes = list(await asyncio.gather(*(probe(c) for c in controls)))
+            out["controls"] = dict(zip(controls, outcomes, strict=True))
+            hits = outcomes.count(FOUND)
+            unclear = sum(1 for o in outcomes if o in (BLOCKED, ERROR))
+            if hits:
                 status = UNRELIABLE
-                out["reason"] = "site also 'found' a random control username — detection unreliable right now"
-        if status == FOUND and site.reliability != "verified":
+                out["reason"] = f"site also 'found' {hits} of {len(outcomes)} random control usernames, so detection is unreliable right now"
+            elif unclear == 0:
+                out["confidence"] = "high" if site.reliability == "verified" else "medium"
+            elif unclear < len(outcomes):
+                out["confidence"] = "medium"
+                out["reason"] = f"{unclear} of {len(outcomes)} control checks were blocked or failed"
+            else:
+                out["confidence"] = "low"
+                out["reason"] = "control checks were blocked or failed, so the hit could not be calibrated"
+        elif status == FOUND:
+            out["confidence"] = "low"
+            out["reason"] = "calibration disabled: hit not checked against random controls"
+        if status == FOUND and site.reliability != "verified" and out.get("confidence") != "low":
+            out["confidence"] = "medium"
             out["reason"] = site.note or "site often limits automated checks; confirm manually"
         if status == BLOCKED and site.note:
             out["reason"] = site.note
@@ -176,10 +212,10 @@ async def run(
         wanted = {o.lower() for o in only}
         sites = [s for s in sites if s.name.lower() in wanted or s.category.lower() in wanted]
     uid = inv.add_entity("username", user, source=MODULE, depth=depth)
-    control = random_username()
+    controls = random_controls(user)
 
     async def one(s: Site) -> dict[str, Any]:
-        r = await check_site(net, s, user, settings.calibrate, control)
+        r = await check_site(net, s, user, settings.calibrate, controls)
         if progress:
             progress(r)
         return r
@@ -191,6 +227,7 @@ async def run(
         inv.link(uid, aid, f"has account on {r['site']}", MODULE)
     summary = {s: sum(1 for r in results if r["status"] == s) for s in (FOUND, NOT_FOUND, UNRELIABLE, BLOCKED, INVALID, ERROR)}
     summary["checked"] = len(results)
+    summary["confidence"] = {c: sum(1 for r in found if r.get("confidence") == c) for c in ("high", "medium", "low")}
     if found:
         inv.add_finding(
             MODULE, uid, f"{len(found)} public profiles found for '{user}'", "low" if len(found) < 10 else "medium", ", ".join(r["site"] for r in found[:25])

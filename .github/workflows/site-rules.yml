@@ -1,0 +1,43 @@
+# Weekly re-test of every username site rule, so stale rules get flagged.
+# PivotScope — created by @qyyur (https://t.me/qyyur)
+name: Site rules health
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install --require-hashes -r requirements.lock && pip install --no-deps -e .
+      - name: Previous result
+        uses: actions/download-artifact@v7
+        with:
+          name: site-rules-health
+          path: previous
+        continue-on-error: true
+      - name: Re-test site rules
+        run: |
+          pivotscope -q sites check -o site-rules-health.json --previous previous/site-rules-health.json --fail-under 80 | tee site-rules-health.txt
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## Username site rules health"
+            echo '```'
+            tail -n 40 site-rules-health.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: site-rules-health
+          path: site-rules-health.json
+          overwrite: true

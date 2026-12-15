@@ -199,10 +199,13 @@ def show_username(res: dict[str, Any], show_all: bool) -> None:
     t.add_column("Site")
     t.add_column("Category", style="dim")
     t.add_column("Status")
+    t.add_column("Confidence")
     t.add_column("URL", overflow="fold")
+    conf_style = {"high": "green", "medium": "yellow", "low": "dark_orange"}
     for r in res["results"]:
         if show_all or r["status"] in ("found", "unreliable"):
-            t.add_row(r["site"], r["category"], f"[{style[r['status']]}]{r['status'].replace('_', ' ')}[/]", r["url"])
+            c = r.get("confidence")
+            t.add_row(r["site"], r["category"], f"[{style[r['status']]}]{r['status'].replace('_', ' ')}[/]", f"[{conf_style[c]}]{c}[/]" if c else "", r["url"])
     out.print(t)
     s = res["summary"]
     out.print(
@@ -524,29 +527,64 @@ def sites_list(category: Optional[str] = typer.Option(None, "--category")) -> No
 
 
 @sites_app.command("check")
-def sites_check(limit: int = typer.Option(0, "--limit", help="Only test the first N sites.")) -> None:
-    """Self-test every site rule: claimed username must be found, a random one must not."""
-    from pivotscope.modules.username import FOUND, NOT_FOUND, check_site, load_sites, random_username
+def sites_check(
+    limit: int = typer.Option(0, "--limit", help="Only test the first N sites."),
+    output: Optional[Path] = typer.Option(None, "--output", "-o", help="Write the full result as JSON."),
+    fail_under: Optional[float] = typer.Option(None, "--fail-under", help="Exit 1 if fewer than this percentage of rules are healthy (or more than 25 points below the previous run)."),
+    previous: Optional[Path] = typer.Option(None, "--previous", help="JSON from an earlier run, to detect rules that broke since then."),
+) -> None:
+    """Self-test every site rule: the claimed username must be found, and 3 random controls of different shapes must not."""
+    import time as _time
+
+    from pivotscope.modules.username import BLOCKED, ERROR, FOUND, NOT_FOUND, check_site, load_sites, random_controls
 
     sites = [s for s in load_sites(settings().sites_file, True) if s.claimed]
     sites = sites[:limit] if limit else sites
     s0 = settings().merged(cache=False)
 
-    async def go() -> list[tuple[str, str, str]]:
+    async def go() -> list[dict[str, Any]]:
         async with Net(s0) as net:
 
             async def one(site):  # type: ignore[no-untyped-def]
                 a = await check_site(net, site, site.claimed, calibrate=False)
-                b = await check_site(net, site, random_username(), calibrate=False)
-                return site.name, a["status"], b["status"]
+                controls = {}
+                for c in random_controls(site.claimed):
+                    controls[c] = (await check_site(net, site, c, calibrate=False))["status"]
+                vals = [v for v in controls.values() if v != "invalid"] or ["invalid"]  # controls the site's format rejects say nothing
+                if a["status"] == FOUND and all(v == NOT_FOUND for v in vals):
+                    verdict = "healthy"
+                elif a["status"] in (BLOCKED, ERROR) or any(v in (BLOCKED, ERROR) for v in vals):
+                    verdict = "unreachable"  # blocked, rate limited or down: not proof the rule is broken
+                else:
+                    verdict = "broken"
+                return {"site": site.name, "claimed": a["status"], "controls": controls, "verdict": verdict, "reliability": site.reliability}
 
-            return await asyncio.gather(*(one(x) for x in sites))
+            return list(await asyncio.gather(*(one(x) for x in sites)))
 
     res = asyncio.run(go())
-    bad = [r for r in res if not (r[1] == FOUND and r[2] == NOT_FOUND)]
-    for name, a, b in bad:
-        out.print(f"[yellow]✘[/] {name}: claimed={a} random={b}")
-    out.print(f"[bold]{len(res) - len(bad)}/{len(res)}[/] site rules healthy")
+    counts = {v: sum(1 for r in res if r["verdict"] == v) for v in ("healthy", "broken", "unreachable")}
+    reachable = counts["healthy"] + counts["broken"]
+    pct = round(100.0 * counts["healthy"] / reachable, 1) if reachable else 0.0
+    prev_broken: set[str] = set()
+    prev_pct = None
+    if previous and previous.is_file():
+        old = json.loads(previous.read_text("utf-8"))
+        prev_broken = {r["site"] for r in old.get("sites", []) if r["verdict"] == "broken"}
+        prev_pct = old.get("healthy_pct")
+    newly_broken = sorted(r["site"] for r in res if r["verdict"] == "broken" and r["site"] not in prev_broken) if previous else []
+    for r in res:
+        if r["verdict"] != "healthy":
+            out.print(f"[{'red' if r['verdict'] == 'broken' else 'yellow'}]{'✘' if r['verdict'] == 'broken' else '?'}[/] {r['site']}: {r['verdict']}, claimed={r['claimed']} controls={','.join(r['controls'].values())}")
+    out.print(f"[bold]{counts['healthy']}/{reachable}[/] reachable site rules healthy ({pct}%) · {counts['broken']} broken · {counts['unreachable']} unreachable · {len(res)} tested")
+    if newly_broken:
+        out.print("[red]Newly broken since previous run:[/] " + ", ".join(newly_broken))
+    if output:
+        output.write_text(
+            json.dumps({"checked_at": _time.strftime("%Y-%m-%dT%H:%M:%SZ", _time.gmtime()), "counts": counts, "healthy_pct": pct, "newly_broken": newly_broken, "sites": res}, indent=1),
+            encoding="utf-8",
+        )
+    if fail_under is not None and (pct < fail_under or (prev_pct is not None and pct < prev_pct - 25)):
+        raise typer.Exit(1)
 
 
 @cache_app.command("clear")

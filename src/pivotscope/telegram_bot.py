@@ -91,7 +91,7 @@ def fmt_username(r: dict[str, Any]) -> str:
     s = r["summary"]
     found = [x for x in r["results"] if x["status"] == "found"]
     lines = [f"<b>👤 @{escape(r['username'])}</b> — {s['found']} found / {s['checked']} sites ({s['unreliable']} unreliable, {s['blocked']} blocked)\n"]
-    lines += [f'✅ <a href="{escape(x["url"])}">{escape(x["site"])}</a>' for x in found]
+    lines += [f'✅ <a href="{escape(x["url"])}">{escape(x["site"])}</a>' + (f" ({escape(x['confidence'])})" if x.get("confidence") else "") for x in found]
     return clip("\n".join(lines) + "\n")
 
 
