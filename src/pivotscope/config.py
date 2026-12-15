@@ -32,6 +32,7 @@ class Settings:
     concurrency: int = 32
     per_host_rps: float = 2.0
     retries: int = 2
+    max_redirects: int = 10
     proxy: str | None = None
     user_agent: str = f"Mozilla/5.0 (X11; Linux x86_64) PivotScope/{__version__} (+https://github.com/iliyaghobady403-ops/pivotscope)"
     browser_user_agent: str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"

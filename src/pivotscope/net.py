@@ -33,6 +33,36 @@ class Response:
         return json.loads(self.text)
 
 
+BLOCKED_HOSTS = {"localhost", "metadata.google.internal", "metadata"}
+
+
+def redirect_block_reason(frm: str, to: str) -> str | None:
+    """Refuse redirects to non-http schemes or to private/loopback/link-local addresses (SSRF guard),
+    unless the request already started on a private address."""
+    import ipaddress
+
+    u = urlsplit(to)
+    if u.scheme not in ("http", "https"):
+        return f"redirect to unsupported scheme {u.scheme or '?'}"
+    host = (u.hostname or "").lower().rstrip(".")
+    if not host:
+        return "redirect without host"
+
+    def private(h: str) -> bool:
+        if h in BLOCKED_HOSTS or h.endswith((".localhost", ".local", ".internal")):
+            return True
+        try:
+            a = ipaddress.ip_address(h)
+        except ValueError:
+            return False
+        return not a.is_global
+
+    src = (urlsplit(frm).hostname or "").lower()
+    if private(host) and not private(src):
+        return f"redirect to private/local address {host} refused"
+    return None
+
+
 class HostRateLimiter:
     """Spaces requests to the same host at least 1/rps seconds apart."""
 
@@ -77,6 +107,23 @@ class Net:
     async def aclose(self) -> None:
         await self.client.aclose()
 
+    async def _hop(self, url: str, hdrs: dict[str, str], max_bytes: int) -> tuple[int, dict[str, str], bytes, str | None]:
+        """One request, never following redirects itself, body streamed and cut at max_bytes."""
+        async with self.client.stream("GET", url, headers=hdrs, follow_redirects=False) as r:
+            self.requests_made += 1
+            status = r.status_code
+            headers = {k.lower(): v for k, v in r.headers.items()}
+            if status in RETRY_STATUS or (r.is_redirect and "location" in headers):
+                return status, headers, b"", r.encoding
+            chunks: list[bytes] = []
+            size = 0
+            async for chunk in r.aiter_bytes():
+                chunks.append(chunk)
+                size += len(chunk)
+                if size >= max_bytes:
+                    break
+            return status, headers, b"".join(chunks)[:max_bytes], r.encoding
+
     async def get(
         self,
         url: str,
@@ -96,36 +143,59 @@ class Net:
             hit = self.cache.get(key)
             if hit:
                 return Response(**{**hit, "cached": True})
-        host = urlsplit(url).hostname or ""
-        last_exc: Exception | None = None
-        for attempt in range(self.s.retries + 1):
-            await self.limiter.wait(host)
-            async with self.sem:
-                t0 = time.monotonic()
-                try:
-                    r = await self.client.get(url, headers=hdrs, follow_redirects=follow_redirects)
-                    self.requests_made += 1
-                except (httpx.TransportError, httpx.TimeoutException) as e:
-                    last_exc = e
+        t0 = time.monotonic()
+        current = url
+        history: list[str] = []
+        blocked: str | None = None
+        while True:
+            host = urlsplit(current).hostname or ""
+            last_exc: Exception | None = None
+            got = None
+            for attempt in range(self.s.retries + 1):
+                await self.limiter.wait(host)  # every redirect hop is rate limited on its own host
+                async with self.sem:
+                    try:
+                        got = await self._hop(current, hdrs, max_bytes)
+                    except (httpx.TransportError, httpx.TimeoutException, httpx.StreamError) as e:
+                        last_exc = e
+                        got = None
+                if got is None:
                     await asyncio.sleep(0.5 * (2**attempt) + random.random() * 0.3)
                     continue
-            if r.status_code in RETRY_STATUS and attempt < self.s.retries:
-                ra = r.headers.get("retry-after", "")
-                await asyncio.sleep(min(float(ra), 10.0) if ra.isdigit() else 0.8 * (2**attempt))
+                if got[0] in RETRY_STATUS and attempt < self.s.retries:
+                    ra = got[1].get("retry-after", "")
+                    await asyncio.sleep(min(float(ra), 10.0) if ra.isdigit() else 0.8 * (2**attempt))
+                    continue
+                break
+            if got is None:
+                raise ConnectionError(f"{type(last_exc).__name__ if last_exc else 'HTTP'} error for {current}: {last_exc}")
+            status, rh, raw, enc = got
+            if follow_redirects and status in (301, 302, 303, 307, 308) and rh.get("location"):
+                nxt = str(httpx.URL(current).join(rh["location"]))
+                reason = redirect_block_reason(current, nxt)
+                if len(history) >= self.s.max_redirects:
+                    reason = reason or f"more than {self.s.max_redirects} redirects"
+                if reason:
+                    blocked = reason
+                    break
+                history.append(current)
+                current = nxt
                 continue
-            body = r.content[:max_bytes].decode(r.encoding or "utf-8", errors="replace")
-            resp = Response(
-                status=r.status_code,
-                url=str(r.url),
-                headers={k.lower(): v for k, v in r.headers.items()},
-                text=body,
-                elapsed=round(time.monotonic() - t0, 3),
-                history=[str(h.url) for h in r.history],
-            )
-            if use_cache and r.status_code < 500 and r.status_code != 429:
-                self.cache.set(key, {k: getattr(resp, k) for k in ("status", "url", "headers", "text", "elapsed", "history")})
-            return resp
-        raise ConnectionError(f"{type(last_exc).__name__ if last_exc else 'HTTP'} error for {url}: {last_exc}")
+            break
+        body = raw.decode(enc or "utf-8", errors="replace")
+        resp = Response(
+            status=status,
+            url=current,
+            headers=rh,
+            text=body,
+            elapsed=round(time.monotonic() - t0, 3),
+            history=history,
+        )
+        if blocked:
+            resp.headers = {**rh, "x-pivotscope-redirect-blocked": blocked}
+        if use_cache and status < 500 and status != 429:
+            self.cache.set(key, {k: getattr(resp, k) for k in ("status", "url", "headers", "text", "elapsed", "history")})
+        return resp
 
     async def get_json(self, url: str, **kw: Any) -> Any:
         r = await self.get(url, headers={"Accept": "application/json", **kw.pop("headers", {})}, **kw)
