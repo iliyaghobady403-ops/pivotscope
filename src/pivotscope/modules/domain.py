@@ -113,7 +113,16 @@ async def email_security(domain: str, net: Net, settings: Settings, txt: list[st
         return s if any("p=" in r or "k=" in r for r in recs) or cn else None
 
     found = [s for s in await asyncio.gather(*(sel(s) for s in settings.dkim_selectors)) if s]
-    spf, dmarc = parse_spf(txt), parse_dmarc(dmarc_txt)
+    from pivotscope.modules.spf import check_dmarc, evaluate_spf, verify_external_rua
+
+    spf = await evaluate_spf(domain, net, txt)
+    tree = None
+    parts = domain.split(".")
+    if not any(t.lower().startswith("v=dmarc1") for t in dmarc_txt) and len(parts) > 2:
+        tree = await net.dns("_dmarc." + ".".join(parts[-2:]), "TXT")
+    dmarc = check_dmarc(domain, dmarc_txt, tree)
+    if dmarc.get("present"):
+        await verify_external_rua(domain, dmarc, net)
     return {
         "spf": spf,
         "dmarc": dmarc,
