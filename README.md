@@ -9,7 +9,7 @@ Give it a username, email, domain, IP, phone number or photo. It runs the right 
 
 [![CI](https://github.com/iliyaghobady403-ops/pivotscope/actions/workflows/ci.yml/badge.svg)](https://github.com/iliyaghobady403-ops/pivotscope/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/iliyaghobady403-ops/pivotscope?color=5ee7ff)](https://github.com/iliyaghobady403-ops/pivotscope/releases)
-[![Python](https://img.shields.io/badge/python-3.10%E2%80%933.13-3776ab)](pyproject.toml)
+[![Python](https://img.shields.io/badge/python-3.10%E2%80%933.14-3776ab)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-a78bfa)](LICENSE)
 [![Sites](https://img.shields.io/badge/username%20sites-1%2C870%20self--tested-3ddc97)](src/pivotscope/data/sites.json)
 [![API keys](https://img.shields.io/badge/API%20keys-none%20needed-ffcb6b)](#data-sources)
@@ -29,18 +29,19 @@ Great single-purpose tools already exist. PivotScope's job is to connect them:
 
 | | Sherlock / Maigret | theHarvester | SpiderFoot | **PivotScope** |
 |---|:-:|:-:|:-:|:-:|
-| Username search | ✅ | – | ✅ | ✅ 1,870 self-tested sites |
-| False-positive calibration per run | – | – | – | ✅ random-username control |
+| Username search | ✅ | – | ✅ | ✅ 1,870 sites (each passed two live self-tests when added; `pivotscope sites check` re-tests them) |
+| False-positive calibration per run | – | – | – | ✅ 3 random controls of different shapes + high/medium/low confidence |
 | Domain, DNS, RDAP, CT subdomains | – | ✅ | ✅ | ✅ |
-| Keyless passive subdomain sources, queried together | – | several (more with API keys) | several | ✅ 14 keyless sources, per-source status |
+| Keyless passive subdomain sources, queried together | – | several (more with API keys) | several | ✅ 16 keyless sources, per-source status |
 | Domain emails from public sources (PGP keyserver, site pages, archives, DNS, RDAP) | – | ✅ | ✅ | ✅ |
 | Archived / indexed URLs (urlscan, Wayback, Common Crawl, OTX) | – | ✅ | ✅ | ✅ |
 | Email-format inference | – | – | – | ✅ |
 | Local web UI | – | – | ✅ | ✅ `pivotscope web`, English / فارسی |
 | SPF / DMARC / DKIM / MTA-STS grade | – | – | partial | ✅ A–F grade |
 | Email, IP, phone, EXIF in one CLI | – | partial | ✅ | ✅ |
-| **Auto-pivot across entity types** | – | – | ✅ (heavy web UI) | ✅ one command, `--depth` |
+| **Auto-pivot across entity types** | – | – | ✅ (heavy web UI) | ✅ one command, `--depth`, `--max-pivots` |
 | Offline single-file HTML graph report | – | – | – | ✅ |
+| Evidence-scored links (shared email, same avatar hash, same display name, profile links) | – | – | ✅ (basic rules) | ✅ score + evidence on every link |
 | GraphML export (Gephi, yEd) | – | – | – | ✅ |
 | Works with **zero** API keys | ✅ | partial | partial | ✅ |
 | Telegram bot front-end | – | – | – | ✅ optional |
@@ -59,7 +60,7 @@ pip install "git+https://github.com/iliyaghobady403-ops/pivotscope"            #
 pip install "pivotscope[telegram] @ git+https://github.com/iliyaghobady403-ops/pivotscope"   # + Telegram bot
 ```
 
-Or download the wheel from the [latest release](https://github.com/iliyaghobady403-ops/pivotscope/releases/latest) and `pip install pivotscope-1.1.0-py3-none-any.whl`.
+Or download the wheel from the [latest release](https://github.com/iliyaghobady403-ops/pivotscope/releases/latest) and `pip install pivotscope-1.3.0-py3-none-any.whl`.
 
 **Docker**
 
@@ -104,12 +105,22 @@ pivotscope sites list            # supported sites
 pivotscope sites check           # live self-test of every site rule
 pivotscope init-config           # write pivotscope.toml
 pivotscope cache clear
-pivotscope --version             # PivotScope v1.1.0, created by @qyyur (https://t.me/qyyur)
+pivotscope --version             # PivotScope v1.3.0, created by @qyyur (https://t.me/qyyur)
 ```
 
 ### How pivoting works
 
 `scan` detects each seed's type and runs its module. Everything discovered becomes an **entity**: accounts, subdomains, IPs, ASNs, organisations, mail servers, technologies, locations and more. Every relationship becomes an **edge**. With `--depth N`, newly discovered emails, domains and IPs (and usernames if you add `--pivot username`) are scanned next, up to `--max-pivots` per hop. The result is one correlated graph rather than a pile of separate outputs.
+
+### What changed in v1.3.0, and what is measured
+
+* **Username confidence.** Each site is probed with 3 random controls of different shapes (short alphanumeric, dotted, long mixed). If any control looks "found", the site is marked unreliable for that run. Each hit carries a confidence of **high**, **medium** or **low**, shown in the CLI, the HTML report, the web UI and the Telegram bot.
+* **Weekly rule check.** The `site-rules` workflow re-tests every site rule every Monday, compares with the previous run and fails if too many rules are broken.
+* **Pivot limits.** `--max-pivots` (1–500, default 25 for `scan` and the web UI) and `--depth` are configurable from the CLI and the web UI. Leads are followed best-first (emails, then usernames, then domains and IPs, preferring well-connected ones). Leads skipped because of the limit are listed in the report and the web UI.
+* **Correlation.** Links between profiles get a score from evidence: a shared email, the same avatar (SHA-256), the same display name, and links between profiles (reciprocal links score higher than one-way links). The score and the evidence are shown on each link in the report, web UI, CSV and GraphML. These are simple evidence rules, not identity verification.
+* **SPF / DMARC.** SPF `include` and `redirect` chains are followed, and DNS lookups are counted across the whole chain against the RFC 7208 limit of 10. Void lookups, loops, `+all` / `?all`, missing `all` and multiple SPF records are reported. DMARC checks cover `p`, `sp`, `pct`, `rua` syntax and whether an external report destination authorises the domain.
+* **Benchmark.** [`docs/BENCHMARK.md`](docs/BENCHMARK.md) has a small measured run. On 39 username pairs (17 sites), 35 were answered, with precision 1.00, recall 1.00 and 0 false positives; the other 4 were blocked. On subdomains, theHarvester 5.0.0 found **more** than PivotScope on all three test domains (python.org 228 vs 156, owasp.org 162 vs 102, debian.org 1694 vs 1399). PivotScope is not claimed to beat theHarvester on subdomain count.
+* **Reproducible installs.** Dependencies have upper bounds, and `requirements.lock` / `requirements-runtime.lock` pin versions with hashes. CI and the Docker image install from them with `--require-hashes`.
 
 ## Modules
 
@@ -227,7 +238,8 @@ Cloudflare DNS-over-HTTPS · rdap.org (IANA RDAP bootstrap) and WHOIS port 43 fa
 
 ```bash
 pip install -e ".[dev]"
-ruff check . && pytest            # 47 tests, fully offline (respx mocks)
+ruff check . && pytest            # 83 tests, fully offline (respx mocks)
+pip install --require-hashes -r requirements.lock   # pinned, hashed dependencies (CI and Docker use this)
 python scripts/build_sites.py     # rebuild and re-validate the site database
 ```
 

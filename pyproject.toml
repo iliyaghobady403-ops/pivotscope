@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pivotscope"
-version = "1.2.0"
+version = "1.3.0"
 description = "Passive, keyless OSINT recon that auto-pivots between usernames (1,800+ sites), emails, domains, IPs, phones and images — with a correlation graph, a single-file HTML report and a Telegram bot."
 readme = "README.md"
 license = "MIT"

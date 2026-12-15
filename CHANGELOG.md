@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.3.0 (2026-12-15)
+* **Redirects and rate limiting:** redirects are followed manually (bounded hops) so every hop goes through the per-host rate limiter. Redirect targets are checked against non-http(s) schemes and private, loopback and link-local addresses.
+* **Response size:** bodies are streamed and reading stops at `max_bytes`. An oversized `Content-Length` is rejected early.
+* **Dependencies:** upper bounds in `pyproject.toml`, hashed lock files `requirements.lock` and `requirements-runtime.lock`, used by CI and the Dockerfile with `--require-hashes`.
+* **Username confidence:** 3 random controls of different shapes per site, a high/medium/low confidence on every hit (CLI, report, web UI, Telegram), and a weekly `site-rules` workflow that flags broken rules.
+* **Pivots:** `--max-pivots` (default 25 for `scan` and the web UI) and depth configurable from the CLI and web UI; leads followed best-first; skipped leads listed.
+* **Correlation:** evidence-scored links between profiles (shared email, same avatar hash, same display name, profile links, reciprocal links), with score and evidence in the report, web UI, CSV and GraphML.
+* **SPF/DMARC:** recursive include/redirect evaluation, total lookup count against the limit of 10, void lookups, loops, `+all`/`?all`, multiple SPF records; DMARC `p`/`sp`/`pct`/`rua` and external report authorisation.
+* **Benchmark:** `scripts/benchmark.py` and `docs/BENCHMARK.md` with measured numbers, including a comparison with theHarvester 5.0.0, which found more subdomains on all three test domains.
+* **Sources:** added crt.name and ip.thc.org (16 keyless domain sources); per-source timeout 30 s → 75 s; Twitch username rule fixed after the benchmark found a false positive.
+* **Security pass:** web server rejects non-loopback `Host` and cross-site `Origin`; uploads limited to 20 MB and checked by magic bytes; EXIF input checked for type, size and pixel count; Telegram document names sanitised and arguments limited to 512 characters; web UI links limited to http(s). Notes in `SECURITY.md`; release assets listed in `SHA256SUMS`.
+
 ## v1.2.0 (2026-12-15)
 * **Domain recon from many passive sources:** 14 keyless sources run concurrently with per-source timeouts: crt.sh, CertSpotter, HackerTarget, AlienVault OTX, urlscan.io, Wayback Machine, Common Crawl, RapidDNS, AnubisDB, ThreatMiner, CertificateDetails, Ubuntu PGP keyserver, Mnemonic passive DNS and the site's own public pages. Results are merged and deduplicated, and every hostname remembers which sources saw it.
 * **Email and URL discovery per domain:** addresses from the PGP keyserver, public pages (contact, about, privacy, security.txt, robots.txt, sitemap), archived URLs, DNS (DMARC `rua`, SOA) and RDAP/WHOIS contacts. Archived and indexed URLs are collected too.
